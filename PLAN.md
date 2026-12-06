@@ -35,7 +35,7 @@ Booking strategy (decided 2026-12-03):
 - [x] 11. `Hero`: sand background, uppercase headline with italic gold accent, one button + down arrow (the marble comes later). Replaces the placeholder `page.tsx` from step 7; its strings move to `src/data/`
 - [x] 12. `FactsStrip`: 3 columns with dividers
 - [x] 13. `ArchFrame`: reusable arch with offset outline (Tailwind utilities, no custom CSS: `rounded-t-full`, `aspect-[3/4]`, an absolute outline), `light` and `band` tones, checked on a throwaway preview page until step 14 uses it
-- [ ] 14. `ServiceMenu`: render by category from `serviceCategories` in `services.ts` (44 real services in 7 categories from Vagaro, Products included), "from $X" for `startingAt`, arch on the left (sticky on desktop)
+- [x] 14. `ServiceMenu`: render by category from `serviceCategories` in `services.ts` (44 real services in 7 categories from Vagaro, Products included), "from $X" for `startingAt`, arch on the left (sticky on desktop)
 - [ ] 15. `AboutBand`: gold band, arch + bio
 - [ ] 16. `GalleryGrid`: 6 placeholder images in `public/images/gallery/01.jpg`–`06.jpg`, `next/image` with `fill`, taller middle column, 2 columns on phone, 2 entries without `caption`
 - [ ] 17. `ReviewQuote`: the real Vagaro reviews from `reviews.ts` (8, 5.0 overall); how many to show is a design choice for that step

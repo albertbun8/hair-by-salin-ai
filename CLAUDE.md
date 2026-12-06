@@ -37,6 +37,7 @@ Notes from trying the agents (step 4):
 
 - **`/step` skill** (`.claude/skills/step/SKILL.md`):
   - `/step <N>` or `/step next` runs the `AGENTS.md` workflow for a PLAN.md step: read, plan, **stop for the developer's go**, branch, implement, verify (`ui-checker` for UI), review (`code-reviewer`), docs, PR.
+  - After a merge, `/step next` (or `/step <N>`) runs the after-merge routine itself before planning; if the last PR is still open, it stops.
   - `/step done` is the after-merge routine: confirm the PR is merged, sync `main`, delete the merged branch, then tick the step in `PLAN.md` and write its `docs/ai-log.md` entry without committing. The next `/step <N>` commits them first on its branch, after the developer's go.
   - Only the developer starts it (`disable-model-invocation: true`). `git fetch`, `git pull --ff-only` and `git branch -d` are pre-allowed (developer's OK, step 6).
 - **Hooks in `.claude/settings.json`** (scripts in `.claude/hooks/`, plain Node, no dependencies):

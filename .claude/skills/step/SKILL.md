@@ -15,6 +15,11 @@ Arguments: `$ARGUMENTS`
 - `next`: run the first unticked step in `PLAN.md`. If it is a developer task (e.g. "Developer task" in PLAN.md) or needs content only Salin can give, say so and stop.
 - `done`: run the after-merge routine (bottom of this file).
 
+**`next` and `<N>` close the previous step first.** If you are still on the branch of the last step, check its PR with `gh pr view --json state,mergedAt,headRefName`:
+
+- merged: run the after-merge routine (bottom of this file), tell the developer in one line what you recorded, then continue with section 1 for the requested step.
+- still open: say so, give the PR link, and stop. The developer merges first.
+
 ## 1. Read
 
 - `PLAN.md` (the step, and what comes right before and after it), `AGENTS.md`, `docs/design.md` for any UI step.

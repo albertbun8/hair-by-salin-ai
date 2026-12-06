@@ -71,7 +71,7 @@ PLAN.md step N: <title>
 - `npm run dev`: dev server on http://localhost:3000 (also rewrites the Next.js block at the end of this file; commit it, don't fight it)
 - `npm run build`: production build
 - `npm run lint`: ESLint
-- `npm run format`: format everything with Prettier (a hook also formats each edited file)
+- `npm run format`: format everything with Prettier (from step 3, a hook also formats each edited file)
 - `npm run format:check`: check formatting without writing
 
 ## Design

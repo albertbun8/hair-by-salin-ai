@@ -19,8 +19,7 @@ export const site = {
 
   addressNote:
     "Private studio in Kanata. The exact address is sent with your booking confirmation.",
-  // TODO: placeholder. Wording from the approved design demo; confirm with Salin
-  // that she works by appointment only.
+  // Confirmed by the developer on 2026-12-06.
   announcement: "Kanata, Ontario · By appointment only",
 
   currentSiteUrl: "https://mysite.vagaro.com/hairbysalin/home",

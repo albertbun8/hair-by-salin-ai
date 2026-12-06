@@ -19,7 +19,7 @@ Booking strategy (decided 2026-12-03):
 - [x] 3. `.claude/settings.json`: permissions and hooks as described in `CLAUDE.md`. Test that the blocking hook actually blocks a push to `main`.
 - [x] 4. Subagents in `.claude/agents/`: `nextjs-docs`, `code-reviewer`, `ui-checker`. Try each one once and adjust its prompt.
 - [x] 5. `/step` skill in `.claude/skills/step/`, plus `docs/ai-log.md` with its header
-- [ ] 6. GitHub: PR template (`.github/pull_request_template.md`, from `AGENTS.md`), CI workflow running lint + build on every PR, branch protection on `main` (PR required, CI green)
+- [x] 6. GitHub: PR template (`.github/pull_request_template.md`, from `AGENTS.md`), CI workflow running lint + build on every PR, branch protection on `main` (PR required, CI green)
 
 # Phase 1: showcase site + Vagaro booking
 

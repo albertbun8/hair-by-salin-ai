@@ -112,3 +112,25 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - A reviewer can be confidently wrong about the state of a file. Check its claims against the file before acting, and give the evidence in the PR when rejecting.
   - Two commands that each make sense alone (`/step done`, `/step <N>`) can contradict each other. Review a workflow end to end, not command by command.
   - No change to `CLAUDE.md` or `AGENTS.md` needed.
+
+## Step 6: PR template, CI and branch protection (PR #5, 2026-12-05)
+
+- Agents used:
+  - The main session wrote the template and the workflow. It opened the PR as a draft so CI would run, then applied the branch protection with `gh api` once the `ci` check existed.
+  - `code-reviewer` reviewed the branch and read the protection back from GitHub.
+- What the developer changed or decided:
+  - Approved applying the protection through the API.
+  - Chose to enforce it for admins too: everything goes through a PR.
+  - Approved allowing `git fetch`, `git pull --ff-only` and `git branch -d` (the open question from step 5).
+  - Asked whether phase 0 was "setting up the automation". It was: rules, guard rails, agents, `/step`, and now CI and protection.
+- Review findings fixed / rejected:
+  - Fixed, blocking: the new "CI and protection" paragraph had merged workflow item 8 into itself. Cause: Markdown does not let a list starting at 8 interrupt a paragraph, so Prettier joined the lines.
+  - Fixed:
+    - `actions/*@v4` ran on the deprecated Node 20 runtime; moved to v7;
+    - AGENTS.md "Verify" now lists everything CI runs;
+    - Node version recorded in `engines`;
+    - `git fetch *` narrowed, since refspecs could overwrite local branches.
+  - Rejected: none.
+- Lesson for next time:
+  - When inserting a paragraph into a numbered list, check the rendered list after Prettier, not just the source.
+  - The developer twice ran `/step next` right after merging, without `/step done`. The main session ran the routine first both times. Making `/step next` run `done` on its own when the last PR is merged would remove that step; this is proposed to the developer, not changed yet.

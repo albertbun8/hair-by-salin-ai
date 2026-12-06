@@ -51,7 +51,7 @@ Booking strategy (decided 2026-12-03):
 
 ## Polish
 
-- [ ] 24. Marble hero background (SVG or image)
+- [ ] 24. Marble hero background (SVG or image); re-check the gold eyebrow contrast on it (3.61:1 on sand, kept for now)
 - [ ] 25. One motion: hero fade-in, off under `prefers-reduced-motion`
 - [ ] 26. Full check at 360px, 768px and 1280px, plus dark mode, plus a Lighthouse run (accessibility and performance)
 - [ ] 27. SEO: `metadata`, Open Graph image, local business JSON-LD

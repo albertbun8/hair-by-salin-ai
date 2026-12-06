@@ -1,14 +1,39 @@
 import type { Metadata } from "next";
+import { Cormorant_Garamond, Jost } from "next/font/google";
 import "./globals.css";
 
-// Fonts, palette and full metadata come in PLAN.md step 7.
+// Display font: headings, the name, the italic accent in the hero.
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-cormorant",
+});
+
+// Text font: body copy, labels, buttons.
+const jost = Jost({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  display: "swap",
+  variable: "--font-jost",
+});
+
 export const metadata: Metadata = {
-  title: "Hair by Salin",
+  title: {
+    default: "Hair by Salin | Luxury colour & blonding in Kanata",
+    template: "%s | Hair by Salin",
+  },
+  description:
+    "Personalized luxury colour, blonding and modern styling by Salin Han, a Kanata, Ontario stylist with 15+ years of experience. Private studio, by appointment.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${jost.variable} h-full antialiased`}
+    >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

@@ -1,1 +1,40 @@
 @import "tailwindcss";
+
+/* Dark mode follows the system: every colour below has a light-dark() pair. */
+:root {
+  color-scheme: light dark;
+}
+
+/*
+ * Palette (AGENTS.md, docs/design.md). Tailwind's default colours are removed,
+ * so only these classes exist: bg-bg, bg-alt, bg-sand, bg-wheat, text-ink,
+ * text-muted, text-gold, bg-band, border-line, text-onband...
+ */
+@theme {
+  --color-*: initial;
+  --color-bg: light-dark(#f6f1eb, #1c1815);
+  --color-alt: light-dark(#fbf8f4, #231e1a);
+  --color-sand: light-dark(#e6daca, #2e2722);
+  --color-wheat: light-dark(#d8c4a6, #5c4b39);
+  --color-ink: light-dark(#2a2522, #efe7dd);
+  --color-muted: light-dark(#6b5f55, #b5a797);
+  --color-gold: light-dark(#8b6a3e, #d2ae7c);
+  --color-band: light-dark(#8b6a3e, #4e3923);
+  --color-line: light-dark(#dccfbe, #3a322b);
+  --color-onband: #f6f1eb;
+}
+
+/* Fonts from next/font (layout.tsx), resolved where they are used. */
+@theme inline {
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 300;
+  }
+}

@@ -17,14 +17,14 @@ Top to bottom:
 3. **Hero**: full-width **marble** texture (cream with soft gold veins), centred uppercase serif headline in light weight, one filled button ("Book appointment"), a thin down arrow below.
 4. **Services**: centred uppercase title. Left: a photo in an **arch** (rounded top) with a thin **offset outline** around it. Right: the service list, name on the left, price on the right, a thin rule under each row. A small outlined button centred below.
 5. **About**: **full-width band** in the band colour. Arch photo with outline on the left, uppercase title + paragraphs + underlined uppercase link on the right, text in the light `onband` colour.
-6. **Gallery**: centred uppercase title, three photos in a row with the **middle one taller**.
+6. **Gallery**: centred uppercase title, three photos in a row with the **middle one taller**. Built with 6 of Salin's photos: two rows of three from `md:` (middle 3:4, sides square, centred), two columns on phone.
 7. **Contact**: **full-width band** again. Left: title, short text, link, social icons. Right: form (first + last name side by side, email, message, light "Submit" button). A thin light rule, then the footer line inside the band.
 
 ## 2. Palette and typography: current Hair by Salin draft
 
 ![Palette reference](design/palette-reference.png)
 
-- Cream background, sand / wheat placeholder blocks, warm gold accent, near-black ink for the "Book now" button in the header; the hero's "Book appointment" button is filled with the band gold, as in the demo.
+- Cream background, sand / wheat for blocks (and for an arch with no photo), warm gold accent, near-black ink for the "Book now" button in the header; the hero's "Book appointment" button is filled with the band gold, as in the demo.
 - The hero headline uses a warmer brown, `hero-ink` (`#4a3a2c`, same as `ink` in dark mode), as in the demo. The hero sits on `sand` until the marble arrives (PLAN.md step 24).
 - Cormorant Garamond for display, with an _italic gold_ accent phrase ("crafted by hand."); Jost for text.
 - Small uppercase letter-spaced "eyebrow" labels in gold above titles ("Luxury colour & blonding", "The menu", "Meet your stylist").

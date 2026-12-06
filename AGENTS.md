@@ -77,7 +77,7 @@ PLAN.md step N: <title>
 - `npm run format`: format everything with Prettier (from step 3, a hook also formats each edited file)
 - `npm run format:check`: check formatting without writing
 - `npm run test:hooks`: tests for the Claude Code guard hook (`.claude/hooks/`)
-- `npm run screenshots -- [paths]`: Playwright screenshots at 360 / 768 / 1280 px, light and dark, plus automatic UI checks, in `.screenshots/` (gitignored). Uses the installed Google Chrome; elsewhere run `npx playwright install chromium` first.
+- `npm run screenshots -- [paths]`: Playwright screenshots at 360 / 768 / 1280 px, light and dark, plus automatic UI checks, in `.screenshots/` (gitignored). It scrolls the page first so lazily loaded images are in the shots. Uses the installed Google Chrome; elsewhere run `npx playwright install chromium` first.
 
 ## Design
 
@@ -126,9 +126,9 @@ PLAN.md step N: <title>
 - **Source of truth for content (developer, 2026-12-05):** all data (services, prices, durations, reviews, hours, contact) comes from the current Vagaro site. What it showed on 2026-12-05, copied into `src/data/site.ts`: the intro paragraph, the tagline "Dedicated to Helping You Feel Your Best" and the line "Your journey to confidence, balance, and self-care starts here." On 2026-12-05 the services and reviews widget did not render for an automated browser. On 2026-12-06 Vagaro was back and a plain headless Chrome load worked: the full service menu (44 entries in 7 categories, prices, "Starting at" flags, descriptions) and the reviews were copied into `src/data/services.ts` and `src/data/reviews.ts`. That copy is the final data (developer, 2026-12-06): word for word, typos and the $0 products included; changes are made with Salin when the site is presented to her. Vagaro shows no durations, so `durationMinutes` stays `null`. The "About Me" page (https://mysite.vagaro.com/hairbysalin/about-me) gave the bio, the address and the hours, copied on 2026-12-06 into `src/data/about.ts`, `site.ts` and `hours.ts`; the bio keeps Vagaro's wording except the Canadian spelling "colour". Do not try to get around the site's bot protection.
 - Prices: `{ amount, startingAt }` (Vagaro's "Starting at" is shown as "from $X"), `"consultation"` for Colour Correction (Vagaro: $0 and a free 15-minute consultation) and `"complimentary"` for the Complimentary Consultation (developer, 2026-12-06).
 - Hours (Vagaro, 2026-12-06): Tuesday 10:00–19:00, Wednesday 9:00–17:00, Friday 9:00–18:00, Saturday 9:00–16:00, closed otherwise, in `src/data/hours.ts`. Live availability comes later with booking.
-- Everything still marked `// TODO: placeholder` in `src/data/` is sample data or unconfirmed (the gallery, the hero headline in `src/data/hero.ts`). Do not render sample text in a way that reads as a real policy or price.
+- Everything still marked `// TODO: placeholder` in `src/data/` is sample data or unconfirmed (the hero headline in `src/data/hero.ts`). Do not render sample text in a way that reads as a real policy or price.
 - Given or confirmed by the developer on 2026-12-05: phone (613) 863-6687, Instagram @hairbysalin. Confirmed on 2026-12-06: the announcement line "Kanata, Ontario · By appointment only".
-- Still needed from Salin herself (not on the Vagaro site): photos and portrait. Until then, the arches show a placeholder block marked TODO.
+- Photos (developer, 2026-12-06: Salin's photos on Vagaro are to be used): 6 work photos in the gallery, a 7th in the Services arch and her portrait in the About arch, from the Vagaro home and "About Me" pages, resized and re-saved without metadata in `public/images/`. Alt text describes only what is visible (no technique named); no captions until Salin gives them. Her "HS / Hair by Salin" logo is on Vagaro too, kept for the favicon and Open Graph image in step 27.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

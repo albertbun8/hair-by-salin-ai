@@ -37,7 +37,7 @@ Booking strategy (decided 2026-12-03):
 - [x] 13. `ArchFrame`: reusable arch with offset outline (Tailwind utilities, no custom CSS: `rounded-t-full`, `aspect-[3/4]`, an absolute outline), `light` and `band` tones, checked on a throwaway preview page until step 14 uses it
 - [x] 14. `ServiceMenu`: render by category from `serviceCategories` in `services.ts` (44 real services in 7 categories from Vagaro, Products included), "from $X" for `startingAt`, arch on the left (sticky on desktop)
 - [x] 15. `AboutBand`: gold band, arch + Salin's real bio from the Vagaro "About Me" page (plus the real hours and address from that page)
-- [ ] 16. `GalleryGrid`: 6 placeholder images in `public/images/gallery/01.jpg`–`06.jpg`, `next/image` with `fill`, taller middle column, 2 columns on phone, 2 entries without `caption`
+- [ ] 16. `GalleryGrid`: 6 of Salin's photos from her Vagaro home page in `public/images/gallery/01.jpg`–`06.jpg`, `next/image` with `fill`, taller middle column, 2 columns on phone, no captions yet; also her portrait in the About arch and a 7th photo in the Services arch
 - [ ] 17. `ReviewQuote`: the real Vagaro reviews from `reviews.ts` (8, 5.0 overall); how many to show is a design choice for that step
 - [ ] 18. `VisitBand`: hours from `hours.ts`, the address from `site.ts`, contact info, Book button, with the footer inside the band (adjust `SiteFooter` from step 9; widen it to `max-w-6xl` so its edges line up with the header, decided 2026-12-06)
 - [ ] 19. `ContactForm`: `'use client'`, controlled inputs, validation, Formspree (form ID in an env var)
@@ -54,8 +54,8 @@ Booking strategy (decided 2026-12-03):
 - [ ] 24. Marble hero background (SVG or image); re-check the gold eyebrow contrast on it (3.61:1 on sand, kept for now)
 - [ ] 25. One motion: hero fade-in, off under `prefers-reduced-motion`
 - [ ] 26. Full check at 360px, 768px and 1280px, plus dark mode, plus a Lighthouse run (accessibility and performance)
-- [ ] 27. SEO: `metadata`, Open Graph image, local business JSON-LD
-- [ ] 28. Replace the remaining placeholders with Salin's real content: photos and portrait from Salin, the hero headline, durations if she gives them. (Services, prices, reviews, bio, hours and address from Vagaro are already in, since 2026-12-06.)
+- [ ] 27. SEO: `metadata`, Open Graph image, local business JSON-LD; favicon and Open Graph from Salin's "HS / Hair by Salin" logo on Vagaro (developer, 2026-12-06: later, not before)
+- [ ] 28. Replace the remaining placeholders with Salin's real content: gallery captions if Salin gives them, the hero headline, durations if she gives them. (Services, prices, reviews, bio, hours, address and photos from Vagaro are already in, since 2026-12-06.)
 - [ ] 29. Deploy to Vercel (preview deploys on PRs), then production and custom domain
 - [ ] 30. Write-up in `README.md`: how the agents were used, what worked, what needed the human, comparison with the hand-written repo (from `docs/ai-log.md`)
 

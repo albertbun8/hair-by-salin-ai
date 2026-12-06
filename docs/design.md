@@ -41,4 +41,5 @@ Announcement bar → Header → Hero (marble) → Facts strip → Services (arch
 ## Notes
 
 - Section titles are uppercase Cormorant light with wide letter-spacing (Studio Luna); the hero keeps the italic gold accent (palette draft).
-- Accessibility: gold `#8b6a3e` on cream `#f6f1eb` is **4.42:1**, just under the 4.5:1 AA minimum for small text (same for `onband` text on the band). Decided by the developer on 2026-12-05: keep `#8b6a3e` as is; the contrast is accepted. Do not change the palette or flag this again in reviews.
+- Accessibility: gold `#8b6a3e` on cream `#f6f1eb` is **4.42:1**, just under the 4.5:1 AA minimum for small text (same for `onband` text on the band). Decided by the developer on 2026-12-05: keep `#8b6a3e` as is; the contrast is accepted. Do not change the palette or flag this again in reviews. The hero eyebrow, gold on sand (3.61:1), is kept as in the demo for now (developer, 2026-12-06); re-check it on the marble in step 24.
+- Numbers in Cormorant use lining figures (`lining-nums`): its default old-style figures make "15+" look smaller than the words next to it.

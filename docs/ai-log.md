@@ -217,3 +217,40 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
 - Lesson for next time:
   - A reviewer's fix can break the layout: look at the screenshots again after applying review findings, not only before.
   - `git add -A` before a split commit put the docs into the feature commit; stage files by name. No rule change.
+
+## Step 11: hero (PR #11, 2026-12-06)
+
+- Agents used:
+  - `ui-checker` at 360 / 768 / 1280, light and dark: ready, no new issue apart from the eyebrow contrast below.
+  - `code-reviewer`: nothing blocking, four findings.
+  - The main session rendered four hyphen variants on a temporary page to fix the slanted hyphen the developer pointed out.
+- What the developer changed or decided:
+  - Chose the demo headline "Lived-in blonde, / crafted by hand." (marked TODO for Salin) over the Vagaro tagline.
+  - Chose an intro built only from `site.ts` facts.
+  - Accepted the down arrow pointing to `#facts` before step 12.
+  - Found the Cormorant hyphen in "LIVED-IN" crooked; it now uses Jost's straight hyphen.
+  - The eyebrow contrast (gold on sand, 3.61:1) is still open: keep, switch to `hero-ink`, or re-check on the marble in step 24.
+- Review findings fixed / rejected:
+  - Fixed: a space between the two h1 lines for search engines and screen readers; the intro reads the stylist and years from `site.ts`; `docs/design.md` says the hero button is gold on purpose.
+  - Open: the eyebrow contrast, left to the developer.
+- Lesson for next time:
+  - The developer spots typographic details at full size that automated checks miss. For display type, zoom into the screenshot crops, not only the whole page.
+
+## Vagaro data: services, reviews, working days (PR #12, 2026-12-06)
+
+- Agents used:
+  - The main session loaded the Vagaro services and reviews pages in a plain headless Chrome (no disguise): the widget rendered this time.
+  - The raw text was saved and parsed by a script into `src/data/`, so nothing was retyped by hand.
+  - `code-reviewer` compared all 44 services and 7 reviews with the raw text using its own script: 0 differences.
+- What the developer changed or decided:
+  - The Vagaro copy is the final data, word for word, with typos and the $0 products kept; changes happen with Salin.
+  - Colour Correction is shown as "consultation", Complimentary Consultation as "complimentary".
+  - Hours are not scraped (too deep in the site). Working days are Tuesday, Wednesday, Friday and Saturday, to confirm with Salin. Live availability comes later.
+- Review findings fixed / rejected:
+  - Fixed: stale "from [PRICE]" wording in `docs/design.md`; the hero-headline line in `AGENTS.md`; `PLAN.md` step 14 renders by category; `verified: null` for Alison K. (unknown) instead of `false`.
+  - Accepted as is: the hours TODO says "confirm with Salin" (real information from the developer, not sample data); Alison K.'s name keeps its period, word for word.
+  - PR #11 and #12 changed the same README line; the conflict was resolved by merging `main` into the branch (no force push).
+- Lesson for next time:
+  - A blocked or broken source is worth retrying later, plainly: the data came through without any workaround.
+  - Parse scraped text with a script and have the reviewer re-check it with its own script; that made "word for word" verifiable.
+  - Two open PRs that both touch the README status line will conflict; keep status edits to the step's own PR and expect to update the second one.

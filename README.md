@@ -22,4 +22,4 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Vercel, Formspre
 
 ## Status
 
-Phase 0 (setup) done: scaffold, Claude Code hooks and permissions, subagents, `/step` skill and AI log, CI and a protected `main`. Phase 1 started: palette, fonts and metadata (step 7), content data in `src/data/` (step 8; real services, prices and reviews from Vagaro since 2026-12-06), site footer (step 9), announcement bar and header (step 10), hero (step 11). Design approved on 2026-12-05 (demo: https://claude.ai/artifact/KysNDLfamntR4diGiatj31). See `PLAN.md`.
+Phase 0 (setup) done: scaffold, Claude Code hooks and permissions, subagents, `/step` skill and AI log, CI and a protected `main`. Phase 1 started: palette, fonts and metadata (step 7), content data in `src/data/` (step 8; real services, prices and reviews from Vagaro since 2026-12-06), site footer (step 9), announcement bar and header (step 10), hero (step 11), facts strip (step 12). Design approved on 2026-12-05 (demo: https://claude.ai/artifact/KysNDLfamntR4diGiatj31). See `PLAN.md`.

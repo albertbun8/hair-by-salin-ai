@@ -32,7 +32,7 @@ Booking strategy (decided 2026-12-03):
 
 - [x] 9. `SiteFooter`: name + location, links (Book now, Reviews, Instagram, phone), copyright. External links open in a new tab with `rel="noopener noreferrer"`; wrapping nav needs vertical gap.
 - [x] 10. `SiteHeader`: announcement bar ("Kanata, Ontario · By appointment only") + static header (links, centred name, Book now)
-- [ ] 11. `Hero`: sand background, uppercase headline with italic gold accent, one button + down arrow (the marble comes later). Replaces the placeholder `page.tsx` from step 7; its strings move to `src/data/`
+- [x] 11. `Hero`: sand background, uppercase headline with italic gold accent, one button + down arrow (the marble comes later). Replaces the placeholder `page.tsx` from step 7; its strings move to `src/data/`
 - [ ] 12. `FactsStrip`: 3 columns with dividers
 - [ ] 13. `ArchFrame`: reusable arch with offset outline (custom CSS in `globals.css`)
 - [ ] 14. `ServiceMenu`: render by category from `serviceCategories` in `services.ts` (44 real services in 7 categories from Vagaro, Products included), "from $X" for `startingAt`, arch on the left (sticky on desktop)
@@ -51,7 +51,7 @@ Booking strategy (decided 2026-12-03):
 
 ## Polish
 
-- [ ] 24. Marble hero background (SVG or image)
+- [ ] 24. Marble hero background (SVG or image); re-check the gold eyebrow contrast on it (3.61:1 on sand, kept for now)
 - [ ] 25. One motion: hero fade-in, off under `prefers-reduced-motion`
 - [ ] 26. Full check at 360px, 768px and 1280px, plus dark mode, plus a Lighthouse run (accessibility and performance)
 - [ ] 27. SEO: `metadata`, Open Graph image, local business JSON-LD

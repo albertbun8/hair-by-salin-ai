@@ -286,3 +286,20 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - Noted, no change: the 3:4 ratio is fixed (enough for steps 14 and 15).
 - Lesson for next time:
   - A throwaway preview page is a good way to check a component no page uses yet. Delete it before committing, then rebuild: `tsc` can fail on stale `.next` types right after deleting a route, until the build regenerates them.
+
+## Step 14: service menu (PR #15, 2026-12-06)
+
+- Agents used:
+  - `ui-checker` at 360 / 768 / 1280, light and dark: ready. It could not open the collapsed categories, test the sticky arch or toggle `<details>`.
+  - The main session covered those gaps in Chrome via Playwright: opened every category at 360, toggled with Enter and Space, clicked the header link, scrolled to check the sticky arch.
+  - From the zoomed crops, the main session fixed Cormorant's small "+" in names (now Jost), old-style figures in "5-12" and "K18", and a too-small toggle icon.
+  - `code-reviewer`: nothing blocking; suggested `h3` headings for the categories.
+- What the developer changed or decided:
+  - Said "go" without answering the three questions; the agent applied its proposals (collapsible categories with colour open, "$0" for products, "The menu" eyebrow) and listed them in the PR. The developer merged as is.
+- Review findings fixed / rejected:
+  - Fixed: category names as `h3` inside `<summary>`.
+  - Rejected: moving "$" and the sr-only "(opens in a new tab)" to data, since they are UI text, consistent with the header, hero and footer.
+  - Kept: the Vagaro typos and casing, by the developer's word-for-word decision.
+- Lesson for next time:
+  - When the developer answers "go" without settling the questions, go with the stated recommendation and list the defaults taken in the PR, so they stay reviewable.
+  - Cormorant needs care with every non-letter glyph (hyphen, plus, figures): check names with digits or symbols in zoomed crops.

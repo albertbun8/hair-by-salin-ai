@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | Hair by Salin",
   },
   description:
-    "Personalized luxury colour, blonding and modern styling by Salin Han, a Kanata, Ontario stylist with 15+ years of experience. Private studio, by appointment.",
+    "Personalized luxury colour, blonding and modern styling by Salin Han, a Kanata, Ontario stylist with 15+ years of experience. By appointment.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

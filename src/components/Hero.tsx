@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { hero } from "@/data/hero";
 import { site } from "@/data/site";
 
@@ -13,7 +14,15 @@ export default function Hero() {
         </p>
 
         <h1 className="mt-5 font-serif text-[clamp(2.75rem,8vw,5.75rem)] leading-[1.02] font-light tracking-[0.02em] text-hero-ink uppercase">
-          {hero.headline} <br />
+          {hero.headline.split("-").map((part, i) => (
+            <Fragment key={i}>
+              {/* Cormorant's hyphen is slanted and sits low next to capitals;
+                  Jost's is straight and centred. */}
+              {i > 0 && <span className="font-sans">-</span>}
+              {part}
+            </Fragment>
+          ))}{" "}
+          <br />
           <span className="text-gold normal-case italic">{hero.accent}</span>
         </h1>
 

@@ -1,0 +1,73 @@
+---
+name: step
+description: Run the AGENTS.md workflow for one PLAN.md step (read, plan, wait for the developer's go, branch, implement, verify, review, PR), or the after-merge routine with "done". Use when the developer types /step <N>, /step next or /step done.
+argument-hint: "<N> | next | done"
+---
+
+# /step
+
+One PLAN.md step = one branch = one PR. The developer decides and merges; you plan, build, prove and document. Answer the developer in French; code, commits, PRs and docs stay in English.
+
+Arguments: `$ARGUMENTS`
+
+- a number `N`: run step N.
+- `next`: run the first unticked step in `PLAN.md`.
+- `done`: run the after-merge routine (bottom of this file).
+
+## 1. Read
+
+- `PLAN.md` (the step, and what comes right before and after it), `AGENTS.md`, `docs/design.md` for any UI step.
+- Check that the earlier steps the step depends on are ticked. If not, say so and stop.
+- `git status` and `git log -3`: you must start from an up-to-date, clean `main`. If the tree is dirty or `main` is behind, say so and stop.
+- The files the step touches. For any Next.js API you are not sure about, ask the `nextjs-docs` agent instead of relying on memory.
+
+## 2. Plan, then stop
+
+Write a short plan in French: what changes, which files, how it will be verified, any new dependency and why. List the questions that belong to the developer: content only Salin can give, design choices, scope, dependencies. Do not guess real content: use the placeholder data and mark it `// TODO: placeholder`.
+
+**Stop here and wait for the developer's go.** Do not create the branch or write code before it.
+
+## 3. Branch and build
+
+- `git switch -c <type>/<short-name>` (`feat`, `fix`, `chore`, `refactor`, `docs`, `test`).
+- Keep the diff to the step. Mobile-first, palette classes, content in `src/data/`, server components by default (AGENTS.md conventions).
+- Small typed commits (`feat: add site header`), no `Co-Authored-By`, no "generated with" line.
+- If the step turns out bigger or different than planned, stop and tell the developer before going on.
+
+## 4. Verify
+
+- `npm run lint`, `npm run build`, `npm run format:check`, and `npm run test:hooks` if `.claude/hooks/` changed.
+- UI step: ask the `ui-checker` agent, with the paths to check and what the step changed. Look yourself at the screenshots it points to. Fix what holds up, then run it again.
+- Record what was actually run and the result. A failure you cannot fix goes in the PR, never hidden.
+
+## 5. Review
+
+Ask the `code-reviewer` agent, giving it the step number and the paths, not your conclusions. Fix what holds up. Keep a list of findings fixed and findings rejected, with the reason for each rejection.
+
+## 6. Docs current
+
+Before the PR, update whatever the step made stale: `AGENTS.md`, `CLAUDE.md`, `PLAN.md` (rewording or splitting later steps if a decision changed them), `README.md` status, `docs/design.md`. Commit as `docs: ...`.
+
+## 7. PR
+
+Push the branch and open the PR with `gh pr create --body-file <file>`, filling the template from `AGENTS.md`:
+
+- Step
+- What changed (and why for any new dependency)
+- How it was verified
+- Review: fixed / rejected
+- Questions for the developer
+
+Write the body to a file in the scratchpad, not a heredoc. Never merge. Give the developer the PR link and a short summary in French, including anything they must decide.
+
+## After merge: `/step done`
+
+Run this when the developer says the PR is merged.
+
+1. `git switch main && git pull --ff-only`, then `git branch -d <merged branch>` (only a branch you created).
+2. Create the branch for the next step, or a `docs/` branch if the developer has not picked the next step yet.
+3. On that branch:
+   - Tick the merged step in `PLAN.md`.
+   - Add its entry to `docs/ai-log.md`, using the format in that file. Be factual: which agents ran, what they found, what the developer changed or decided, what was rejected and why, and one lesson.
+   - If the lesson changes how agents should work, update `CLAUDE.md` or `AGENTS.md` in the same `docs:` commit and say so in the entry.
+4. Tell the developer what you recorded. The entry is reviewed with the next PR.

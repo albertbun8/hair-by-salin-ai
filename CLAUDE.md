@@ -48,7 +48,7 @@ Notes from trying the agents (step 4):
     - `git reset --hard` on `main` or on a branch that has been pushed (has an upstream or a remote branch of the same name)
     - reading or writing `.env*` files through the shell (`.env.example` is allowed)
     - it follows `git switch`/`git checkout` earlier in the same command, skips heredoc bodies, looks through `bash -c`, `timeout`, `nice`, `xargs`
-  - the guard is a guard rail for agents, not a security boundary. Known gaps: `git pull <branch>` while on `main` (a push would still be blocked), deleting remote branches, `cd` into another repo. Branch protection on GitHub (step 6) is the real backstop.
+  - the guard is a guard rail for agents, not a security boundary. Known gaps: `git pull <branch>` while on `main` (a push would still be blocked), deleting remote branches, `cd` into another repo. Branch protection on GitHub (active since step 6: PR required, `ci` green, no force push or deletion, admins included) is the real backstop.
   - tests: `npm run test:hooks`. Add a case there whenever the guard changes.
   - Claude Code reads hooks at session start; after changing them, open `/hooks` once or restart the session.
 - **Permissions:** allow lint, build, dev, format, `test:hooks`, `screenshots`, Prettier, `git status/diff/log/switch/add/commit/push` (feature branches), `git fetch`, `git pull --ff-only`, `git branch -d` and `gh pr create/view`. Deny reading `.env*`, `gh pr merge` and force-push. Personal overrides go in `.claude/settings.local.json` (gitignored).

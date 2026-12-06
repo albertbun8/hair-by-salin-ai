@@ -41,7 +41,7 @@ Booking strategy (decided 2026-12-03):
 - [ ] 17. `ReviewQuote`: the one real review
 - [ ] 18. `VisitBand`: hours table, contact info, Book button, with the footer inside the band (adjust `SiteFooter` from step 9)
 - [ ] 19. `ContactForm`: `'use client'`, controlled inputs, validation, Formspree (form ID in an env var)
-- [ ] 20. Mobile menu: `'use client'`, open/close state, `aria-expanded`, close on link click and on Escape
+- [ ] 20. Mobile menu: `'use client'`, open/close state, `aria-expanded`, close on link click and on Escape. The menu button goes on the left of the header so the name is centred on phone and tablet too (from `lg:` it already is)
 
 ## Booking (option A)
 

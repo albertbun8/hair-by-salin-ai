@@ -28,9 +28,8 @@ export const site = {
   reviewsUrl: "https://mysite.vagaro.com/hairbysalin/reviews",
 
   // Given by the developer on 2026-12-05.
-  // TODO: confirm the area code (612 is Minneapolis; Kanata is 613 or 343).
-  phone: "(612) 863-6687",
-  phoneHref: "tel:+16128636687",
+  phone: "(613) 863-6687",
+  phoneHref: "tel:+16138636687",
 
   // Confirmed by the developer on 2026-12-05.
   instagram: {

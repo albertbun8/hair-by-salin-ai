@@ -25,7 +25,7 @@ Top to bottom:
 ![Palette reference](design/palette-reference.png)
 
 - Cream background, sand / wheat placeholder blocks, warm gold accent, near-black ink for the primary "Book now" button.
-- Cormorant Garamond for display, with an *italic gold* accent phrase ("crafted by hand."); Jost for text.
+- Cormorant Garamond for display, with an _italic gold_ accent phrase ("crafted by hand."); Jost for text.
 - Small uppercase letter-spaced "eyebrow" labels in gold above titles ("Luxury colour & blonding", "The menu", "Meet your stylist").
 - Elements kept from this draft that the Studio Luna mockup does not have: the **facts strip** (15+ / Blonding / One-on-one, with dividers), the **"from [PRICE]"** service rows with a one-line description, the pricing note, and the "Meet your stylist" bio block.
 

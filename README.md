@@ -22,4 +22,4 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Vercel, Formspre
 
 ## Status
 
-Phase 0: setup. Design approved on 2026-12-05 (demo: https://claude.ai/artifact/KysNDLfamntR4diGiatj31). See `PLAN.md`.
+Phase 0: setup. Next.js 16 scaffolded (step 2). Design approved on 2026-12-05 (demo: https://claude.ai/artifact/KysNDLfamntR4diGiatj31). See `PLAN.md`.

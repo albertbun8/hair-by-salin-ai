@@ -7,13 +7,14 @@ One step = one branch = one PR, following the workflow in `AGENTS.md`. Tick a st
 Design: see `docs/design.md` (approved demo: https://claude.ai/artifact/KysNDLfamntR4diGiatj31).
 
 Booking strategy (decided 2026-12-03):
+
 - **Phase 1 (A):** the showcase site plus a `/booking` page that embeds Vagaro's booking widget. Salin's calendar, reminders, payments and cancellations stay in Vagaro.
 - **Phase 2 (B):** our own booking system, built only after Salin confirms one single calendar (leave Vagaro or sync with it), so no double bookings are possible.
 
 # Phase 0: project and agent setup
 
 - [x] 0. Folder, `AGENTS.md`, `CLAUDE.md`, `PLAN.md`, `README.md`, `.gitignore`, `git init` (prepared by hand on 2026-12-05)
-- [ ] 1. First commit and GitHub repo (`hair-by-salin-ai`), done by the developer
+- [x] 1. First commit and GitHub repo (`hair-by-salin-ai`), done by the developer
 - [ ] 2. Scaffold Next.js 16 (TypeScript, ESLint, Tailwind, `src/`, App Router, Turbopack). `create-next-app` refuses a folder that already has files: scaffold into a temp folder, then move the files in **without overwriting** our `AGENTS.md`, `CLAUDE.md`, `README.md` and `.gitignore` (merge the ignore rules). Add Prettier (default config). Clean the starter page.
 - [ ] 3. `.claude/settings.json`: permissions and hooks as described in `CLAUDE.md`. Test that the blocking hook actually blocks a push to `main`.
 - [ ] 4. Subagents in `.claude/agents/`: `nextjs-docs`, `code-reviewer`, `ui-checker`. Try each one once and adjust its prompt.
@@ -23,10 +24,12 @@ Booking strategy (decided 2026-12-03):
 # Phase 1: showcase site + Vagaro booking
 
 ## Foundation
+
 - [ ] 7. Palette in `@theme` (`globals.css`), fonts (Cormorant Garamond + Jost via `next/font` in `layout.tsx`), title and description metadata
 - [ ] 8. Data files in `src/data/`: `site.ts`, `services.ts`, `hours.ts`, `gallery.ts`, ported from `../salin_website/src/data/`. Fix on the way: `site.ts` needs `phone: "(613) 555-0142"` for display **and** `phoneHref: "tel:+16135550142"`. Keep the `TODO` placeholder markers.
 
 ## Components (mobile-first, then `md:` / `lg:`)
+
 - [ ] 9. `SiteFooter`: name + location, links (Book now, Reviews, Instagram, phone), copyright. External links open in a new tab with `rel="noopener noreferrer"`; wrapping nav needs vertical gap.
 - [ ] 10. `SiteHeader`: announcement bar ("Kanata, Ontario · By appointment only") + static header (links, centred name, Book now)
 - [ ] 11. `Hero`: sand background, uppercase headline with italic gold accent, one button + down arrow (the marble comes later)
@@ -41,11 +44,13 @@ Booking strategy (decided 2026-12-03):
 - [ ] 20. Mobile menu: `'use client'`, open/close state, `aria-expanded`, close on link click and on Escape
 
 ## Booking (option A)
+
 - [ ] 21. Get the Vagaro booking widget embed code (Vagaro business settings, or ask Salin). Developer task.
 - [ ] 22. `app/booking/page.tsx`: page title, short intro, the embedded widget, fallback link to Vagaro if it fails to load
 - [ ] 23. Point every "Book now" button to `/booking` instead of the external Vagaro URL
 
 ## Polish
+
 - [ ] 24. Marble hero background (SVG or image)
 - [ ] 25. One motion: hero fade-in, off under `prefers-reduced-motion`
 - [ ] 26. Full check at 360px, 768px and 1280px, plus dark mode, plus a Lighthouse run (accessibility and performance)

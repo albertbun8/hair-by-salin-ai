@@ -180,3 +180,19 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - Getting around a site's bot protection is not a call for an agent to make.
   - Placeholders must look like placeholders (`null`, `[PRICE]`). Plausible sample text, such as a pricing policy, is invented content even when marked TODO in code.
   - AGENTS.md already records the content rule; no other change.
+
+## Step 9: site footer (PR #8, 2026-12-06)
+
+- Agents used:
+  - `ui-checker` at 360 / 768 / 1280, light and dark. It found the 768px row cramped; the row layout moved to `lg:`.
+  - `code-reviewer`: nothing blocking.
+- What the developer changed or decided:
+  - Confirmed Instagram @hairbysalin and gave the phone number.
+  - The agent questioned the area code (612 is Minneapolis) in the PR; the developer confirmed 613 after merging. The fix went into a follow-up PR (#9).
+- Review findings fixed / rejected:
+  - Fixed: the 768px layout (from `ui-checker`).
+  - Accepted as is: the copyright year is computed at build time (the site is redeployed on every merge); `onband` on `band` at 4.42:1, the same pair as the accepted gold contrast.
+- Lesson for next time:
+  - Check the PR state before pushing a follow-up commit: a push to a merged branch recreates it on the remote and changes nothing on `main`. A fix after a merge needs its own branch from `main`.
+  - Auto mode refused a chained command that also deleted branches; keep branch deletion separate and ask the developer first.
+  - `/step` already checks the PR state before planning; no rule change.

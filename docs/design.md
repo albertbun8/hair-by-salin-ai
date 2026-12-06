@@ -30,7 +30,8 @@ Top to bottom:
 - Small uppercase letter-spaced "eyebrow" labels in gold above titles ("Luxury colour & blonding", "The menu", "Meet your stylist").
 - Elements kept from this draft that the Studio Luna mockup does not have: the **facts strip** (15+ / Blonding / One-on-one, with dividers), the service rows with a price on the right ("from $X" when Vagaro says "Starting at") and the description under the name when there is one, and the "Meet your stylist" bio block.
 
-- Services come from Vagaro in 7 categories (`serviceCategories` in `src/data/services.ts`): the menu shows them by category, Products included (developer, 2026-12-06: keep everything Vagaro shows).
+- Services come from Vagaro in 7 categories (`serviceCategories` in `src/data/services.ts`): the menu shows them by category, Products included (developer, 2026-12-06: keep everything Vagaro shows). Each category is a `<details>` (no JavaScript); only "Hair Colour and Other", Salin's speciality, is open on load. Products show "$0" as on Vagaro. No pricing note (the demo's was invented).
+- Like the hyphen, Cormorant's "+" is small and sits low: in service names it is set in Jost.
 
 Colour tokens are the ones in `AGENTS.md` (`@theme`, `light-dark()`).
 

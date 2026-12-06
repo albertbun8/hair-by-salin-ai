@@ -270,3 +270,19 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
 - Lesson for next time:
   - The step 11 lesson paid off: zooming into the display type caught Cormorant's old-style figures before the developer had to. Recorded as a rule in `docs/design.md` (lining figures for numbers).
   - When a check agent cannot exercise something (here a hash jump), run it from the main session rather than leave it unverified.
+
+## Step 13: ArchFrame (PR #14, 2026-12-06)
+
+- Agents used:
+  - `ui-checker` at 360 / 768 / 1280, light and dark, on a throwaway `/zz-arch` preview page: ready. It found the outline concentric and noted the faint wheat outline in dark mode. It could not test a real child in the arch.
+  - The main session added a test child to the preview to confirm the arch clips its content.
+  - `code-reviewer`: nothing blocking. It flagged that the preview page would ship if committed, and the hardcoded placeholder strings.
+- What the developer changed or decided:
+  - Ship the component alone, checked on a preview page, rather than merge it into step 14.
+  - Tailwind utilities instead of custom CSS (the plan's wording was updated).
+  - Kept the faint arch outline in dark mode ("the arch looks good from the screenshots").
+- Review findings fixed / rejected:
+  - Fixed: preview page deleted before commit, with the build checked to list only `/` and `/_not-found`; the placeholder caption moved to `src/data/placeholders.ts` with a TODO marker; the `children` doc says to pass `sizes` with `next/image fill`.
+  - Noted, no change: the 3:4 ratio is fixed (enough for steps 14 and 15).
+- Lesson for next time:
+  - A throwaway preview page is a good way to check a component no page uses yet. Delete it before committing, then rebuild: `tsc` can fail on stale `.next` types right after deleting a route, until the build regenerates them.

@@ -254,3 +254,19 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - A blocked or broken source is worth retrying later, plainly: the data came through without any workaround.
   - Parse scraped text with a script and have the reviewer re-check it with its own script; that made "word for word" verifiable.
   - Two open PRs that both touch the README status line will conflict; keep status edits to the step's own PR and expect to update the second one.
+
+## Step 12: facts strip (PR #13, 2026-12-06)
+
+- Agents used:
+  - `ui-checker` at 360 / 768 / 1280, light and dark: ready. It suggested matching the header width and noted the faint labels.
+  - `code-reviewer`: nothing blocking, a stale comment and a hardcoded `aria-label`.
+  - The main session zoomed into the crops and switched "15+" to lining figures, then clicked the hero arrow in Chrome to confirm the `#facts` jump, which `ui-checker` could not test.
+- What the developer changed or decided:
+  - Kept the three demo facts; "One-on-one / Every appointment" is marked TODO for Salin.
+  - Kept the hero eyebrow gold on sand for now; re-check on the marble in step 24.
+- Review findings fixed / rejected:
+  - Fixed: strip width `max-w-6xl` (as the header); the hero arrow comment; the `aria-label` moved to `src/data/facts.ts`; commits split by file.
+  - Kept: the 11px muted labels (about 5.6:1, passes; as in the demo).
+- Lesson for next time:
+  - The step 11 lesson paid off: zooming into the display type caught Cormorant's old-style figures before the developer had to. Recorded as a rule in `docs/design.md` (lining figures for numbers).
+  - When a check agent cannot exercise something (here a hash jump), run it from the main session rather than leave it unverified.

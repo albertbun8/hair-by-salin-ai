@@ -33,8 +33,8 @@ Booking strategy (decided 2026-12-03):
 - [x] 9. `SiteFooter`: name + location, links (Book now, Reviews, Instagram, phone), copyright. External links open in a new tab with `rel="noopener noreferrer"`; wrapping nav needs vertical gap.
 - [x] 10. `SiteHeader`: announcement bar ("Kanata, Ontario · By appointment only") + static header (links, centred name, Book now)
 - [x] 11. `Hero`: sand background, uppercase headline with italic gold accent, one button + down arrow (the marble comes later). Replaces the placeholder `page.tsx` from step 7; its strings move to `src/data/`
-- [ ] 12. `FactsStrip`: 3 columns with dividers
-- [ ] 13. `ArchFrame`: reusable arch with offset outline (custom CSS in `globals.css`)
+- [x] 12. `FactsStrip`: 3 columns with dividers
+- [ ] 13. `ArchFrame`: reusable arch with offset outline (Tailwind utilities, no custom CSS: `rounded-t-full`, `aspect-[3/4]`, an absolute outline), `light` and `band` tones, checked on a throwaway preview page until step 14 uses it
 - [ ] 14. `ServiceMenu`: render by category from `serviceCategories` in `services.ts` (44 real services in 7 categories from Vagaro, Products included), "from $X" for `startingAt`, arch on the left (sticky on desktop)
 - [ ] 15. `AboutBand`: gold band, arch + bio
 - [ ] 16. `GalleryGrid`: 6 placeholder images in `public/images/gallery/01.jpg`–`06.jpg`, `next/image` with `fill`, taller middle column, 2 columns on phone, 2 entries without `caption`

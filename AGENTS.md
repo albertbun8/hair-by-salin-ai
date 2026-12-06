@@ -60,7 +60,7 @@ PLAN.md step N: <title>
 ## Stack
 
 - Next.js 16 (App Router, `src/` directory, Turbopack), React 19, TypeScript (strict)
-- Tailwind CSS v4: no config file; the theme lives in `src/app/globals.css` (`@theme`)
+- Tailwind CSS v4: no config file; the theme lives in `src/app/globals.css` (`@theme`). Tailwind runs through the `@tailwindcss/turbopack` loader declared in `next.config.ts` (no PostCSS config).
 - Fonts via `next/font/google`: Cormorant Garamond (display, `font-serif`) and Jost (text, `font-sans`)
 - Prettier (default config) for formatting
 - Hosting: Vercel. Contact form: Formspree.
@@ -71,7 +71,8 @@ PLAN.md step N: <title>
 - `npm run dev`: dev server on http://localhost:3000 (also rewrites the Next.js block at the end of this file; commit it, don't fight it)
 - `npm run build`: production build
 - `npm run lint`: ESLint
-- `npx prettier --check .`: formatting
+- `npm run format`: format everything with Prettier (from step 3, a hook also formats each edited file)
+- `npm run format:check`: check formatting without writing
 
 ## Design
 
@@ -84,7 +85,9 @@ PLAN.md step N: <title>
 - Palette in `@theme`, each colour with a `light-dark()` value so dark mode follows the system. Use the classes (`bg-sand`, `text-gold`, `border-line`, `bg-band text-onband`), never raw hex in components:
 
 ```css
-:root { color-scheme: light dark; }
+:root {
+  color-scheme: light dark;
+}
 
 @theme {
   --color-bg: light-dark(#f6f1eb, #1c1815);
@@ -114,3 +117,21 @@ PLAN.md step N: <title>
 - Real: name "Hair by Salin" (lowercase "by"), stylist Salin Han, Kanata, Ontario, 15+ years of experience, specialities: luxury colour, blonding, modern styling. Private studio; the exact address is sent with the booking confirmation. One real review: "Exceptional service, exceeded all expectations! Highly recommended!" by Alison K.
 - Current site, the starting point to replace: https://mysite.vagaro.com/hairbysalin/home. Reviews: https://mysite.vagaro.com/hairbysalin/reviews.
 - Still needed from Salin: services with prices and durations, hours, phone, Instagram handle, photos, portrait, bio in her own words, more reviews. Until then, use the sample data from the twin repo, marked as placeholder.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

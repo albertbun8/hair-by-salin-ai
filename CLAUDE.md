@@ -18,12 +18,12 @@ The developer usually writes in French: answer in French; code, commits, PRs and
 
 ## Agent roster (`.claude/agents/`, built in PLAN.md phase 0)
 
-| Agent | Job | Tools | When |
-| --- | --- | --- | --- |
-| main session | Orchestrates and implements the step | all | always |
-| `nextjs-docs` | Answers "how does X work in this Next.js version" from `node_modules/next/dist/docs/`, returns the answer with the doc path | read-only | before using an API you are not sure about |
-| `code-reviewer` | Reviews `git diff main...HEAD` for bugs, conventions from `AGENTS.md`, accessibility, invented content | read-only + `git diff` | every PR, before opening it |
-| `ui-checker` | Runs the dev server, screenshots at 360 / 768 / 1280 in light and dark, checks tap targets, focus and contrast, reports issues with the screenshots | Bash, browser | every UI step |
+| Agent           | Job                                                                                                                                                 | Tools                  | When                                       |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ------------------------------------------ |
+| main session    | Orchestrates and implements the step                                                                                                                | all                    | always                                     |
+| `nextjs-docs`   | Answers "how does X work in this Next.js version" from `node_modules/next/dist/docs/`, returns the answer with the doc path                         | read-only              | before using an API you are not sure about |
+| `code-reviewer` | Reviews `git diff main...HEAD` for bugs, conventions from `AGENTS.md`, accessibility, invented content                                              | read-only + `git diff` | every PR, before opening it                |
+| `ui-checker`    | Runs the dev server, screenshots at 360 / 768 / 1280 in light and dark, checks tap targets, focus and contrast, reports issues with the screenshots | Bash, browser          | every UI step                              |
 
 The main session decides what to act on from their reports and records rejected findings in the PR.
 

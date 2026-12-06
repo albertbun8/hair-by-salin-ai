@@ -27,13 +27,15 @@ Top to bottom:
 - Cream background, sand / wheat placeholder blocks, warm gold accent, near-black ink for the primary "Book now" button.
 - Cormorant Garamond for display, with an _italic gold_ accent phrase ("crafted by hand."); Jost for text.
 - Small uppercase letter-spaced "eyebrow" labels in gold above titles ("Luxury colour & blonding", "The menu", "Meet your stylist").
-- Elements kept from this draft that the Studio Luna mockup does not have: the **facts strip** (15+ / Blonding / One-on-one, with dividers), the **"from [PRICE]"** service rows with a one-line description, the pricing note, and the "Meet your stylist" bio block.
+- Elements kept from this draft that the Studio Luna mockup does not have: the **facts strip** (15+ / Blonding / One-on-one, with dividers), the service rows with a price on the right ("from $X" when Vagaro says "Starting at") and the description under the name when there is one, and the "Meet your stylist" bio block.
+
+- Services come from Vagaro in 7 categories (`serviceCategories` in `src/data/services.ts`): the menu shows them by category, Products included (developer, 2026-12-06: keep everything Vagaro shows).
 
 Colour tokens are the ones in `AGENTS.md` (`@theme`, `light-dark()`).
 
 ## Merged section order
 
-Announcement bar → Header → Hero (marble) → Facts strip → Services (arch left) → About (band) → Gallery (taller middle) → Review → Visit + contact form (band, footer inside) → end.
+Announcement bar → Header → Hero (marble) → Facts strip → Services (arch left) → About (band) → Gallery (taller middle) → Reviews → Visit + contact form (band, footer inside) → end.
 
 ## Notes
 

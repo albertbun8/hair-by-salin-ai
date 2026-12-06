@@ -39,7 +39,7 @@ export default function Hero() {
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
 
-        {/* The facts strip (#facts) arrives in PLAN.md step 12. */}
+        {/* Jumps to the facts strip right below (FactsStrip, #facts). */}
         <div className="mt-14 md:mt-16">
           <a
             href="#facts"

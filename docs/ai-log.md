@@ -196,3 +196,24 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - Check the PR state before pushing a follow-up commit: a push to a merged branch recreates it on the remote and changes nothing on `main`. A fix after a merge needs its own branch from `main`.
   - Auto mode refused a chained command that also deleted branches; keep branch deletion separate and ask the developer first.
   - `/step` already checks the PR state before planning; no rule change.
+
+## Step 10: announcement bar and site header (PR #10, 2026-12-06)
+
+- Agents used:
+  - `ui-checker` at 360 / 768 / 1280, light and dark. It found the "Visit" link only 37px wide; fixed with `min-w-11`.
+  - `code-reviewer`: nothing blocking, five findings.
+  - The main session looked at the header crops itself and caught the 12px announcement wrapping onto two lines at 360px. That came from one of the reviewer's fixes; it went back to 11px on phones.
+- What the developer changed or decided:
+  - Accepted nav links that point to sections not built yet (steps 14 to 18).
+  - Confirmed the announcement wording "Kanata, Ontario · By appointment only"; the TODO was removed.
+  - Chose to widen the footer to `max-w-6xl` in step 18, so its edges line up with the header.
+  - Asked why the colours differed from the demo: the site follows the system's dark mode, while the demo opens in light. No change.
+- Review findings fixed / rejected:
+  - Fixed: nav links through `next/link`; the "Visit" tap-target width; the announcement text size (11px on phones, 12px from `sm:`).
+  - Rejected or deferred:
+    - dead nav anchors, accepted by the developer;
+    - the name is not centred below `lg:`; deferred to step 20, where the menu button takes the left slot (recorded in `PLAN.md`);
+    - no navigation on phone and tablet until step 20, as the plan expects.
+- Lesson for next time:
+  - A reviewer's fix can break the layout: look at the screenshots again after applying review findings, not only before.
+  - `git add -A` before a split commit put the docs into the feature commit; stage files by name. No rule change.

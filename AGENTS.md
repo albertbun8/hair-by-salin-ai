@@ -101,6 +101,7 @@ PLAN.md step N: <title>
   --color-sand: light-dark(#e6daca, #2e2722);
   --color-wheat: light-dark(#d8c4a6, #5c4b39);
   --color-ink: light-dark(#2a2522, #efe7dd);
+  --color-hero-ink: light-dark(#4a3a2c, #efe7dd);
   --color-muted: light-dark(#6b5f55, #b5a797);
   --color-gold: light-dark(#8b6a3e, #d2ae7c);
   --color-band: light-dark(#8b6a3e, #4e3923);
@@ -125,7 +126,7 @@ PLAN.md step N: <title>
 - **Source of truth for content (developer, 2026-12-05):** all data (services, prices, durations, reviews, hours, contact) comes from the current Vagaro site. What it showed on 2026-12-05, copied into `src/data/site.ts`: the intro paragraph, the tagline "Dedicated to Helping You Feel Your Best" and the line "Your journey to confidence, balance, and self-care starts here." On 2026-12-05 the services and reviews widget did not render for an automated browser. On 2026-12-06 Vagaro was back and a plain headless Chrome load worked: the full service menu (44 entries in 7 categories, prices, "Starting at" flags, descriptions) and the reviews were copied into `src/data/services.ts` and `src/data/reviews.ts`. That copy is the final data (developer, 2026-12-06): word for word, typos and the $0 products included; changes are made with Salin when the site is presented to her. Vagaro shows no durations, so `durationMinutes` stays `null`. Hours are not scraped (too deep in the site); see below. Do not try to get around the site's bot protection.
 - Prices: `{ amount, startingAt }` (Vagaro's "Starting at" is shown as "from $X"), `"consultation"` for Colour Correction (Vagaro: $0 and a free 15-minute consultation) and `"complimentary"` for the Complimentary Consultation (developer, 2026-12-06).
 - Working days (developer, 2026-12-06, to confirm with Salin): mainly Tuesday, Wednesday, Friday and Saturday, in `src/data/hours.ts`. No times are published; live availability comes later with booking.
-- Everything still marked `// TODO: placeholder` in `src/data/` is sample data (the gallery; the hero headline too once step 11 moves it to `src/data/hero.ts`). Do not render sample text in a way that reads as a real policy or price.
+- Everything still marked `// TODO: placeholder` in `src/data/` is sample data or unconfirmed (the gallery, the hero headline in `src/data/hero.ts`). Do not render sample text in a way that reads as a real policy or price.
 - Given or confirmed by the developer on 2026-12-05: phone (613) 863-6687, Instagram @hairbysalin. Confirmed on 2026-12-06: the announcement line "Kanata, Ontario · By appointment only".
 - Still needed from Salin herself (not on the Vagaro site): photos, portrait, bio in her own words. Until then, use the sample data from the twin repo, marked as placeholder.
 

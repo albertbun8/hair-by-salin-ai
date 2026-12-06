@@ -24,7 +24,8 @@ Top to bottom:
 
 ![Palette reference](design/palette-reference.png)
 
-- Cream background, sand / wheat placeholder blocks, warm gold accent, near-black ink for the primary "Book now" button.
+- Cream background, sand / wheat placeholder blocks, warm gold accent, near-black ink for the "Book now" button in the header; the hero's "Book appointment" button is filled with the band gold, as in the demo.
+- The hero headline uses a warmer brown, `hero-ink` (`#4a3a2c`, same as `ink` in dark mode), as in the demo. The hero sits on `sand` until the marble arrives (PLAN.md step 24).
 - Cormorant Garamond for display, with an _italic gold_ accent phrase ("crafted by hand."); Jost for text.
 - Small uppercase letter-spaced "eyebrow" labels in gold above titles ("Luxury colour & blonding", "The menu", "Meet your stylist").
 - Elements kept from this draft that the Studio Luna mockup does not have: the **facts strip** (15+ / Blonding / One-on-one, with dividers), the service rows with a price on the right ("from $X" when Vagaro says "Starting at") and the description under the name when there is one, and the "Meet your stylist" bio block.

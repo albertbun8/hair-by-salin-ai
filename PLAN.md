@@ -18,7 +18,7 @@ Booking strategy (decided 2026-12-03):
 - [x] 2. Scaffold Next.js 16 (TypeScript, ESLint, Tailwind, `src/`, App Router, Turbopack). `create-next-app` refuses a folder that already has files: scaffold into a temp folder, then move the files in **without overwriting** our `AGENTS.md`, `CLAUDE.md`, `README.md` and `.gitignore` (merge the ignore rules). Add Prettier (default config). Clean the starter page.
 - [x] 3. `.claude/settings.json`: permissions and hooks as described in `CLAUDE.md`. Test that the blocking hook actually blocks a push to `main`.
 - [x] 4. Subagents in `.claude/agents/`: `nextjs-docs`, `code-reviewer`, `ui-checker`. Try each one once and adjust its prompt.
-- [ ] 5. `/step` skill in `.claude/skills/step/`, plus `docs/ai-log.md` with its header
+- [x] 5. `/step` skill in `.claude/skills/step/`, plus `docs/ai-log.md` with its header
 - [ ] 6. GitHub: PR template (`.github/pull_request_template.md`, from `AGENTS.md`), CI workflow running lint + build on every PR, branch protection on `main` (PR required, CI green)
 
 # Phase 1: showcase site + Vagaro booking

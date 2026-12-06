@@ -255,6 +255,32 @@ function audit() {
   return issues;
 }
 
+// next/image loads below-the-fold images lazily: scroll through the page so
+// they start, wait until every image has loaded, then go back to the top.
+async function loadLazyImages(page) {
+  await page.evaluate(async () => {
+    const step = window.innerHeight;
+    for (let y = 0; y < document.body.scrollHeight; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    // A lazy image that never enters the viewport (hidden, in a closed menu)
+    // never fires load or error: give up after 8 seconds rather than hang.
+    const loaded = Promise.all(
+      [...document.images].map((img) =>
+        img.complete
+          ? null
+          : new Promise((r) => {
+              img.addEventListener("load", r, { once: true });
+              img.addEventListener("error", r, { once: true });
+            }),
+      ),
+    );
+    await Promise.race([loaded, new Promise((r) => setTimeout(r, 8000))]);
+    window.scrollTo(0, 0);
+  });
+}
+
 // Tabs through the page and reports focused elements with no visible focus style.
 async function checkFocus(page) {
   const issues = [];
@@ -333,6 +359,7 @@ async function main() {
           await page.addStyleTag({
             content: "nextjs-portal { display: none !important; }",
           });
+          await loadLazyImages(page);
           const file = path.join(OUT, fileName(p, width, scheme));
           await page.screenshot({ path: file, fullPage: true });
           const issues = [

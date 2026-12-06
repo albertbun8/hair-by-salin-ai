@@ -36,7 +36,7 @@ export default function ArchFrame({
       <div
         className={`relative aspect-[3/4] overflow-hidden rounded-t-full ${fill}`}
       >
-        {/* TODO: placeholder block until real photos arrive (PLAN.md step 28). */}
+        {/* Fallback when a section has no photo: a labelled placeholder block. */}
         {children ?? (
           <div
             role="img"

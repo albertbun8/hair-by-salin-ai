@@ -7,21 +7,21 @@ export type Day =
   | "Saturday"
   | "Sunday";
 
-export type WorkingDay = {
+export type OpeningHours = {
   dayOfWeek: Day;
-  /** Whether Salin usually takes appointments that day. */
-  working: boolean;
+  /** 24-hour "HH:MM" times, or `null` when closed. */
+  hours: { from: string; to: string } | null;
 };
 
-// TODO: confirm with Salin. Usual working days given by the developer on
-// 2026-12-06 ("mainly Tuesday, Wednesday, Friday and Saturday"). Times are not
-// published; live availability comes with booking (PLAN.md steps 22 and 33).
-export const workingDays: WorkingDay[] = [
-  { dayOfWeek: "Monday", working: false },
-  { dayOfWeek: "Tuesday", working: true },
-  { dayOfWeek: "Wednesday", working: true },
-  { dayOfWeek: "Thursday", working: false },
-  { dayOfWeek: "Friday", working: true },
-  { dayOfWeek: "Saturday", working: true },
-  { dayOfWeek: "Sunday", working: false },
+// Salin's hours, copied from the Vagaro "About Me" page on 2026-12-06
+// (https://mysite.vagaro.com/hairbysalin/about-me). Live availability comes
+// with booking (PLAN.md steps 22 and 33).
+export const openingHours: OpeningHours[] = [
+  { dayOfWeek: "Monday", hours: null },
+  { dayOfWeek: "Tuesday", hours: { from: "10:00", to: "19:00" } },
+  { dayOfWeek: "Wednesday", hours: { from: "09:00", to: "17:00" } },
+  { dayOfWeek: "Thursday", hours: null },
+  { dayOfWeek: "Friday", hours: { from: "09:00", to: "18:00" } },
+  { dayOfWeek: "Saturday", hours: { from: "09:00", to: "16:00" } },
+  { dayOfWeek: "Sunday", hours: null },
 ];

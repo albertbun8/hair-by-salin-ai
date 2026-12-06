@@ -8,7 +8,6 @@ export type Fact = { value: string; label: string };
 export const facts: Fact[] = [
   { value: `${site.yearsExperience}+`, label: "Years of experience" },
   { value: "Blonding", label: "Specialist" },
-  // TODO: placeholder. From the design demo, inferred from the private studio;
-  // to be confirmed by Salin.
+  // Confirmed by Salin's bio on Vagaro: "a personalized, one-on-one experience".
   { value: "One-on-one", label: "Every appointment" },
 ];

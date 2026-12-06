@@ -17,8 +17,17 @@ export const site = {
   closingLine:
     "Your journey to confidence, balance, and self-care starts here.",
 
-  addressNote:
-    "Private studio in Kanata. The exact address is sent with your booking confirmation.",
+  // From the Vagaro "About Me" page (2026-12-06), where it is public:
+  // "471 Terry Fox Drive Kanata, Unit 60 Located in Visualize Hair Concept,
+  // Ottawa, CA-ON K2T 0A3".
+  address: {
+    street: "471 Terry Fox Drive, Unit 60",
+    venue: "Located in Visualize Hair Concept",
+    locality: "Kanata",
+    city: "Ottawa",
+    region: "ON",
+    postalCode: "K2T 0A3",
+  },
   // Confirmed by the developer on 2026-12-06.
   announcement: "Kanata, Ontario · By appointment only",
 

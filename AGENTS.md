@@ -64,7 +64,7 @@ PLAN.md step N: <title>
 
 - Next.js 16 (App Router, `src/` directory, Turbopack), React 19, TypeScript (strict)
 - Tailwind CSS v4: no config file; the theme lives in `src/app/globals.css` (`@theme`). Tailwind runs through the `@tailwindcss/turbopack` loader declared in `next.config.ts` (no PostCSS config).
-- Fonts via `next/font/google` in `layout.tsx`: Cormorant Garamond (display, `font-serif`, 300/400/500 + italic) and Jost (text, `font-sans`, 300/400/500; body text is Jost 300), mapped to Tailwind in `@theme inline`
+- Fonts via `next/font/google` in `layout.tsx`: Cormorant Garamond (display, `font-serif`, 300/400/500 + italic) and Jost (text, `font-sans`, 300/400/500; body text is Jost 300), mapped to Tailwind in `@theme inline`. Only weights 300/400/500 are loaded: no `font-semibold`/`font-bold` (use `font-medium` for emphasis), and italics only in `font-serif` (Jost has no italic loaded)
 - Prettier (default config) for formatting
 - Hosting: Vercel. Contact form: Formspree.
 - Booking, phase 1: a `/booking` page embedding the Vagaro widget, with `https://mysite.vagaro.com/hairbysalin/book-now` as fallback link. Phase 2: our own booking system (see `PLAN.md`).
@@ -95,6 +95,7 @@ PLAN.md step N: <title>
 }
 
 @theme {
+  --color-*: initial;
   --color-bg: light-dark(#f6f1eb, #1c1815);
   --color-alt: light-dark(#fbf8f4, #231e1a);
   --color-sand: light-dark(#e6daca, #2e2722);

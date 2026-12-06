@@ -36,4 +36,12 @@ export const site = {
     handle: "@hairbysalin",
     url: "https://instagram.com/hairbysalin",
   },
+  // Header navigation. The anchors point to home-page sections built in
+  // PLAN.md steps 14 to 18; until then they lead nowhere.
+  nav: [
+    { label: "Services", href: "/#services" },
+    { label: "About", href: "/#about" },
+    { label: "Gallery", href: "/#gallery" },
+    { label: "Visit", href: "/#visit" },
+  ],
 } as const;

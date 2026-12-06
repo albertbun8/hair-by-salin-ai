@@ -1,3 +1,4 @@
+import Image from "next/image";
 import ArchFrame from "@/components/ArchFrame";
 import { about } from "@/data/about";
 
@@ -8,11 +9,15 @@ export default function AboutBand() {
       className="scroll-mt-4 bg-band px-6 py-16 text-onband md:py-24"
     >
       <div className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-[20rem_1fr] lg:gap-16">
-        <ArchFrame
-          tone="band"
-          className="mx-auto w-full max-w-60 md:max-w-xs"
-          placeholderLabel={about.portraitLabel}
-        />
+        <ArchFrame tone="band" className="mx-auto w-full max-w-60 md:max-w-xs">
+          <Image
+            src={about.portrait.src}
+            alt={about.portrait.alt}
+            fill
+            sizes="(min-width: 768px) 292px, 212px"
+            className="object-cover"
+          />
+        </ArchFrame>
 
         <div className="min-w-0 text-center lg:text-left">
           <p className="text-xs font-medium tracking-[0.28em] uppercase">

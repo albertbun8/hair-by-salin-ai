@@ -13,6 +13,10 @@ export const about = {
     "Specializing in both men’s and women’s hair, Salin is especially known for her expertise in balayage and highlights, creating beautifully blended, natural-looking colour. She also provides keratin treatments for smooth, healthy hair, along with precision cuts and styling that enhance each client’s unique features.",
     "With nearly two decades in the industry, Salin combines technical skill, creativity, and attention to detail to deliver consistently exceptional results. Whether you’re looking for a subtle refresh or a complete transformation, you’re in expert hands with Salin.",
   ],
-  portraitLabel: `Placeholder for a portrait of ${site.stylist}`,
+  // From the Vagaro "About Me" page (2026-12-06), with the developer's OK.
+  portrait: {
+    src: "/images/salin-portrait.jpg",
+    alt: `${site.stylist}, smiling, in the salon`,
+  },
   link: { label: "Read her reviews", href: site.reviewsUrl },
 } as const;

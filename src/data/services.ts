@@ -415,7 +415,11 @@ export const servicesSection = {
   title: "Services",
   /** Category open when the page loads: Salin's speciality. */
   openCategoryId: "hair-colour-and-other",
-  photoLabel: "Placeholder for a photo of Salin's colour work",
+  // Salin's photo from her Vagaro home page (2026-12-06), as for the gallery.
+  photo: {
+    src: "/images/services.jpg",
+    alt: "Long golden-blonde waves with lighter blonde strands, seen from the back",
+  },
   cta: "Book a service",
   priceLabels: {
     from: "from",

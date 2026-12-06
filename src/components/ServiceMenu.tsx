@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Fragment } from "react";
 import ArchFrame from "@/components/ArchFrame";
 import {
@@ -44,10 +45,15 @@ export default function ServiceMenu() {
         </h2>
 
         <div className="mt-10 grid gap-12 md:mt-14 lg:grid-cols-[20rem_1fr] lg:items-start lg:gap-16">
-          <ArchFrame
-            className="mx-auto w-full max-w-60 md:max-w-xs lg:sticky lg:top-8"
-            placeholderLabel={servicesSection.photoLabel}
-          />
+          <ArchFrame className="mx-auto w-full max-w-60 md:max-w-xs lg:sticky lg:top-8">
+            <Image
+              src={servicesSection.photo.src}
+              alt={servicesSection.photo.alt}
+              fill
+              sizes="(min-width: 768px) 292px, 212px"
+              className="object-cover"
+            />
+          </ArchFrame>
 
           <div className="min-w-0">
             {serviceCategories.map((category) => (

@@ -3,15 +3,23 @@
 // Used by the `ui-checker` subagent (.claude/agents/ui-checker.md).
 //
 // Usage:
-//   npm run screenshots                       # starts `next dev` on port 3100, checks "/"
-//   npm run screenshots -- /booking /         # several paths
-//   npm run screenshots -- --url http://localhost:3000   # reuse a running server
+//   npm run screenshots                       # checks "/"
+//   npm run screenshots -- / /booking         # several paths
+//   npm run screenshots -- --url http://localhost:3000   # a server of your choice
 //
-// Output in .screenshots/ (gitignored): one PNG per path x width x scheme,
-// and report.json with the issues found. Uses the installed Google Chrome
-// (no browser download).
+// Server: reuses the dev server already running for this project (found through
+// `.next/dev/lock`, which `next dev` writes), else starts `next dev` on port 3100
+// and stops it at the end. Next.js allows one dev server per project.
+//
+// Browser: the installed Google Chrome; falls back to Playwright's Chromium
+// (`npx playwright install chromium`) where Chrome is missing, e.g. in CI.
+//
+// Output in .screenshots/ (gitignored): one full-page PNG per path x width x
+// scheme, and report.json with the issues found. The Next.js dev overlay is
+// hidden in the screenshots.
 
 import { spawn } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
@@ -19,55 +27,116 @@ import { chromium } from "playwright";
 const WIDTHS = [360, 768, 1280];
 const SCHEMES = ["light", "dark"];
 const OUT = path.resolve(".screenshots");
+const LOCK = path.resolve(".next/dev/lock");
 const PORT = 3100;
+const MAX_TABS = 80;
 
 const argv = process.argv.slice(2);
 const urlIndex = argv.indexOf("--url");
 const baseUrl = urlIndex === -1 ? null : argv[urlIndex + 1];
-const paths = argv.filter(
-  (a, i) => a.startsWith("/") && !(urlIndex !== -1 && i === urlIndex + 1),
-);
+const paths = argv
+  .filter(
+    (a, i) => !a.startsWith("--") && !(urlIndex !== -1 && i === urlIndex + 1),
+  )
+  .map((a) => (a.startsWith("/") ? a : `/${a}`));
 if (paths.length === 0) paths.push("/");
 
-// Starts `next dev`, or reuses the dev server already running for this
-// project (Next.js allows only one per project directory).
+const alive = (pid) => {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/** URL of the dev server already running for this project, if any. */
+function runningServer() {
+  if (!existsSync(LOCK)) return null;
+  try {
+    const lock = JSON.parse(readFileSync(LOCK, "utf8"));
+    return lock.pid && alive(lock.pid) ? lock.appUrl : null;
+  } catch {
+    return null;
+  }
+}
+
+async function answers(url) {
+  try {
+    await fetch(url);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+let server = null;
+const stopServer = () => {
+  if (!server) return;
+  try {
+    process.kill(-server.pid);
+  } catch {
+    // already gone
+  }
+  server = null;
+};
+for (const signal of ["SIGINT", "SIGTERM"])
+  process.on(signal, () => {
+    stopServer();
+    process.exit(130);
+  });
+
 async function startServer() {
-  const server = spawn("npx", ["next", "dev", "-p", String(PORT)], {
+  const existing = runningServer();
+  if (existing) {
+    console.log(`Reusing the dev server already running at ${existing}`);
+    return existing;
+  }
+  const url = `http://localhost:${PORT}`;
+  if (await answers(url))
+    throw new Error(
+      `Port ${PORT} is used by another app. Stop it, or pass --url for this project's server.`,
+    );
+  server = spawn("npx", ["next", "dev", "-p", String(PORT)], {
     stdio: ["ignore", "pipe", "pipe"],
     detached: true,
+    env: { ...process.env, NO_COLOR: "1" },
   });
   let output = "";
   server.stdout.on("data", (d) => (output += d));
   server.stderr.on("data", (d) => (output += d));
   let exited = false;
   server.on("exit", () => (exited = true));
-  const stop = () => {
-    try {
-      process.kill(-server.pid);
-    } catch {
-      // already gone
-    }
-  };
-  const url = `http://localhost:${PORT}`;
   for (let i = 0; i < 60; i++) {
-    const existing = output.match(
-      /Another next dev server is already running[\s\S]*?Local:\s*(http:\/\/\S+)/,
-    );
-    if (existing) {
-      stop();
-      console.log(`Reusing the dev server already running at ${existing[1]}`);
-      return { server: null, url: existing[1] };
+    // Lost a race with another `next dev`: use that one.
+    if (exited || /already running/.test(output)) {
+      stopServer();
+      const other = runningServer();
+      if (other) {
+        console.log(`Reusing the dev server already running at ${other}`);
+        return other;
+      }
+      break;
     }
-    if (exited) break;
-    try {
-      if ((await fetch(url)).status < 500) return { server, url };
-    } catch {
-      // not up yet
-    }
+    if (await answers(url)) return url;
     await new Promise((r) => setTimeout(r, 1000));
   }
-  stop();
+  stopServer();
   throw new Error(`next dev did not start on ${url}:\n${output}`);
+}
+
+async function launchBrowser() {
+  try {
+    return await chromium.launch({ channel: "chrome" });
+  } catch {
+    try {
+      return await chromium.launch();
+    } catch {
+      throw new Error(
+        "No browser: install Google Chrome, or run `npx playwright install chromium`.",
+      );
+    }
+  }
 }
 
 // Runs in the page. Returns the issues found at the current viewport.
@@ -99,12 +168,18 @@ function audit() {
       detail: `page is ${overflow}px wider than the viewport`,
     });
 
-  // Tap targets (44 x 44 minimum)
+  // Tap targets (44 x 44). Inline links inside running text are exempt (WCAG 2.5.8).
   const interactive = document.querySelectorAll(
     "a[href], button, input, select, textarea, [role=button], [tabindex]:not([tabindex='-1'])",
   );
   for (const el of interactive) {
     if (!visible(el)) continue;
+    if (
+      el.tagName === "A" &&
+      getComputedStyle(el).display === "inline" &&
+      el.closest("p, li")
+    )
+      continue;
     const r = el.getBoundingClientRect();
     if (r.width < 44 || r.height < 44)
       issues.push({
@@ -117,10 +192,37 @@ function audit() {
   for (const img of document.querySelectorAll("img:not([alt])"))
     issues.push({ type: "alt", detail: `${img.src} has no alt attribute` });
 
-  // Text contrast (approximate: ignores background images and gradients)
-  const parse = (c) => {
-    const m = c.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0, 0];
-    return { rgb: m.slice(0, 3), a: m[3] ?? 1 };
+  // Text contrast. Approximate: ignores background images and gradients.
+  // Colours are resolved to sRGB through a canvas, so oklab/oklch/color-mix work.
+  const ctx = document.createElement("canvas").getContext("2d", {
+    willReadFrequently: true,
+  });
+  const rgba = (css) => {
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillStyle = "#000";
+    ctx.fillStyle = css;
+    ctx.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+    return { rgb: [r, g, b], a: a / 255 };
+  };
+  const over = (top, bottom) =>
+    top.rgb.map((c, i) => c * top.a + bottom[i] * (1 - top.a));
+  const canvasColour = () => {
+    const dark =
+      getComputedStyle(document.documentElement).colorScheme.includes("dark") &&
+      matchMedia("(prefers-color-scheme: dark)").matches;
+    return dark ? [18, 18, 18] : [255, 255, 255];
+  };
+  // Composite the background layers from the page canvas up to the element.
+  const background = (el) => {
+    const chain = [];
+    for (let e = el; e; e = e.parentElement) chain.unshift(e);
+    let colour = canvasColour();
+    for (const e of chain) {
+      const bg = rgba(getComputedStyle(e).backgroundColor);
+      if (bg.a > 0) colour = over(bg, colour);
+    }
+    return colour;
   };
   const lum = ([r, g, b]) => {
     const f = (v) => {
@@ -129,26 +231,16 @@ function audit() {
     };
     return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
   };
-  const background = (el) => {
-    for (let e = el; e; e = e.parentElement) {
-      const bg = parse(getComputedStyle(e).backgroundColor);
-      if (bg.a > 0.5) return bg.rgb;
-    }
-    // Nothing opaque: the browser canvas shows, white unless the page opts into dark.
-    const dark =
-      getComputedStyle(document.documentElement).colorScheme.includes("dark") &&
-      matchMedia("(prefers-color-scheme: dark)").matches;
-    return dark ? [18, 18, 18] : [255, 255, 255];
-  };
   const seen = new Set();
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     const el = n.parentElement;
     if (!el || seen.has(el) || !n.textContent.trim() || !visible(el)) continue;
+    if (el.closest("nextjs-portal")) continue;
     seen.add(el);
     const s = getComputedStyle(el);
-    const fg = parse(s.color).rgb;
     const bg = background(el);
+    const fg = over(rgba(s.color), bg);
     const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
     const ratio = (a + 0.05) / (b + 0.05);
     const size = parseFloat(s.fontSize);
@@ -166,7 +258,9 @@ function audit() {
 // Tabs through the page and reports focused elements with no visible focus style.
 async function checkFocus(page) {
   const issues = [];
-  for (let i = 0; i < 40; i++) {
+  const visited = new Set();
+  let tabs = 0;
+  for (; tabs < MAX_TABS; tabs++) {
     await page.keyboard.press("Tab");
     const info = await page.evaluate(() => {
       const el = document.activeElement;
@@ -178,34 +272,48 @@ async function checkFocus(page) {
         s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0;
       const ring = s.boxShadow && s.boxShadow !== "none";
       return {
-        key: el.outerHTML.slice(0, 80),
+        key: el.outerHTML.slice(0, 120),
         label: `<${el.tagName.toLowerCase()}> "${(el.innerText || el.getAttribute("aria-label") || "").trim().slice(0, 40)}"`,
         ok: outline || ring,
       };
     });
     if (!info) break;
     if (info.skip) continue;
-    if (issues.some((x) => x.key === info.key)) break;
+    if (visited.has(info.key)) break; // full cycle
+    visited.add(info.key);
     if (!info.ok)
       issues.push({
         type: "focus",
-        key: info.key,
         detail: `${info.label} has no visible focus style`,
       });
   }
-  return issues.map(({ type, detail }) => ({ type, detail }));
+  if (tabs === MAX_TABS)
+    issues.push({
+      type: "focus",
+      detail: `stopped after ${MAX_TABS} tabs; later elements were not checked`,
+    });
+  return issues;
 }
 
-async function main() {
-  let server = null;
-  let url = baseUrl;
-  if (!url) ({ server, url } = await startServer());
-  await rm(OUT, { recursive: true, force: true });
-  await mkdir(OUT, { recursive: true });
+const fileName = (p, width, scheme) => {
+  const slug =
+    p === "/"
+      ? "home"
+      : p
+          .replace(/^\/|\/$/g, "")
+          .replace(/[^a-z0-9]+/gi, "_")
+          .toLowerCase();
+  return `${slug}-${width}-${scheme}.png`;
+};
 
-  const browser = await chromium.launch({ channel: "chrome" });
+async function main() {
+  let browser = null;
   const report = [];
   try {
+    const url = baseUrl ?? (await startServer());
+    await rm(OUT, { recursive: true, force: true });
+    await mkdir(OUT, { recursive: true });
+    browser = await launchBrowser();
     for (const p of paths) {
       for (const width of WIDTHS) {
         for (const scheme of SCHEMES) {
@@ -222,8 +330,10 @@ async function main() {
           const res = await page.goto(new URL(p, url).href, {
             waitUntil: "networkidle",
           });
-          const name = `${p === "/" ? "home" : p.replace(/^\/|\/$/g, "").replace(/\//g, "-")}-${width}-${scheme}.png`;
-          const file = path.join(OUT, name);
+          await page.addStyleTag({
+            content: "nextjs-portal { display: none !important; }",
+          });
+          const file = path.join(OUT, fileName(p, width, scheme));
           await page.screenshot({ path: file, fullPage: true });
           const issues = [
             ...(await page.evaluate(audit)),
@@ -238,14 +348,8 @@ async function main() {
       }
     }
   } finally {
-    await browser.close();
-    if (server) {
-      try {
-        process.kill(-server.pid);
-      } catch {
-        // already gone
-      }
-    }
+    if (browser) await browser.close();
+    stopServer();
   }
 
   await writeFile(
@@ -263,6 +367,7 @@ async function main() {
 }
 
 main().catch((e) => {
-  console.error(e);
+  stopServer();
+  console.error(e.message ?? e);
   process.exit(1);
 });

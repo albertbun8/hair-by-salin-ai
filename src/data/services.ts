@@ -408,3 +408,18 @@ export const serviceCategories: ServiceCategory[] = [
 
 /** Every service, in menu order. */
 export const services: Service[] = serviceCategories.flatMap((c) => c.services);
+
+/** Copy around the menu on the home page. */
+export const servicesSection = {
+  eyebrow: "The menu",
+  title: "Services",
+  /** Category open when the page loads: Salin's speciality. */
+  openCategoryId: "hair-colour-and-other",
+  photoLabel: "Placeholder for a photo of Salin's colour work",
+  cta: "Book a service",
+  priceLabels: {
+    from: "from",
+    consultation: "Consultation",
+    complimentary: "Complimentary",
+  },
+} as const;

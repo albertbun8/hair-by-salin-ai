@@ -55,7 +55,7 @@ Booking strategy (decided 2026-12-03):
 - [ ] 25. One motion: hero fade-in, off under `prefers-reduced-motion`
 - [ ] 26. Full check at 360px, 768px and 1280px, plus dark mode, plus a Lighthouse run (accessibility and performance)
 - [ ] 27. SEO: `metadata`, Open Graph image, local business JSON-LD
-- [ ] 28. Replace placeholders with Salin's real content (services, prices, durations, reviews and hours from the Vagaro site; photos and bio from Salin) and photos
+- [ ] 28. Replace placeholders with Salin's real content (services, prices, durations, reviews and hours from the Vagaro site; photos and bio from Salin)
 - [ ] 29. Deploy to Vercel (preview deploys on PRs), then production and custom domain
 - [ ] 30. Write-up in `README.md`: how the agents were used, what worked, what needed the human, comparison with the hand-written repo (from `docs/ai-log.md`)
 

@@ -2,8 +2,11 @@ export type Service = {
   id: string;
   name: string;
   description: string;
-  /** Starting price in CAD. `null` until Salin's real price is known: show "[PRICE]". */
-  priceFrom: number | null;
+  /**
+   * Starting price in CAD, or "consultation" when Salin prices it at a
+   * consultation. `null` means not known yet: show "[PRICE]".
+   */
+  priceFrom: number | "consultation" | null;
   /** Typical duration. `null` until known. */
   durationMinutes: number | null;
 };
@@ -78,7 +81,3 @@ export const services: Service[] = [
     durationMinutes: null,
   },
 ];
-
-// TODO: placeholder wording, to confirm with Salin.
-export const pricingNote =
-  "Final pricing depends on hair length and density. A consultation is included with every colour service.";

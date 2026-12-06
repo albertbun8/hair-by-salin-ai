@@ -73,6 +73,7 @@ PLAN.md step N: <title>
 - `npm run lint`: ESLint
 - `npm run format`: format everything with Prettier (from step 3, a hook also formats each edited file)
 - `npm run format:check`: check formatting without writing
+- `npm run test:hooks`: tests for the Claude Code guard hook (`.claude/hooks/`)
 
 ## Design
 

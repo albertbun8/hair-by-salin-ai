@@ -30,10 +30,12 @@ The main session decides what to act on from their reports and records rejected 
 ## Skills and hooks (built in phase 0)
 
 - **`/step <N>` skill:** runs the `AGENTS.md` workflow for PLAN.md step N (read, plan, wait for the developer's go, branch, implement, verify, review, PR).
-- **Hooks in `.claude/settings.json`:**
-  - after each file edit: Prettier on the edited file
-  - before Bash: block `git push` to `main`, `--force`, `git merge` into `main`, `gh pr merge`, `git reset --hard` on shared branches
-- **Permissions:** allow lint, build, dev, Prettier, `git status/diff/log/switch/add/commit/push` (feature branches) and `gh pr create/view`. Deny reading `.env*`, `gh pr merge` and force-push. Personal overrides go in `.claude/settings.local.json` (gitignored).
+- **Hooks in `.claude/settings.json`** (scripts in `.claude/hooks/`, plain Node, no dependencies):
+  - after each Edit/Write: `format.mjs` runs Prettier on the edited file (skips files outside the repo, ignored files and unknown types; never fails the edit)
+  - before Bash: `guard-bash.mjs` denies, with a reason, a push to `main` (named, `HEAD:main`, `--all`/`--mirror`, or a bare push while on `main`), any force push (`--force`, `-f`, `--force-with-lease`, `+refspec`), `git merge` while on `main`, `gh pr merge`, and `git reset --hard` on `main` or on any branch that has been pushed (has an upstream). It also checks commands wrapped in `bash -c "..."`.
+  - tests: `npm run test:hooks`. Add a case there whenever the guard changes.
+  - Claude Code reads hooks at session start; after changing them, open `/hooks` once or restart the session.
+- **Permissions:** allow lint, build, dev, format, `test:hooks`, Prettier, `git status/diff/log/switch/add/commit/push` (feature branches) and `gh pr create/view`. Deny reading `.env*`, `gh pr merge` and force-push. Personal overrides go in `.claude/settings.local.json` (gitignored).
 
 ## AI log
 

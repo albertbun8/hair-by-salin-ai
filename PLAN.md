@@ -25,7 +25,7 @@ Booking strategy (decided 2026-12-03):
 
 ## Foundation
 
-- [ ] 7. Palette in `@theme` (`globals.css`), fonts (Cormorant Garamond + Jost via `next/font` in `layout.tsx`), title and description metadata
+- [x] 7. Palette in `@theme` (`globals.css`), fonts (Cormorant Garamond + Jost via `next/font` in `layout.tsx`), title and description metadata
 - [ ] 8. Data files in `src/data/`: `site.ts`, `services.ts`, `hours.ts`, `gallery.ts`, ported from `../salin_website/src/data/`. Fix on the way: `site.ts` needs `phone: "(613) 555-0142"` for display **and** `phoneHref: "tel:+16135550142"`. Keep the `TODO` placeholder markers.
 
 ## Components (mobile-first, then `md:` / `lg:`)

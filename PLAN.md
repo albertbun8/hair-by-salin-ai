@@ -30,7 +30,7 @@ Booking strategy (decided 2026-12-03):
 
 ## Components (mobile-first, then `md:` / `lg:`)
 
-- [ ] 9. `SiteFooter`: name + location, links (Book now, Reviews, Instagram, phone), copyright. External links open in a new tab with `rel="noopener noreferrer"`; wrapping nav needs vertical gap.
+- [x] 9. `SiteFooter`: name + location, links (Book now, Reviews, Instagram, phone), copyright. External links open in a new tab with `rel="noopener noreferrer"`; wrapping nav needs vertical gap.
 - [ ] 10. `SiteHeader`: announcement bar ("Kanata, Ontario · By appointment only") + static header (links, centred name, Book now)
 - [ ] 11. `Hero`: sand background, uppercase headline with italic gold accent, one button + down arrow (the marble comes later). Replaces the placeholder `page.tsx` from step 7; its strings move to `src/data/`
 - [ ] 12. `FactsStrip`: 3 columns with dividers
@@ -39,9 +39,9 @@ Booking strategy (decided 2026-12-03):
 - [ ] 15. `AboutBand`: gold band, arch + bio
 - [ ] 16. `GalleryGrid`: 6 placeholder images in `public/images/gallery/01.jpg`–`06.jpg`, `next/image` with `fill`, taller middle column, 2 columns on phone, 2 entries without `caption`
 - [ ] 17. `ReviewQuote`: the one real review
-- [ ] 18. `VisitBand`: hours table, contact info, Book button, with the footer inside the band (adjust `SiteFooter` from step 9)
+- [ ] 18. `VisitBand`: hours table, contact info, Book button, with the footer inside the band (adjust `SiteFooter` from step 9; widen it to `max-w-6xl` so its edges line up with the header, decided 2026-12-06)
 - [ ] 19. `ContactForm`: `'use client'`, controlled inputs, validation, Formspree (form ID in an env var)
-- [ ] 20. Mobile menu: `'use client'`, open/close state, `aria-expanded`, close on link click and on Escape
+- [ ] 20. Mobile menu: `'use client'`, open/close state, `aria-expanded`, close on link click and on Escape. The menu button goes on the left of the header so the name is centred on phone and tablet too (from `lg:` it already is)
 
 ## Booking (option A)
 

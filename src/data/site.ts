@@ -19,8 +19,7 @@ export const site = {
 
   addressNote:
     "Private studio in Kanata. The exact address is sent with your booking confirmation.",
-  // TODO: placeholder. Wording from the approved design demo; confirm with Salin
-  // that she works by appointment only.
+  // Confirmed by the developer on 2026-12-06.
   announcement: "Kanata, Ontario · By appointment only",
 
   currentSiteUrl: "https://mysite.vagaro.com/hairbysalin/home",
@@ -36,4 +35,12 @@ export const site = {
     handle: "@hairbysalin",
     url: "https://instagram.com/hairbysalin",
   },
+  // Header navigation. The anchors point to home-page sections built in
+  // PLAN.md steps 14 to 18; until then they lead nowhere.
+  nav: [
+    { label: "Services", href: "/#services" },
+    { label: "About", href: "/#about" },
+    { label: "Gallery", href: "/#gallery" },
+    { label: "Visit", href: "/#visit" },
+  ],
 } as const;

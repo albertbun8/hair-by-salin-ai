@@ -303,3 +303,20 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
 - Lesson for next time:
   - When the developer answers "go" without settling the questions, go with the stated recommendation and list the defaults taken in the PR, so they stay reviewable.
   - Cormorant needs care with every non-letter glyph (hyphen, plus, figures): check names with digits or symbols in zoomed crops.
+
+## Step 15: About band, bio, hours and address (PR #16, 2026-12-06)
+
+- Agents used:
+  - While planning, the main session loaded the Vagaro "About Me" page plainly (as for the services). It held the real bio, the hours and a public address, which changed the plan from a placeholder bio to real content.
+  - A script checked the bio word for word against the raw text; `code-reviewer` re-checked bio, address, hours and phone.
+  - `ui-checker` at 360 / 768 / 1280, light and dark: ready; noted a temporary gap above the footer.
+- What the developer changed or decided:
+  - Keep "over 15 years" although the bio says 18.
+  - Keep the Canadian spelling "colour" in the bio.
+  - Bring the real hours and address into the same PR.
+  - The address is already public, so drop "private studio" everywhere (docs, data, metadata).
+- Review findings fixed / rejected:
+  - Nothing to fix. Accepted: the gap above the footer (step 16 fills it); the About arch centred against the text, unlike the sticky Services arch.
+- Lesson for next time:
+  - Look at every page of the source site while planning, not only the ones the plan names: the "About Me" page answered three open content questions (bio, hours, address) that had been parked as "needs Salin".
+  - The 18 vs 15+ difference is now visible on the page; content conflicts found in the source go to the developer, never resolved by the agent.

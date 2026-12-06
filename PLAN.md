@@ -36,7 +36,7 @@ Booking strategy (decided 2026-12-03):
 - [x] 12. `FactsStrip`: 3 columns with dividers
 - [x] 13. `ArchFrame`: reusable arch with offset outline (Tailwind utilities, no custom CSS: `rounded-t-full`, `aspect-[3/4]`, an absolute outline), `light` and `band` tones, checked on a throwaway preview page until step 14 uses it
 - [x] 14. `ServiceMenu`: render by category from `serviceCategories` in `services.ts` (44 real services in 7 categories from Vagaro, Products included), "from $X" for `startingAt`, arch on the left (sticky on desktop)
-- [ ] 15. `AboutBand`: gold band, arch + Salin's real bio from the Vagaro "About Me" page (plus the real hours and address from that page)
+- [x] 15. `AboutBand`: gold band, arch + Salin's real bio from the Vagaro "About Me" page (plus the real hours and address from that page)
 - [ ] 16. `GalleryGrid`: 6 placeholder images in `public/images/gallery/01.jpg`–`06.jpg`, `next/image` with `fill`, taller middle column, 2 columns on phone, 2 entries without `caption`
 - [ ] 17. `ReviewQuote`: the real Vagaro reviews from `reviews.ts` (8, 5.0 overall); how many to show is a design choice for that step
 - [ ] 18. `VisitBand`: hours from `hours.ts`, the address from `site.ts`, contact info, Book button, with the footer inside the band (adjust `SiteFooter` from step 9; widen it to `max-w-6xl` so its edges line up with the header, decided 2026-12-06)

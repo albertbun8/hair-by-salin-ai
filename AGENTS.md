@@ -64,7 +64,7 @@ PLAN.md step N: <title>
 
 - Next.js 16 (App Router, `src/` directory, Turbopack), React 19, TypeScript (strict)
 - Tailwind CSS v4: no config file; the theme lives in `src/app/globals.css` (`@theme`). Tailwind runs through the `@tailwindcss/turbopack` loader declared in `next.config.ts` (no PostCSS config).
-- Fonts via `next/font/google`: Cormorant Garamond (display, `font-serif`) and Jost (text, `font-sans`)
+- Fonts via `next/font/google` in `layout.tsx`: Cormorant Garamond (display, `font-serif`, 300/400/500 + italic) and Jost (text, `font-sans`, 300/400/500; body text is Jost 300), mapped to Tailwind in `@theme inline`
 - Prettier (default config) for formatting
 - Hosting: Vercel. Contact form: Formspree.
 - Booking, phase 1: a `/booking` page embedding the Vagaro widget, with `https://mysite.vagaro.com/hairbysalin/book-now` as fallback link. Phase 2: our own booking system (see `PLAN.md`).
@@ -87,7 +87,7 @@ PLAN.md step N: <title>
 - Section order: Announcement bar → Header → Hero (marble) → Facts strip → Services → About (band) → Gallery → Review → Visit + contact form (band, footer inside the band).
 - Approved by the developer on 2026-12-05: one button in the hero, uppercase section titles, italic gold accent in the headline.
 - Mobile-first: write the phone layout first, then `md:` (≥768px) and `lg:` (≥1024px).
-- Palette in `@theme`, each colour with a `light-dark()` value so dark mode follows the system. Use the classes (`bg-sand`, `text-gold`, `border-line`, `bg-band text-onband`), never raw hex in components:
+- Palette in `@theme`, each colour with a `light-dark()` value so dark mode follows the system. Use the classes (`bg-sand`, `text-gold`, `border-line`, `bg-band text-onband`), never raw hex in components. Tailwind's default colours are removed (`--color-*: initial`, decided 2026-12-05), so `text-white` or `bg-zinc-100` do not exist; only `transparent` and `current` remain. The real file is `src/app/globals.css`:
 
 ```css
 :root {

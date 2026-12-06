@@ -124,7 +124,7 @@ PLAN.md step N: <title>
 - Current site, the starting point to replace: https://mysite.vagaro.com/hairbysalin/home. Reviews: https://mysite.vagaro.com/hairbysalin/reviews.
 - **Source of truth for content (developer, 2026-12-05):** all data (services, prices, durations, reviews, hours, contact) comes from the current Vagaro site. What it showed on 2026-12-05, copied into `src/data/site.ts`: the intro paragraph, the tagline "Dedicated to Helping You Feel Your Best" and the line "Your journey to confidence, balance, and self-care starts here." The services, reviews and hours load through a Vagaro widget that did not render for an automated browser; the developer will retry later or copy them by hand. Do not try to get around the site's bot protection.
 - Until the real data is in: service prices and durations are `null` (shown as "[PRICE]"), hours and phone are sample values marked `// TODO: placeholder`.
-- Still needed from Salin: services with prices and durations, hours, phone, Instagram handle, photos, portrait, bio in her own words, more reviews. Until then, use the sample data from the twin repo, marked as placeholder.
+- Still needed from Salin herself (not on the Vagaro site): phone (if it should be public), Instagram handle, photos, portrait, bio in her own words. Until then, use the sample data from the twin repo, marked as placeholder.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

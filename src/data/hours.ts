@@ -7,20 +7,21 @@ export type Day =
   | "Saturday"
   | "Sunday";
 
-export type OpeningHours = {
+export type WorkingDay = {
   dayOfWeek: Day;
-  /** 24-hour "HH:MM" times, or `null` when closed. */
-  hours: { from: string; to: string } | null;
+  /** Whether Salin usually takes appointments that day. */
+  working: boolean;
 };
 
-// TODO: placeholder. Sample schedule from the twin repo; the current Vagaro
-// site does not show hours yet. Replace with Salin's real schedule.
-export const openingHours: OpeningHours[] = [
-  { dayOfWeek: "Monday", hours: null },
-  { dayOfWeek: "Tuesday", hours: { from: "10:00", to: "18:00" } },
-  { dayOfWeek: "Wednesday", hours: { from: "10:00", to: "18:00" } },
-  { dayOfWeek: "Thursday", hours: { from: "10:00", to: "20:00" } },
-  { dayOfWeek: "Friday", hours: { from: "10:00", to: "20:00" } },
-  { dayOfWeek: "Saturday", hours: { from: "09:00", to: "16:00" } },
-  { dayOfWeek: "Sunday", hours: null },
+// TODO: confirm with Salin. Usual working days given by the developer on
+// 2026-12-06 ("mainly Tuesday, Wednesday, Friday and Saturday"). Times are not
+// published; live availability comes with booking (PLAN.md steps 22 and 33).
+export const workingDays: WorkingDay[] = [
+  { dayOfWeek: "Monday", working: false },
+  { dayOfWeek: "Tuesday", working: true },
+  { dayOfWeek: "Wednesday", working: true },
+  { dayOfWeek: "Thursday", working: false },
+  { dayOfWeek: "Friday", working: true },
+  { dayOfWeek: "Saturday", working: true },
+  { dayOfWeek: "Sunday", working: false },
 ];

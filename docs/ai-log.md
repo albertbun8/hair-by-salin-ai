@@ -89,3 +89,26 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - Asking each first-run agent for "feedback on the instructions" improved all three prompts.
   - An agent must not change its own permissions without the developer's explicit OK.
   - `CLAUDE.md` was updated with these notes.
+
+## Step 5: `/step` skill and AI log (PR #4, 2026-12-05)
+
+- Agents used:
+  - The main session wrote the skill and backfilled this log for steps 0–4.
+  - `code-reviewer` ran as a real named agent for the first time. It checked the log entries against the PR bodies and the git history.
+- What the developer changed or rejected:
+  - Merged as proposed.
+  - Ran `/step next` before merging PR #4. The skill stopped as designed: not on `main`, PR still open.
+  - Has not yet answered whether to pre-allow `git fetch`, `git pull --ff-only` and `git branch -d`, so they still ask each time.
+- Review findings fixed / rejected:
+  - Fixed, blocking: `/step done` created the next branch before any plan or go, which contradicted `/step <N>`. Now `/step done` leaves the tick and the log entry uncommitted on `main`, and `/step <N>` commits them on its branch after the go.
+  - Fixed:
+    - a "`main` is behind" check that could not work without `git fetch`;
+    - `/step done` now confirms the merge with `gh pr view`;
+    - `disable-model-invocation: true`;
+    - `/step next` stops on developer tasks and on Salin content;
+    - accuracy gaps in the backfilled entries.
+  - Rejected: three claims that `PLAN.md` and `AGENTS.md` were out of date (hero buttons, demo link, announcement bar, `/home` URL). They were already correct on `main`; the reviewer had read a stale version.
+- Lesson for next time:
+  - A reviewer can be confidently wrong about the state of a file. Check its claims against the file before acting, and give the evidence in the PR when rejecting.
+  - Two commands that each make sense alone (`/step done`, `/step <N>`) can contradict each other. Review a workflow end to end, not command by command.
+  - No change to `CLAUDE.md` or `AGENTS.md` needed.

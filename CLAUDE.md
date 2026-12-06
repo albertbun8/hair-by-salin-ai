@@ -38,7 +38,7 @@ Notes from trying the agents (step 4):
 - **`/step` skill** (`.claude/skills/step/SKILL.md`):
   - `/step <N>` or `/step next` runs the `AGENTS.md` workflow for a PLAN.md step: read, plan, **stop for the developer's go**, branch, implement, verify (`ui-checker` for UI), review (`code-reviewer`), docs, PR.
   - `/step done` is the after-merge routine: confirm the PR is merged, sync `main`, delete the merged branch, then tick the step in `PLAN.md` and write its `docs/ai-log.md` entry without committing. The next `/step <N>` commits them first on its branch, after the developer's go.
-  - Only the developer starts it (`disable-model-invocation: true`). `git fetch`, `git pull` and `git branch -d` are not pre-allowed, so they ask each time.
+  - Only the developer starts it (`disable-model-invocation: true`). `git fetch`, `git pull --ff-only` and `git branch -d` are pre-allowed (developer's OK, step 6).
 - **Hooks in `.claude/settings.json`** (scripts in `.claude/hooks/`, plain Node, no dependencies):
   - after each Edit/Write: `format.mjs` runs Prettier on the edited file (skips files outside the repo, ignored files and unknown types; never fails the edit)
   - before Bash: `guard-bash.mjs` denies, with a reason:
@@ -48,10 +48,10 @@ Notes from trying the agents (step 4):
     - `git reset --hard` on `main` or on a branch that has been pushed (has an upstream or a remote branch of the same name)
     - reading or writing `.env*` files through the shell (`.env.example` is allowed)
     - it follows `git switch`/`git checkout` earlier in the same command, skips heredoc bodies, looks through `bash -c`, `timeout`, `nice`, `xargs`
-  - the guard is a guard rail for agents, not a security boundary. Known gaps: `git pull <branch>` while on `main` (a push would still be blocked), deleting remote branches, `cd` into another repo. Branch protection on GitHub (step 6) is the real backstop.
+  - the guard is a guard rail for agents, not a security boundary. Known gaps: `git pull <branch>` while on `main` (a push would still be blocked), deleting remote branches, `cd` into another repo. Branch protection on GitHub (active since step 6: PR required, `ci` green, no force push or deletion, admins included) is the real backstop.
   - tests: `npm run test:hooks`. Add a case there whenever the guard changes.
   - Claude Code reads hooks at session start; after changing them, open `/hooks` once or restart the session.
-- **Permissions:** allow lint, build, dev, format, `test:hooks`, `screenshots`, Prettier, `git status/diff/log/switch/add/commit/push` (feature branches) and `gh pr create/view`. Deny reading `.env*`, `gh pr merge` and force-push. Personal overrides go in `.claude/settings.local.json` (gitignored).
+- **Permissions:** allow lint, build, dev, format, `test:hooks`, `screenshots`, Prettier, `git status/diff/log/switch/add/commit/push` (feature branches), `git fetch`, `git pull --ff-only`, `git branch -d` and `gh pr create/view`. Deny reading `.env*`, `gh pr merge` and force-push. Personal overrides go in `.claude/settings.local.json` (gitignored).
 
 ## AI log
 

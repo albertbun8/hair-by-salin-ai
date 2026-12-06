@@ -1,0 +1,116 @@
+# AGENTS.md
+
+Instructions for any coding agent working in this repo (Claude Code, Codex, Cursor...).
+Claude-specific setup (subagents, hooks, permissions) is in `CLAUDE.md`. The roadmap is in `PLAN.md`.
+
+## What this repo is
+
+The marketing site for **Hair by Salin**, built agent-first: agents write the code, a human (the developer) sets direction, reviews every pull request and merges.
+A twin repo, written by hand, exists at `../salin_website` (GitHub: `albertbun8/hair-by-salin`). Same product, same design. Comparing the two is part of the point.
+
+**Goal:** replace Salin's current Vagaro page (https://mysite.vagaro.com/hairbysalin/home) with a complete site of our own, with booking built in (the in-house booking system may come at the very end), then host it (Vercel, custom domain).
+
+## Roles
+
+- **Developer (human):** picks the next step, answers content and design questions, reviews and merges PRs. Only the developer merges into `main`.
+- **Agents:** plan the step, implement it on a branch, verify it, get it reviewed, open the PR, then apply review feedback.
+
+## Workflow: one PLAN.md step = one branch = one PR
+
+1. **Read first.** Read `PLAN.md`, the files the step touches, and the relevant guide in `node_modules/next/dist/docs/` (this Next.js version differs from training data).
+2. **Plan.** State in a few lines what will change and why. If the step is ambiguous or needs content only Salin can give, stop and ask; do not guess.
+3. **Branch.** `git switch -c <type>/<short-name>` from an up-to-date `main`. Types: `feat`, `fix`, `chore`, `refactor`, `docs`, `test`.
+4. **Implement.** Keep the diff to the step. No drive-by refactors and no new dependency without saying why in the PR.
+5. **Verify.** `npm run lint` and `npm run build` must pass. For UI work, look at the page at 360px, 768px and 1280px, in light and dark mode.
+6. **Review.** Get an independent review of the diff (see the reviewer agent in `CLAUDE.md`), fix what holds up, and note what was rejected and why.
+7. **PR.** Small commits with typed messages (`feat: add site header`). Push the branch and open a PR using the template below. Never merge it.
+8. **After merge.** The developer ticks the step in `PLAN.md` (or asks an agent to, in a `docs:` commit).
+
+**Keep the docs current.** `AGENTS.md`, `CLAUDE.md`, `PLAN.md`, `README.md` and `docs/design.md` must always match reality. Whenever a decision, a convention, the plan, the design or the project status changes, update the affected files in the same PR (or in a `docs:` commit if no code changes). A step is not done while these files are stale.
+
+### PR description template
+
+```
+## Step
+PLAN.md step N: <title>
+
+## What changed
+- ...
+
+## How it was verified
+- lint / build: pass
+- visual check: 360 / 768 / 1280, light + dark (screenshots if UI)
+
+## Review
+- Findings fixed: ...
+- Findings rejected (and why): ...
+
+## Questions for the developer
+- ...
+```
+
+## Hard rules
+
+- Never push to `main`, merge a PR, force-push, rewrite published history or delete branches you did not create.
+- Never commit secrets. `.env*` stays untracked; Formspree IDs and any keys go in env vars.
+- Never invent reviews, credentials, prices presented as real, or facts about Salin. Placeholder content is marked with a `// TODO: placeholder` comment and is obviously sample data.
+- Commits carry no `Co-Authored-By` trailer and no "generated with" line. AI use is documented openly in this file, `CLAUDE.md` and `PLAN.md`, not in commit metadata.
+- If a check fails and you cannot fix it, say so in the PR. Do not disable lint rules or type checks to get green.
+
+## Stack
+
+- Next.js 16 (App Router, `src/` directory, Turbopack), React 19, TypeScript (strict)
+- Tailwind CSS v4: no config file; the theme lives in `src/app/globals.css` (`@theme`)
+- Fonts via `next/font/google`: Cormorant Garamond (display, `font-serif`) and Jost (text, `font-sans`)
+- Prettier (default config) for formatting
+- Hosting: Vercel. Contact form: Formspree.
+- Booking, phase 1: a `/booking` page embedding the Vagaro widget, with `https://mysite.vagaro.com/hairbysalin/book-now` as fallback link. Phase 2: our own booking system (see `PLAN.md`).
+
+## Commands
+
+- `npm run dev`: dev server on http://localhost:3000 (also rewrites the Next.js block at the end of this file; commit it, don't fight it)
+- `npm run build`: production build
+- `npm run lint`: ESLint
+- `npx prettier --check .`: formatting
+
+## Design
+
+- **Read `docs/design.md` first**: layout reference (Studio Luna), palette reference, merged section order, open decisions.
+- Reference demo: https://claude.ai/artifact/KysNDLfamntR4diGiatj31 (earlier: https://claude.ai/artifact/6MAiHYPpD5V9yHiYiRGCYB)
+- Layout inspired by a "Studio Luna" mockup: centred header with the name, marble hero, arch-framed photos, full-width gold bands for About and Visit, a gallery with a taller middle column.
+- Section order: Announcement bar → Header → Hero (marble) → Facts strip → Services → About (band) → Gallery → Review → Visit + contact form (band, footer inside the band).
+- Approved by the developer on 2026-12-05: one button in the hero, uppercase section titles, italic gold accent in the headline.
+- Mobile-first: write the phone layout first, then `md:` (≥768px) and `lg:` (≥1024px).
+- Palette in `@theme`, each colour with a `light-dark()` value so dark mode follows the system. Use the classes (`bg-sand`, `text-gold`, `border-line`, `bg-band text-onband`), never raw hex in components:
+
+```css
+:root { color-scheme: light dark; }
+
+@theme {
+  --color-bg: light-dark(#f6f1eb, #1c1815);
+  --color-alt: light-dark(#fbf8f4, #231e1a);
+  --color-sand: light-dark(#e6daca, #2e2722);
+  --color-wheat: light-dark(#d8c4a6, #5c4b39);
+  --color-ink: light-dark(#2a2522, #efe7dd);
+  --color-muted: light-dark(#6b5f55, #b5a797);
+  --color-gold: light-dark(#8b6a3e, #d2ae7c);
+  --color-band: light-dark(#8b6a3e, #4e3923);
+  --color-line: light-dark(#dccfbe, #3a322b);
+  --color-onband: #f6f1eb;
+}
+```
+
+## Conventions
+
+- Components in `src/components/`, one file per component in PascalCase (`SiteHeader.tsx`).
+- Editable content (services, prices, hours, gallery captions, site info) lives in `src/data/*.ts`, never hardcoded in components.
+- Server components by default; `'use client'` only where state or events are needed (mobile menu, contact form).
+- Images in `public/images/`, rendered with `next/image`.
+- Accessibility: 44px tap targets (`min-h-11`), visible focus (`focus-visible:outline-*`), `alt` on every image, `aria-expanded` on the menu button, external links with `target="_blank" rel="noopener noreferrer"` plus an sr-only "(opens in a new tab)".
+- Phone numbers: store a display value and a `tel:` href separately (`phone`, `phoneHref`).
+
+## Content facts
+
+- Real: name "Hair by Salin" (lowercase "by"), stylist Salin Han, Kanata, Ontario, 15+ years of experience, specialities: luxury colour, blonding, modern styling. Private studio; the exact address is sent with the booking confirmation. One real review: "Exceptional service, exceeded all expectations! Highly recommended!" by Alison K.
+- Current site, the starting point to replace: https://mysite.vagaro.com/hairbysalin/home. Reviews: https://mysite.vagaro.com/hairbysalin/reviews.
+- Still needed from Salin: services with prices and durations, hours, phone, Instagram handle, photos, portrait, bio in her own words, more reviews. Until then, use the sample data from the twin repo, marked as placeholder.

@@ -1,0 +1,41 @@
+# Design reference
+
+Two references, given by the developer on 2026-12-05. Follow both: the **layout** comes from the first, the **palette and typography** from the second.
+
+- Starting point (the site to replace): https://mysite.vagaro.com/hairbysalin/home
+- Approved by the developer on 2026-12-05. Live demo of the target page: https://claude.ai/artifact/KysNDLfamntR4diGiatj31 (has a dark-mode toggle in Tweaks)
+- Earlier demo: https://claude.ai/artifact/6MAiHYPpD5V9yHiYiRGCYB
+
+## 1. Layout: "Studio Luna" mockup
+
+![Studio Luna layout](design/layout-reference.png)
+
+Top to bottom:
+
+1. **Announcement bar**: thin full-width band in the band colour, tiny uppercase letter-spaced text (we use "Kanata, Ontario · By appointment only").
+2. **Header**: links on the left, the name centred in the serif, actions on the right (we use Instagram + a dark "Book now" button). Thin bottom border.
+3. **Hero**: full-width **marble** texture (cream with soft gold veins), centred uppercase serif headline in light weight, one filled button ("Book appointment"), a thin down arrow below.
+4. **Services**: centred uppercase title. Left: a photo in an **arch** (rounded top) with a thin **offset outline** around it. Right: the service list, name on the left, price on the right, a thin rule under each row. A small outlined button centred below.
+5. **About**: **full-width band** in the band colour. Arch photo with outline on the left, uppercase title + paragraphs + underlined uppercase link on the right, text in the light `onband` colour.
+6. **Gallery**: centred uppercase title, three photos in a row with the **middle one taller**.
+7. **Contact**: **full-width band** again. Left: title, short text, link, social icons. Right: form (first + last name side by side, email, message, light "Submit" button). A thin light rule, then the footer line inside the band.
+
+## 2. Palette and typography: current Hair by Salin draft
+
+![Palette reference](design/palette-reference.png)
+
+- Cream background, sand / wheat placeholder blocks, warm gold accent, near-black ink for the primary "Book now" button.
+- Cormorant Garamond for display, with an *italic gold* accent phrase ("crafted by hand."); Jost for text.
+- Small uppercase letter-spaced "eyebrow" labels in gold above titles ("Luxury colour & blonding", "The menu", "Meet your stylist").
+- Elements kept from this draft that the Studio Luna mockup does not have: the **facts strip** (15+ / Blonding / One-on-one, with dividers), the **"from [PRICE]"** service rows with a one-line description, the pricing note, and the "Meet your stylist" bio block.
+
+Colour tokens are the ones in `AGENTS.md` (`@theme`, `light-dark()`).
+
+## Merged section order
+
+Announcement bar → Header → Hero (marble) → Facts strip → Services (arch left) → About (band) → Gallery (taller middle) → Review → Visit + contact form (band, footer inside) → end.
+
+## Notes
+
+- Section titles are uppercase Cormorant light with wide letter-spacing (Studio Luna); the hero keeps the italic gold accent (palette draft).
+- Accessibility: gold `#8b6a3e` on cream `#f6f1eb` is **4.42:1**, just under the 4.5:1 AA minimum for small text (same for `onband` text on the band). Decided by the developer on 2026-12-05: keep `#8b6a3e` as is; the contrast is accepted. Do not change the palette or flag this again in reviews.

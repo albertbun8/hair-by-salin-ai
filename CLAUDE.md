@@ -1,0 +1,50 @@
+@AGENTS.md
+@PLAN.md
+
+# Claude Code setup
+
+`AGENTS.md` holds the shared rules (workflow, stack, design, conventions, content). This file only adds what is specific to Claude Code.
+The developer usually writes in French: answer in French; code, commits, PRs and docs stay in English.
+
+## Principles: using agents well
+
+- **The human stays the gate.** Agents propose and build; the developer decides and merges. When a choice belongs to the developer (content, design direction, a new dependency, scope), ask instead of guessing.
+- **Plan, then build, then prove it.** No code before a short plan. Nothing is "done" until lint, build and (for UI) a visual check have actually run. Report results honestly, including failures.
+- **Small context, small diffs.** One PLAN.md step per session or PR. Read the files you need, not the whole repo.
+- **Spawn subagents for independent work, not by reflex.** A subagent is worth it for a fresh, unanchored review, a UI check that would flood the main context with screenshots, or a docs lookup. Do a handful of tool calls yourself.
+- **Give a reviewer the diff, not your conclusions.** An agent told "I think this is fine" tends to agree.
+- **Docs never go stale.** After any decision or change, update `AGENTS.md`, `CLAUDE.md`, `PLAN.md`, `README.md` and `docs/design.md` where they are affected, before calling the work done.
+- **Learn from corrections.** When the developer corrects the workflow, update this file or `AGENTS.md` in a `docs:` commit so the next session starts right.
+
+## Agent roster (`.claude/agents/`, built in PLAN.md phase 0)
+
+| Agent | Job | Tools | When |
+| --- | --- | --- | --- |
+| main session | Orchestrates and implements the step | all | always |
+| `nextjs-docs` | Answers "how does X work in this Next.js version" from `node_modules/next/dist/docs/`, returns the answer with the doc path | read-only | before using an API you are not sure about |
+| `code-reviewer` | Reviews `git diff main...HEAD` for bugs, conventions from `AGENTS.md`, accessibility, invented content | read-only + `git diff` | every PR, before opening it |
+| `ui-checker` | Runs the dev server, screenshots at 360 / 768 / 1280 in light and dark, checks tap targets, focus and contrast, reports issues with the screenshots | Bash, browser | every UI step |
+
+The main session decides what to act on from their reports and records rejected findings in the PR.
+
+## Skills and hooks (built in phase 0)
+
+- **`/step <N>` skill:** runs the `AGENTS.md` workflow for PLAN.md step N (read, plan, wait for the developer's go, branch, implement, verify, review, PR).
+- **Hooks in `.claude/settings.json`:**
+  - after each file edit: Prettier on the edited file
+  - before Bash: block `git push` to `main`, `--force`, `git merge` into `main`, `gh pr merge`, `git reset --hard` on shared branches
+- **Permissions:** allow lint, build, dev, Prettier, `git status/diff/log/switch/add/commit/push` (feature branches) and `gh pr create/view`. Deny reading `.env*`, `gh pr merge` and force-push. Personal overrides go in `.claude/settings.local.json` (gitignored).
+
+## AI log
+
+After each merged PR, add an entry to `docs/ai-log.md`:
+
+```
+## Step N: <title> (PR #x, YYYY-MM-DD)
+- Agents used: ...
+- What the developer changed or rejected: ...
+- Review findings fixed / rejected: ...
+- Lesson for next time (and whether CLAUDE.md / AGENTS.md was updated): ...
+```
+
+This log is the demonstration: it shows where agents helped, where the developer had to step in, and how the setup improved.

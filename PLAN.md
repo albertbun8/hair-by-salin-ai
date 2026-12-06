@@ -35,11 +35,11 @@ Booking strategy (decided 2026-12-03):
 - [ ] 11. `Hero`: sand background, uppercase headline with italic gold accent, one button + down arrow (the marble comes later). Replaces the placeholder `page.tsx` from step 7; its strings move to `src/data/`
 - [ ] 12. `FactsStrip`: 3 columns with dividers
 - [ ] 13. `ArchFrame`: reusable arch with offset outline (custom CSS in `globals.css`)
-- [ ] 14. `ServiceMenu`: map over `services.ts`, arch on the left (sticky on desktop)
+- [ ] 14. `ServiceMenu`: render by category from `serviceCategories` in `services.ts` (44 real services in 7 categories from Vagaro, Products included), "from $X" for `startingAt`, arch on the left (sticky on desktop)
 - [ ] 15. `AboutBand`: gold band, arch + bio
 - [ ] 16. `GalleryGrid`: 6 placeholder images in `public/images/gallery/01.jpg`–`06.jpg`, `next/image` with `fill`, taller middle column, 2 columns on phone, 2 entries without `caption`
-- [ ] 17. `ReviewQuote`: the one real review
-- [ ] 18. `VisitBand`: hours table, contact info, Book button, with the footer inside the band (adjust `SiteFooter` from step 9; widen it to `max-w-6xl` so its edges line up with the header, decided 2026-12-06)
+- [ ] 17. `ReviewQuote`: the real Vagaro reviews from `reviews.ts` (8, 5.0 overall); how many to show is a design choice for that step
+- [ ] 18. `VisitBand`: working days from `hours.ts` (days only, no times), contact info, Book button, with the footer inside the band (adjust `SiteFooter` from step 9; widen it to `max-w-6xl` so its edges line up with the header, decided 2026-12-06)
 - [ ] 19. `ContactForm`: `'use client'`, controlled inputs, validation, Formspree (form ID in an env var)
 - [ ] 20. Mobile menu: `'use client'`, open/close state, `aria-expanded`, close on link click and on Escape. The menu button goes on the left of the header so the name is centred on phone and tablet too (from `lg:` it already is)
 
@@ -55,7 +55,7 @@ Booking strategy (decided 2026-12-03):
 - [ ] 25. One motion: hero fade-in, off under `prefers-reduced-motion`
 - [ ] 26. Full check at 360px, 768px and 1280px, plus dark mode, plus a Lighthouse run (accessibility and performance)
 - [ ] 27. SEO: `metadata`, Open Graph image, local business JSON-LD
-- [ ] 28. Replace placeholders with Salin's real content (services, prices, durations, reviews and hours from the Vagaro site; photos and bio from Salin)
+- [ ] 28. Replace the remaining placeholders with Salin's real content: photos, portrait and bio from Salin, the hero headline, durations if she gives them, the working days confirmed. (Services, prices and reviews from Vagaro are already in, since 2026-12-06.)
 - [ ] 29. Deploy to Vercel (preview deploys on PRs), then production and custom domain
 - [ ] 30. Write-up in `README.md`: how the agents were used, what worked, what needed the human, comparison with the hand-written repo (from `docs/ai-log.md`)
 

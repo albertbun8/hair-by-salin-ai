@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:hooks": "node --test \".claude/hooks/*.test.mjs\""
   },
   "dependencies": {
     "next": "16.5.0",

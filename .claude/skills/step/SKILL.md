@@ -74,4 +74,4 @@ Run this when the developer says the PR is merged. It prepares the log; it does 
    - If the lesson changes how agents should work, also edit `CLAUDE.md` or `AGENTS.md` and say so in the entry.
 4. Tell the developer what you recorded. The next `/step <N>` commits these changes as the first commit of its branch, after the developer's go, so the entry is reviewed in the next PR.
 
-Permissions: `git fetch`, `git pull` and `git branch -d` are not in the allow list of `.claude/settings.json`, so they ask the developer each time unless the developer adds them.
+Permissions: `git fetch`, `git pull --ff-only` and `git branch -d` are allowed in `.claude/settings.json`; the guard hook still blocks anything that would change `main` on the remote.

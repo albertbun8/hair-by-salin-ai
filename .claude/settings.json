@@ -8,6 +8,8 @@
       "Bash(npm run format)",
       "Bash(npm run format:check)",
       "Bash(npm run test:hooks)",
+      "Bash(npm run screenshots)",
+      "Bash(npm run screenshots *)",
       "Bash(npx prettier *)",
       "Bash(git status *)",
       "Bash(git diff *)",

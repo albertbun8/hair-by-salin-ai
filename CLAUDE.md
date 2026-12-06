@@ -18,14 +18,20 @@ The developer usually writes in French: answer in French; code, commits, PRs and
 
 ## Agent roster (`.claude/agents/`, built in PLAN.md phase 0)
 
-| Agent           | Job                                                                                                                                                 | Tools                  | When                                       |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ------------------------------------------ |
-| main session    | Orchestrates and implements the step                                                                                                                | all                    | always                                     |
-| `nextjs-docs`   | Answers "how does X work in this Next.js version" from `node_modules/next/dist/docs/`, returns the answer with the doc path                         | read-only              | before using an API you are not sure about |
-| `code-reviewer` | Reviews `git diff main...HEAD` for bugs, conventions from `AGENTS.md`, accessibility, invented content                                              | read-only + `git diff` | every PR, before opening it                |
-| `ui-checker`    | Runs the dev server, screenshots at 360 / 768 / 1280 in light and dark, checks tap targets, focus and contrast, reports issues with the screenshots | Bash, browser          | every UI step                              |
+| Agent           | Job                                                                                                                                                                                                                                  | Tools                                           | Model         | When                                       |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- | ------------- | ------------------------------------------ |
+| main session    | Orchestrates and implements the step                                                                                                                                                                                                 | all                                             | session model | always                                     |
+| `nextjs-docs`   | Answers "how does X work in this Next.js version" from `node_modules/next/dist/docs/`, with the doc paths as sources                                                                                                                 | Read, Bash (read-only commands)                 | sonnet        | before using an API you are not sure about |
+| `code-reviewer` | Reviews `git diff main...HEAD`: bugs, the step's scope, `AGENTS.md` rules, accessibility, invented content, tooling, new dependencies, stale docs. Findings carry a priority (blocking / should fix / nit)                           | Read, Bash (read-only + lint/build/format/test) | inherit       | every branch, before opening the PR        |
+| `ui-checker`    | Runs `npm run screenshots` (Playwright: 360 / 768 / 1280, light and dark, plus automatic checks for overflow, tap targets, alt, contrast, focus, console and HTTP errors), looks at the images, reports issues with screenshot paths | Bash, Read                                      | sonnet        | every UI step                              |
 
 The main session decides what to act on from their reports and records rejected findings in the PR.
+
+Notes from trying the agents (step 4):
+
+- Claude Code loads agents from `.claude/agents/` at session start. A new or changed agent is only callable by name in the next session.
+- The Grep and Glob tools are not available in this setup: give agents `Read, Bash` and say in the prompt which Bash commands they may use.
+- Give an agent the step and the paths, not your conclusions. Ask a first-time agent for "feedback on the instructions" and fold it into its file.
 
 ## Skills and hooks (built in phase 0)
 
@@ -42,7 +48,7 @@ The main session decides what to act on from their reports and records rejected 
   - the guard is a guard rail for agents, not a security boundary. Known gaps: `git pull <branch>` while on `main` (a push would still be blocked), deleting remote branches, `cd` into another repo. Branch protection on GitHub (step 6) is the real backstop.
   - tests: `npm run test:hooks`. Add a case there whenever the guard changes.
   - Claude Code reads hooks at session start; after changing them, open `/hooks` once or restart the session.
-- **Permissions:** allow lint, build, dev, format, `test:hooks`, Prettier, `git status/diff/log/switch/add/commit/push` (feature branches) and `gh pr create/view`. Deny reading `.env*`, `gh pr merge` and force-push. Personal overrides go in `.claude/settings.local.json` (gitignored).
+- **Permissions:** allow lint, build, dev, format, `test:hooks`, `screenshots`, Prettier, `git status/diff/log/switch/add/commit/push` (feature branches) and `gh pr create/view`. Deny reading `.env*`, `gh pr merge` and force-push. Personal overrides go in `.claude/settings.local.json` (gitignored).
 
 ## AI log
 

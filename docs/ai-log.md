@@ -1,0 +1,91 @@
+# AI log
+
+What the agents did on each PLAN.md step, where the developer had to step in, and how the setup changed as a result. One entry per merged PR, newest last. Written by the agent with `/step done`, reviewed by the developer in the next PR.
+
+Format:
+
+```
+## Step N: <title> (PR #x, YYYY-MM-DD)
+- Agents used: ...
+- What the developer changed or rejected: ...
+- Review findings fixed / rejected: ...
+- Lesson for next time (and whether CLAUDE.md / AGENTS.md was updated): ...
+```
+
+Entries for steps 0 to 4 were written after the fact in step 5, from the session history and the PRs.
+
+## Steps 0–1: project rules and first commit (no PR, 2026-12-05)
+
+- Agents used: the main session only. It wrote a rundown of the project, a design demo (canvas artifact) and `docs/design.md`.
+- What the developer changed or rejected:
+  - Wrote `AGENTS.md`, `CLAUDE.md`, `PLAN.md`, `README.md` and `.gitignore` by hand.
+  - Gave two design references: the Studio Luna layout and the Hair by Salin palette draft.
+  - Approved the demo: one hero button, uppercase section titles.
+  - Kept the gold `#8b6a3e` even though it is 4.42:1 on cream.
+  - Set the goal: replace https://mysite.vagaro.com/hairbysalin/home with a complete site, with booking and hosting.
+  - Made the first commit and created the GitHub repo.
+- Review findings fixed / rejected: none (no PR).
+- Lesson for next time: the developer asked that `AGENTS.md`, `CLAUDE.md`, `PLAN.md`, `README.md` and `docs/design.md` always stay current. This became a rule in `AGENTS.md` ("Keep the docs current") and a principle in `CLAUDE.md` ("Docs never go stale").
+
+## Step 2: scaffold Next.js 16 (PR #1, 2026-12-05)
+
+- Agents used:
+  - The main session scaffolded with `create-next-app@16.5.0` in a temp folder and moved the files in without overwriting ours.
+  - A fresh general-purpose subagent reviewed the diff (the `code-reviewer` agent did not exist yet).
+- What the developer changed or rejected: nothing; merged as proposed.
+- Review findings fixed / rejected:
+  - Fixed: `AGENTS.md` described a format hook that did not exist until step 3.
+  - Rejected, as harmless template defaults: `as: "*.css"` in `next.config.ts`, and redundant entries in `.prettierignore`.
+  - Kept: ticking step 1 inside this PR, as the docs-current rule asks.
+- Lesson for next time:
+  - `create-next-app` 16.5 generates its own `AGENTS.md` block, which `next dev` re-adds if it is missing. We appended it to our `AGENTS.md` instead of fighting it.
+  - Prettier reformats the hand-written markdown on first run; call that out in the PR as formatting-only noise.
+
+## Step 3: Claude Code permissions and safety hooks (PR #2, 2026-12-05)
+
+- Agents used:
+  - The main session wrote `.claude/settings.json` and two Node hooks, a Bash guard and a Prettier formatter, with tests.
+  - A fresh subagent tried about 45 commands against the guard.
+- What the developer changed or rejected:
+  - Asked what these files were for. They are guard rails on the agent, not part of the site.
+  - Merged as proposed.
+- Review findings fixed / rejected:
+  - Fixed: two real bypasses, now covered by tests.
+    - A branch switch in the same command: `git switch main && git merge ...` passed.
+    - Heredoc bodies parsed as commands. This caused false positives on PR bodies and allowed a hidden push through an apostrophe.
+  - Fixed: smaller hardening.
+    - Wrappers such as `timeout`.
+    - `@` and computed refspecs.
+    - `gh api .../merge`.
+    - `.env` reads through the shell.
+  - Rejected and documented as known gaps: `git pull` into main, remote branch deletion. A push to `main` is still blocked, and branch protection (step 6) is the backstop.
+  - Rejected: adding `MultiEdit`/`NotebookEdit` to the format matcher, not used in this repo.
+- Lesson for next time:
+  - The live test is the real proof: the hook blocked `git push origin main` in the session.
+  - Hook scripts run fresh on every call, so script changes apply at once. Changes to `settings.json` itself may need `/hooks` or a restart. Both points are documented in `CLAUDE.md`.
+
+## Step 4: subagents and Playwright screenshots (PR #3, 2026-12-05)
+
+- Agents used:
+  - The main session wrote the three agents and `scripts/screenshots.mjs`.
+  - Each agent was tried once through a general-purpose stand-in, because new agents only load at the next session start. The trials were:
+    - `nextjs-docs`: fonts with `next/font` and Tailwind v4;
+    - `code-reviewer`: the branch itself;
+    - `ui-checker`: the placeholder home page.
+- What the developer changed or rejected:
+  - Chose Playwright over the Chrome extension for `ui-checker`.
+  - Gave explicit consent to allow `npm run screenshots` in `.claude/settings.json`. The auto-mode safety check had refused the agent's attempt to widen its own permissions.
+- Review findings fixed / rejected:
+  - Fixed: findings of the `code-reviewer` trial on the screenshot script, including four real bugs.
+    - oklab colours were misread in the contrast check.
+    - A dev server could be orphaned on failure.
+    - Detecting the existing server depended on fragile log parsing; it now reads `.next/dev/lock`.
+    - The script did not check whether port 3100 was taken.
+    - Also: Chromium fallback, inline links exempt from the tap-target check, focus-walk cap reported, paths without a leading `/`.
+  - Fixed: false positives found by the main session's first runs (not listed in the PR): a transparent page background read as black, and the Next.js dev overlay counted as a focus issue. The `ui-checker` trial then asked for the overlay to be hidden in the screenshots.
+  - Rejected: a filename collision between `/a-b` and `/a/b`, not a real case on this site.
+- Lesson for next time:
+  - The Grep and Glob tools are not available in this setup, so a `Read, Grep, Glob` agent could not search at all. Agents now get `Read, Bash` with read-only instructions.
+  - Asking each first-run agent for "feedback on the instructions" improved all three prompts.
+  - An agent must not change its own permissions without the developer's explicit OK.
+  - `CLAUDE.md` was updated with these notes.

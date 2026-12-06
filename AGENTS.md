@@ -24,7 +24,7 @@ A twin repo, written by hand, exists at `../salin_website` (GitHub: `albertbun8/
 5. **Verify.** `npm run lint` and `npm run build` must pass. For UI work, look at the page at 360px, 768px and 1280px, in light and dark mode.
 6. **Review.** Get an independent review of the diff (see the reviewer agent in `CLAUDE.md`), fix what holds up, and note what was rejected and why.
 7. **PR.** Small commits with typed messages (`feat: add site header`). Push the branch and open a PR using the template below. Never merge it.
-8. **After merge.** The developer ticks the step in `PLAN.md` (or asks an agent to, in a `docs:` commit).
+8. **After merge.** The step is ticked in `PLAN.md` and logged in `docs/ai-log.md`, as the first `docs:` commit of the next step's branch (Claude Code: `/step done`, then `/step <N>`).
 
 **Keep the docs current.** `AGENTS.md`, `CLAUDE.md`, `PLAN.md`, `README.md` and `docs/design.md` must always match reality. Whenever a decision, a convention, the plan, the design or the project status changes, update the affected files in the same PR (or in a `docs:` commit if no code changes). A step is not done while these files are stale.
 

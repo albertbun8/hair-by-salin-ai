@@ -26,7 +26,7 @@ Booking strategy (decided 2026-12-03):
 ## Foundation
 
 - [x] 7. Palette in `@theme` (`globals.css`), fonts (Cormorant Garamond + Jost via `next/font` in `layout.tsx`), title and description metadata
-- [ ] 8. Data files in `src/data/`: `site.ts`, `services.ts`, `hours.ts`, `gallery.ts`, `reviews.ts`, ported from `../salin_website/src/data/`, real copy from the Vagaro site, prices and durations `null` until the real ones are known. Fix on the way: `site.ts` needs `phone: "(613) 555-0142"` for display **and** `phoneHref: "tel:+16135550142"`. Keep the `TODO` placeholder markers.
+- [x] 8. Data files in `src/data/`: `site.ts`, `services.ts`, `hours.ts`, `gallery.ts`, `reviews.ts`, ported from `../salin_website/src/data/`, real copy from the Vagaro site, prices and durations `null` until the real ones are known. Fix on the way: `site.ts` needs `phone: "(613) 555-0142"` for display **and** `phoneHref: "tel:+16135550142"`. Keep the `TODO` placeholder markers.
 
 ## Components (mobile-first, then `md:` / `lg:`)
 

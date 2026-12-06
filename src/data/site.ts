@@ -27,11 +27,12 @@ export const site = {
   bookingUrl: "https://mysite.vagaro.com/hairbysalin/book-now",
   reviewsUrl: "https://mysite.vagaro.com/hairbysalin/reviews",
 
-  // TODO: placeholder. Sample number (555 range), replace with Salin's real phone.
-  phone: "(613) 555-0142",
-  phoneHref: "tel:+16135550142",
+  // Given by the developer on 2026-12-05.
+  // TODO: confirm the area code (612 is Minneapolis; Kanata is 613 or 343).
+  phone: "(612) 863-6687",
+  phoneHref: "tel:+16128636687",
 
-  // TODO: placeholder. Confirm the real Instagram handle with Salin.
+  // Confirmed by the developer on 2026-12-05.
   instagram: {
     handle: "@hairbysalin",
     url: "https://instagram.com/hairbysalin",

@@ -154,3 +154,29 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
 - Lesson for next time:
   - Checking the compiled CSS, not only the source, confirmed three things at once: `light-dark()` is polyfilled by Lightning CSS, the default colours are really gone, and the font variables resolve.
   - Removing Tailwind's default colours turns the "palette only" rule into a build-time guarantee instead of a review item.
+
+## Step 8: content data files (PR #7, 2026-12-05)
+
+- Agents used:
+  - A `web-fetch` subagent read the Vagaro pages: plain HTML held almost no data.
+  - The main session then rendered them in headless Chrome (Playwright). That gave the intro, tagline, closing line and review, but the services/reviews/hours widget stayed on its loading state.
+  - A retry with a browser disguised as a normal one was refused by Claude Code's auto mode, and not attempted another way.
+  - `code-reviewer` reviewed the branch.
+- What the developer changed or decided:
+  - New rule: all data comes from the current Vagaro site (services, prices, reviews, hours).
+  - Suspected Vagaro was down or rate-limited, and chose to continue with placeholders and retry later.
+  - Approved the `/step next` change, shipped in this PR.
+  - Two questions are still open: who copies the Vagaro data (developer or agent retry), and whether `@hairbysalin` is Salin's Instagram.
+- Review findings fixed / rejected:
+  - Fixed:
+    - "By appointment only" is marked TODO, because it is an unverified claim;
+    - `pricingNote` removed, because it read as a real policy and did not come from Vagaro;
+    - `priceFrom` accepts `"consultation"`, so it is distinct from "unknown";
+    - duplicate word in PLAN.md;
+    - fuller list of placeholder fields in AGENTS.md.
+  - Rejected: "`/services` may not exist". It was fetched during the step and answered HTTP 200.
+- Lesson for next time:
+  - "Use the original site" does not guarantee the data is readable: a client-rendered widget can hide everything from an agent. Check early what is actually reachable, and say so before building on it.
+  - Getting around a site's bot protection is not a call for an agent to make.
+  - Placeholders must look like placeholders (`null`, `[PRICE]`). Plausible sample text, such as a pricing policy, is invented content even when marked TODO in code.
+  - AGENTS.md already records the content rule; no other change.

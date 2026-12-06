@@ -101,6 +101,7 @@ PLAN.md step N: <title>
   --color-sand: light-dark(#e6daca, #2e2722);
   --color-wheat: light-dark(#d8c4a6, #5c4b39);
   --color-ink: light-dark(#2a2522, #efe7dd);
+  --color-hero-ink: light-dark(#4a3a2c, #efe7dd);
   --color-muted: light-dark(#6b5f55, #b5a797);
   --color-gold: light-dark(#8b6a3e, #d2ae7c);
   --color-band: light-dark(#8b6a3e, #4e3923);

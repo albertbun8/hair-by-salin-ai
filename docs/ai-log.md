@@ -134,3 +134,23 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
 - Lesson for next time:
   - When inserting a paragraph into a numbered list, check the rendered list after Prettier, not just the source.
   - The developer twice ran `/step next` right after merging, without `/step done`. The main session ran the routine first both times. Making `/step next` run `done` on its own when the last PR is merged would remove that step; this is proposed to the developer, not changed yet.
+
+## Step 7: palette, fonts and metadata (PR #6, 2026-12-05)
+
+- Agents used:
+  - The main session wrote the theme. For the fonts it reused the step 4 `nextjs-docs` answer and checked it against the bundled Next.js docs.
+  - `ui-checker` ran its first real check: 6 screenshots, palette and fonts confirmed in light and dark. The main session looked at two of the screenshots itself.
+  - `code-reviewer` found only nits.
+- What the developer changed or decided:
+  - Approved the meta description as proposed.
+  - Approved removing Tailwind's default colours (`--color-*: initial`).
+  - Approved making `/step next` run the `/step done` routine when the previous PR is merged; that change ships with step 8.
+- Review findings fixed / rejected:
+  - Fixed (nits):
+    - loaded font weights documented in AGENTS.md (no bold; italics only in the serif);
+    - AGENTS.md palette block now shows `--color-*: initial`;
+    - placeholder strings in `page.tsx` flagged in PLAN.md step 11.
+  - Rejected: the gold eyebrow at 4.42:1 flagged by `ui-checker`, already accepted by the developer.
+- Lesson for next time:
+  - Checking the compiled CSS, not only the source, confirmed three things at once: `light-dark()` is polyfilled by Lightning CSS, the default colours are really gone, and the font variables resolve.
+  - Removing Tailwind's default colours turns the "palette only" rule into a build-time guarantee instead of a review item.

@@ -37,7 +37,8 @@ Notes from trying the agents (step 4):
 
 - **`/step` skill** (`.claude/skills/step/SKILL.md`):
   - `/step <N>` or `/step next` runs the `AGENTS.md` workflow for a PLAN.md step: read, plan, **stop for the developer's go**, branch, implement, verify (`ui-checker` for UI), review (`code-reviewer`), docs, PR.
-  - `/step done` is the after-merge routine: sync `main`, delete the merged branch, then on the next branch tick the step in `PLAN.md` and add its `docs/ai-log.md` entry.
+  - `/step done` is the after-merge routine: confirm the PR is merged, sync `main`, delete the merged branch, then tick the step in `PLAN.md` and write its `docs/ai-log.md` entry without committing. The next `/step <N>` commits them first on its branch, after the developer's go.
+  - Only the developer starts it (`disable-model-invocation: true`). `git fetch`, `git pull` and `git branch -d` are not pre-allowed, so they ask each time.
 - **Hooks in `.claude/settings.json`** (scripts in `.claude/hooks/`, plain Node, no dependencies):
   - after each Edit/Write: `format.mjs` runs Prettier on the edited file (skips files outside the repo, ignored files and unknown types; never fails the edit)
   - before Bash: `guard-bash.mjs` denies, with a reason:

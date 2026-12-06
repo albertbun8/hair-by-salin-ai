@@ -17,7 +17,7 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
 ## Steps 0–1: project rules and first commit (no PR, 2026-12-05)
 
 - Agents used: the main session only. It wrote a rundown of the project, a design demo (canvas artifact) and `docs/design.md`.
-- What the developer did or decided:
+- What the developer changed or rejected:
   - Wrote `AGENTS.md`, `CLAUDE.md`, `PLAN.md`, `README.md` and `.gitignore` by hand.
   - Gave two design references: the Studio Luna layout and the Hair by Salin palette draft.
   - Approved the demo: one hero button, uppercase section titles.
@@ -36,6 +36,7 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
 - Review findings fixed / rejected:
   - Fixed: `AGENTS.md` described a format hook that did not exist until step 3.
   - Rejected, as harmless template defaults: `as: "*.css"` in `next.config.ts`, and redundant entries in `.prettierignore`.
+  - Kept: ticking step 1 inside this PR, as the docs-current rule asks.
 - Lesson for next time:
   - `create-next-app` 16.5 generates its own `AGENTS.md` block, which `next dev` re-adds if it is missing. We appended it to our `AGENTS.md` instead of fighting it.
   - Prettier reformats the hand-written markdown on first run; call that out in the PR as formatting-only noise.
@@ -58,6 +59,7 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
     - `gh api .../merge`.
     - `.env` reads through the shell.
   - Rejected and documented as known gaps: `git pull` into main, remote branch deletion. A push to `main` is still blocked, and branch protection (step 6) is the backstop.
+  - Rejected: adding `MultiEdit`/`NotebookEdit` to the format matcher, not used in this repo.
 - Lesson for next time:
   - The live test is the real proof: the hook blocked `git push origin main` in the session.
   - Hook scripts run fresh on every call, so script changes apply at once. Changes to `settings.json` itself may need `/hooks` or a restart. Both points are documented in `CLAUDE.md`.
@@ -74,14 +76,13 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - Chose Playwright over the Chrome extension for `ui-checker`.
   - Gave explicit consent to allow `npm run screenshots` in `.claude/settings.json`. The auto-mode safety check had refused the agent's attempt to widen its own permissions.
 - Review findings fixed / rejected:
-  - Fixed: four real bugs in the screenshot script, all found by the `code-reviewer` trial.
+  - Fixed: findings of the `code-reviewer` trial on the screenshot script, including four real bugs.
     - oklab colours were misread in the contrast check.
     - A dev server could be orphaned on failure.
     - Detecting the existing server depended on fragile log parsing; it now reads `.next/dev/lock`.
     - The script did not check whether port 3100 was taken.
-  - Fixed: false positives found while running the script.
-    - A transparent page background was read as black.
-    - The Next.js dev overlay was counted as a focus issue.
+    - Also: Chromium fallback, inline links exempt from the tap-target check, focus-walk cap reported, paths without a leading `/`.
+  - Fixed: false positives found by the main session's first runs (not listed in the PR): a transparent page background read as black, and the Next.js dev overlay counted as a focus issue. The `ui-checker` trial then asked for the overlay to be hidden in the screenshots.
   - Rejected: a filename collision between `/a-b` and `/a/b`, not a real case on this site.
 - Lesson for next time:
   - The Grep and Glob tools are not available in this setup, so a `Read, Grep, Glob` agent could not search at all. Agents now get `Read, Bash` with read-only instructions.

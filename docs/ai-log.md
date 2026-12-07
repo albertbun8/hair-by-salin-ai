@@ -320,3 +320,21 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
 - Lesson for next time:
   - Look at every page of the source site while planning, not only the ones the plan names: the "About Me" page answered three open content questions (bio, hours, address) that had been parked as "needs Salin".
   - The 18 vs 15+ difference is now visible on the page; content conflicts found in the source go to the developer, never resolved by the agent.
+
+## Step 16: gallery with Salin's photos (PR #17, 2026-12-06)
+
+- Agents used:
+  - While planning, the main session listed the images on the Vagaro pages and found Salin's own photos (8 of her work, her portrait, her logo), downloaded them to the scratchpad and looked at them before proposing anything.
+  - The main session caught that the first screenshots showed empty gallery tiles: `npm run screenshots` did not load lazy images, so `ui-checker` could never have seen them. The script now scrolls and waits.
+  - `ui-checker` at 360 / 768 / 1280, light and dark: ready; crops fine, portrait face visible.
+  - `code-reviewer`: nothing blocking; found that the new wait could hang on an image that never loads, a stale docs line, an alt text describing a face that is not visible, and a slightly small `sizes`.
+- What the developer changed or decided:
+  - Salin's photos on Vagaro are to be used ("je n'étais pas sûr si t'étais capable de les récupérer").
+  - 6 photos in the gallery; the portrait and a 7th photo in the arches, in the same PR; the logo later (step 27).
+  - Asked for a sticky header, recorded as step 20b.
+- Review findings fixed / rejected:
+  - Fixed: an 8 s timeout on the lazy-image wait; `AGENTS.md` placeholder line; `ArchFrame` / `placeholders.ts` comments; `docs/design.md` gallery wording; the Services photo alt; gallery `sizes` (328px from 1072px).
+  - Kept: the staggered rows on desktop, as in the demo.
+- Lesson for next time:
+  - Look at the screenshots of every new image yourself: a check tool can pass while showing nothing (lazy images, no alt finding, no error).
+  - When the source site may hold assets, check before proposing placeholders; the developer did not know the agent could fetch them.

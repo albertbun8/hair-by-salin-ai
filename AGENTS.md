@@ -55,7 +55,7 @@ PLAN.md step N: <title>
 ## Hard rules
 
 - Never push to `main`, merge a PR, force-push, rewrite published history or delete branches you did not create.
-- Never commit secrets. `.env*` stays untracked; Formspree IDs and any keys go in env vars.
+- Never commit secrets. `.env*` stays untracked (except `.env.example`, which lists the variables with empty values); the Formspree endpoint and any keys go in env vars.
 - Never invent reviews, credentials, prices presented as real, or facts about Salin. Placeholder content is marked with a `// TODO: placeholder` comment and is obviously sample data.
 - Commits carry no `Co-Authored-By` trailer and no "generated with" line. AI use is documented openly in this file, `CLAUDE.md` and `PLAN.md`, not in commit metadata.
 - If a check fails and you cannot fix it, say so in the PR. Do not disable lint rules or type checks to get green.
@@ -66,7 +66,7 @@ PLAN.md step N: <title>
 - Tailwind CSS v4: no config file; the theme lives in `src/app/globals.css` (`@theme`). Tailwind runs through the `@tailwindcss/turbopack` loader declared in `next.config.ts` (no PostCSS config).
 - Fonts via `next/font/google` in `layout.tsx`: Cormorant Garamond (display, `font-serif`, 300/400/500 + italic) and Jost (text, `font-sans`, 300/400/500; body text is Jost 300), mapped to Tailwind in `@theme inline`. Only weights 300/400/500 are loaded: no `font-semibold`/`font-bold` (use `font-medium` for emphasis), and italics only in `font-serif` (Jost has no italic loaded)
 - Prettier (default config) for formatting
-- Hosting: Vercel. Contact form: Formspree.
+- Hosting: Vercel. Contact form: Formspree, through a Server Action (`src/app/actions/contact.ts`); the endpoint is `FORMSPREE_ENDPOINT` in `.env.local` (and in Vercel later), never `NEXT_PUBLIC_`. Who receives the messages is set in the Formspree dashboard (the developer's address for now, Salin's later).
 - Booking, phase 1: a `/booking` page embedding the Vagaro widget, with `https://mysite.vagaro.com/hairbysalin/book-now` as fallback link. Phase 2: our own booking system (see `PLAN.md`).
 
 ## Commands
@@ -114,7 +114,7 @@ PLAN.md step N: <title>
 
 - Components in `src/components/`, one file per component in PascalCase (`SiteHeader.tsx`).
 - Editable content (services, prices, hours, gallery captions, site info) lives in `src/data/*.ts`, never hardcoded in components.
-- Server components by default; `'use client'` only where state or events are needed (mobile menu, contact form, review carousel).
+- Server components by default; `'use client'` only where state or events are needed (mobile menu, contact form, review carousel, the services accordion's scroll helper).
 - Images in `public/images/`, rendered with `next/image`.
 - Accessibility: 44px tap targets (`min-h-11`), visible focus (`focus-visible:outline-*`), `alt` on every image, `aria-expanded` on the menu button, external links with `target="_blank" rel="noopener noreferrer"` plus an sr-only "(opens in a new tab)".
 - Phone numbers: store a display value and a `tel:` href separately (`phone`, `phoneHref`).

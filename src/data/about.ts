@@ -18,5 +18,5 @@ export const about = {
     src: "/images/salin-portrait.jpg",
     alt: `${site.stylist}, smiling, in the salon`,
   },
-  link: { label: "Read her reviews", href: site.reviewsUrl },
+  link: { label: "Read her reviews", href: "/#reviews" },
 } as const;

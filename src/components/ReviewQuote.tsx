@@ -1,4 +1,3 @@
-import { site } from "@/data/site";
 import ReviewAuthor from "@/components/ReviewAuthor";
 import ReviewCarousel from "@/components/ReviewCarousel";
 import {
@@ -55,16 +54,6 @@ export default function ReviewQuote() {
         </figure>
 
         <ReviewCarousel reviews={others} />
-
-        <a
-          href={site.reviewsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-12 inline-flex min-h-11 items-center text-xs tracking-[0.2em] text-gold uppercase underline underline-offset-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-        >
-          {reviewsSection.link.label}
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
       </div>
     </section>
   );

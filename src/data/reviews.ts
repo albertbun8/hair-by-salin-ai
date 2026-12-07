@@ -8,6 +8,8 @@ export type Review = {
   verified: boolean | null;
 };
 
+// Hardcoded for now; they move to the database with our own booking
+// (PLAN.md step 37b).
 // Real reviews only, copied word for word from Salin's Vagaro site on
 // 2026-12-06 (typos included; changes happen with Salin). Never add an
 // invented review. Vagaro shows 8 reviews, 5.0 overall: the 7 with text on
@@ -87,9 +89,8 @@ export const reviewSummary = { rating: 5.0, count: 8 } as const;
 export const reviewsSection = {
   title: "Reviews",
   featured: "Jennifer B",
-  ratingLabel: "reviews on Vagaro",
+  ratingLabel: "reviews",
   verifiedLabel: "Verified",
-  link: { label: "Read all reviews on Vagaro" },
   carousel: {
     label: "More reviews",
     listLabel: "Reviews, scroll sideways",

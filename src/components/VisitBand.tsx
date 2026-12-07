@@ -19,72 +19,71 @@ export default function VisitBand() {
       className="scroll-mt-4 bg-band pt-16 text-onband md:pt-24"
     >
       {/* Padding inside max-w-6xl, as in the header and footer, so the edges
-          line up. Two columns from lg: the right one is for the contact form
-          (step 19). */}
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2 lg:gap-16">
-        <div className="min-w-0">
-          <h2
-            id="visit-title"
-            className="font-serif text-[clamp(2.125rem,5vw,3rem)] font-light tracking-[0.08em] uppercase"
-          >
-            {visit.title}
-          </h2>
-          <p className="mt-4 max-w-md leading-relaxed">{visit.intro}</p>
+          line up. Three columns from lg spread over the full width (developer,
+          2026-12-07); the contact form (step 19) goes on its own row below. */}
+      <div className="mx-auto max-w-6xl px-6">
+        <h2
+          id="visit-title"
+          className="font-serif text-[clamp(2.125rem,5vw,3rem)] font-light tracking-[0.08em] uppercase"
+        >
+          {visit.title}
+        </h2>
+        <p className="mt-4 max-w-md leading-relaxed">{visit.intro}</p>
 
-          <div className="mt-10 grid gap-10 sm:grid-cols-2">
-            <div>
-              <h3 className={eyebrow}>{visit.addressTitle}</h3>
-              <address className="mt-4 leading-relaxed not-italic">
-                {site.address.street}
-                <br />
-                {site.address.venue}
-                <br />
-                {visit.cityLine}
-              </address>
-              <a
-                href={visit.directions.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`mt-2 text-xs tracking-[0.22em] uppercase ${textLink}`}
-              >
-                {visit.directions.label}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </div>
-
-            <div>
-              <h3 id="hours-title" className={eyebrow}>
-                {visit.hoursTitle}
-              </h3>
-              <table
-                aria-labelledby="hours-title"
-                className="mt-4 w-full max-w-xs text-sm lining-nums"
-              >
-                <tbody>
-                  {openingHours.map(({ dayOfWeek, hours }) => (
-                    <tr key={dayOfWeek} className="border-b border-onband/30">
-                      <th scope="row" className="py-2 text-left font-normal">
-                        {dayOfWeek}
-                      </th>
-                      <td className="py-2 text-right">
-                        {hours ? (
-                          <>
-                            <time>{hours.from}</time> – <time>{hours.to}</time>
-                          </>
-                        ) : (
-                          visit.closed
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+        <div className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-16">
+          <div>
+            <h3 className={eyebrow}>{visit.addressTitle}</h3>
+            <address className="mt-4 leading-relaxed not-italic">
+              {site.address.street}
+              <br />
+              {site.address.venue}
+              <br />
+              {visit.cityLine}
+            </address>
+            <a
+              href={visit.directions.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`mt-2 text-xs tracking-[0.22em] uppercase ${textLink}`}
+            >
+              {visit.directions.label}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </div>
 
-          <div className="mt-10">
+          {/* md: right column over two rows (Find us and Contact stack on
+              the left); lg: the middle of three columns. */}
+          <div className="md:col-start-2 md:row-span-2 md:row-start-1 lg:row-span-1">
+            <h3 id="hours-title" className={eyebrow}>
+              {visit.hoursTitle}
+            </h3>
+            <table
+              aria-labelledby="hours-title"
+              className="mt-4 w-full max-w-sm text-sm lining-nums"
+            >
+              <tbody>
+                {openingHours.map(({ dayOfWeek, hours }) => (
+                  <tr key={dayOfWeek} className="border-b border-onband/30">
+                    <th scope="row" className="py-2 text-left font-normal">
+                      {dayOfWeek}
+                    </th>
+                    <td className="py-2 text-right">
+                      {hours ? (
+                        <>
+                          <time>{hours.from}</time> – <time>{hours.to}</time>
+                        </>
+                      ) : (
+                        visit.closed
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div>
             <h3 className={eyebrow}>{visit.contactTitle}</h3>
-            <ul className="mt-2 flex flex-wrap gap-x-8 gap-y-1">
+            <ul className="mt-3 flex flex-col items-start">
               <li>
                 <a href={site.phoneHref} className={textLink}>
                   {site.phone}
@@ -102,18 +101,18 @@ export default function VisitBand() {
                 </a>
               </li>
             </ul>
-          </div>
 
-          {/* TODO: points to Vagaro until the /booking page exists (PLAN.md step 23). */}
-          <a
-            href={site.bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`mt-10 inline-flex min-h-12 items-center bg-onband px-7 text-xs font-medium tracking-[0.22em] text-band uppercase hover:opacity-90 ${focusRing}`}
-          >
-            {visit.book}
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+            {/* TODO: points to Vagaro until the /booking page exists (PLAN.md step 23). */}
+            <a
+              href={site.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`mt-8 inline-flex min-h-12 items-center bg-onband px-7 text-xs font-medium tracking-[0.22em] text-band uppercase hover:opacity-90 ${focusRing}`}
+            >
+              {visit.book}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

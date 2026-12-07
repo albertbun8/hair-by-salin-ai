@@ -34,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jost.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${jost.variable} h-full scroll-pt-18 antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <SiteHeader />

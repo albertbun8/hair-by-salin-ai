@@ -77,13 +77,13 @@ PLAN.md step N: <title>
 - `npm run format`: format everything with Prettier (from step 3, a hook also formats each edited file)
 - `npm run format:check`: check formatting without writing
 - `npm run test:hooks`: tests for the Claude Code guard hook (`.claude/hooks/`)
-- `npm run screenshots -- [paths]`: Playwright screenshots at 360 / 768 / 1280 px, light and dark, plus automatic UI checks, in `.screenshots/` (gitignored). It scrolls the page first so lazily loaded images are in the shots. Uses the installed Google Chrome; elsewhere run `npx playwright install chromium` first.
+- `npm run screenshots -- [paths]`: Playwright screenshots at 360 / 768 / 1280 px, light and dark, plus automatic UI checks, in `.screenshots/` (gitignored). It scrolls the page first so lazily loaded images are in the shots. It emulates `prefers-reduced-motion: reduce`, so moving parts (the review carousel) stay still and shots are repeatable. Uses the installed Google Chrome; elsewhere run `npx playwright install chromium` first.
 
 ## Design
 
 - **Read `docs/design.md` first**: layout reference (Studio Luna), palette reference, merged section order, open decisions.
 - Reference demo: https://claude.ai/artifact/KysNDLfamntR4diGiatj31 (earlier: https://claude.ai/artifact/6MAiHYPpD5V9yHiYiRGCYB)
-- Layout inspired by a "Studio Luna" mockup: centred header with the name, marble hero, arch-framed photos, full-width gold bands for About and Visit, a gallery with a taller middle column.
+- Layout inspired by a "Studio Luna" mockup: centred header with the name (sticky), marble hero, arch-framed photos, full-width gold bands for About and Visit, a gallery with a taller middle column.
 - Section order: Announcement bar → Header → Hero (marble) → Facts strip → Services → About (band) → Gallery → Review → Visit + contact form (band, footer inside the band).
 - Approved by the developer on 2026-12-05: one button in the hero, uppercase section titles, italic gold accent in the headline.
 - Mobile-first: write the phone layout first, then `md:` (≥768px) and `lg:` (≥1024px).
@@ -114,14 +114,14 @@ PLAN.md step N: <title>
 
 - Components in `src/components/`, one file per component in PascalCase (`SiteHeader.tsx`).
 - Editable content (services, prices, hours, gallery captions, site info) lives in `src/data/*.ts`, never hardcoded in components.
-- Server components by default; `'use client'` only where state or events are needed (mobile menu, contact form).
+- Server components by default; `'use client'` only where state or events are needed (mobile menu, contact form, review carousel).
 - Images in `public/images/`, rendered with `next/image`.
 - Accessibility: 44px tap targets (`min-h-11`), visible focus (`focus-visible:outline-*`), `alt` on every image, `aria-expanded` on the menu button, external links with `target="_blank" rel="noopener noreferrer"` plus an sr-only "(opens in a new tab)".
 - Phone numbers: store a display value and a `tel:` href separately (`phone`, `phoneHref`).
 
 ## Content facts
 
-- Real: name "Hair by Salin" (lowercase "by"), stylist Salin Han, Kanata, Ontario, 15+ years of experience, specialities: luxury colour, blonding, modern styling. Address, public on Vagaro (developer, 2026-12-06: no need to call it a private studio): 471 Terry Fox Drive, Unit 60, Kanata (Ottawa), ON K2T 0A3, located in Visualize Hair Concept. Bio (Vagaro "About Me", in `src/data/about.ts`): senior hairstylist, independent freelancer, one-on-one appointments, men's and women's hair, known for balayage and highlights, also keratin, cuts and styling. Her bio says 18 years; the site keeps "15+" / "over 15 years" (developer, 2026-12-06). Reviews: 8 on Vagaro, 5.0 overall, copied word for word into `src/data/reviews.ts` (2026-12-06); the home page shows four of them, picked by author in `reviewsSection`.
+- Real: name "Hair by Salin" (lowercase "by"), stylist Salin Han, Kanata, Ontario, 15+ years of experience, specialities: luxury colour, blonding, modern styling. Address, public on Vagaro (developer, 2026-12-06: no need to call it a private studio): 471 Terry Fox Drive, Unit 60, Kanata (Ottawa), ON K2T 0A3, located in Visualize Hair Concept. Bio (Vagaro "About Me", in `src/data/about.ts`): senior hairstylist, independent freelancer, one-on-one appointments, men's and women's hair, known for balayage and highlights, also keratin, cuts and styling. Her bio says 18 years; the site keeps "15+" / "over 15 years" (developer, 2026-12-06). Reviews: 8 on Vagaro, 5.0 overall, copied word for word into `src/data/reviews.ts` (2026-12-06); the home page features one (picked by author in `reviewsSection`) and shows all the others in a carousel, so a new review is added in the data only (also update `reviewSummary`, Vagaro's own count).
 - Current site, the starting point to replace: https://mysite.vagaro.com/hairbysalin/home. Reviews: https://mysite.vagaro.com/hairbysalin/reviews.
 - **Source of truth for content (developer, 2026-12-05):** all data (services, prices, durations, reviews, hours, contact) comes from the current Vagaro site. What it showed on 2026-12-05, copied into `src/data/site.ts`: the intro paragraph, the tagline "Dedicated to Helping You Feel Your Best" and the line "Your journey to confidence, balance, and self-care starts here." On 2026-12-05 the services and reviews widget did not render for an automated browser. On 2026-12-06 Vagaro was back and a plain headless Chrome load worked: the full service menu (44 entries in 7 categories, prices, "Starting at" flags, descriptions) and the reviews were copied into `src/data/services.ts` and `src/data/reviews.ts`. That copy is the final data (developer, 2026-12-06): word for word, typos and the $0 products included; changes are made with Salin when the site is presented to her. Vagaro shows no durations, so `durationMinutes` stays `null`. The "About Me" page (https://mysite.vagaro.com/hairbysalin/about-me) gave the bio, the address and the hours, copied on 2026-12-06 into `src/data/about.ts`, `site.ts` and `hours.ts`; the bio keeps Vagaro's wording except the Canadian spelling "colour". Do not try to get around the site's bot protection.
 - Prices: `{ amount, startingAt }` (Vagaro's "Starting at" is shown as "from $X"), `"consultation"` for Colour Correction (Vagaro: $0 and a free 15-minute consultation) and `"complimentary"` for the Complimentary Consultation (developer, 2026-12-06).

@@ -67,6 +67,8 @@ Push the branch and open the PR with `gh pr create --body-file <file>`, filling 
 
 Write the body to a file in the scratchpad, not a heredoc. Never merge. Give the developer the PR link and a short summary in French, including anything they must decide.
 
+**Changes after the PR is open** (the developer asks for more, or review feedback): before each push, run `gh pr view --json state,mergedAt` on the branch's PR. If it is merged or closed, stop: tell the developer, and the new commits go in a new PR. A push that prints `[new branch]` for a branch that already had a PR means the PR was merged and its branch deleted. Step 17 (PR #18): the carousel and sticky header were pushed after the merge and only reached `main` through PR #19. Update the PR description with `gh api -X PATCH repos/<owner>/<repo>/pulls/<n> -F body=@<file>` (`gh pr edit` fails on this repo with a Projects-classic error).
+
 ## After merge: `/step done`
 
 Run this when the developer says the PR is merged. It prepares the log; it does not create a branch.

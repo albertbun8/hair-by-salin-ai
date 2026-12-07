@@ -45,7 +45,7 @@ export default function ServiceMenu() {
         </h2>
 
         <div className="mt-10 grid gap-12 md:mt-14 lg:grid-cols-[20rem_1fr] lg:items-start lg:gap-16">
-          <ArchFrame className="mx-auto w-full max-w-60 md:max-w-xs lg:sticky lg:top-8">
+          <ArchFrame className="mx-auto w-full max-w-60 md:max-w-xs lg:sticky lg:top-26">
             <Image
               src={servicesSection.photo.src}
               alt={servicesSection.photo.alt}

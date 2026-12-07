@@ -70,6 +70,7 @@ Prerequisite: decide with Salin how the calendar works (leave Vagaro, or check w
 - [ ] 34. Multi-step booking flow: service → date and time → contact details → confirmation
 - [ ] 35. Server side: route handlers or server actions, validation, prevent double booking (test it)
 - [ ] 36. Confirmation and reminder emails (Resend or similar)
+- [ ] 36b. Contact messages in our own backend (developer, 2026-12-07): the Server Action from step 19 stores each message in the database and emails it with the same library as the booking emails (step 36), instead of Formspree; messages listed in the admin page; spam protection becomes ours: a per-visitor limit kept in the database and a bot check (e.g. Cloudflare Turnstile). Then remove Formspree and `FORMSPREE_ENDPOINT`.
 - [ ] 37. Admin page for Salin: view, move and cancel bookings, block time (with authentication)
 - [ ] 37b. Reviews from the database instead of `src/data/reviews.ts` (developer, 2026-12-07: not hardcoded, set up with our own booking): a `reviews` table (with the Vagaro reviews imported word for word), a way for a client to leave one after a booking (link in the follow-up email), moderation in Salin's admin page (approve, hide, pick the featured one), the rating and count computed from the table. The carousel already shows every review it is given.
 - [ ] 38. Optional: Stripe deposits

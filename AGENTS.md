@@ -66,7 +66,7 @@ PLAN.md step N: <title>
 - Tailwind CSS v4: no config file; the theme lives in `src/app/globals.css` (`@theme`). Tailwind runs through the `@tailwindcss/turbopack` loader declared in `next.config.ts` (no PostCSS config).
 - Fonts via `next/font/google` in `layout.tsx`: Cormorant Garamond (display, `font-serif`, 300/400/500 + italic) and Jost (text, `font-sans`, 300/400/500; body text is Jost 300), mapped to Tailwind in `@theme inline`. Only weights 300/400/500 are loaded: no `font-semibold`/`font-bold` (use `font-medium` for emphasis), and italics only in `font-serif` (Jost has no italic loaded)
 - Prettier (default config) for formatting
-- Hosting: Vercel. Contact form: Formspree, through a Server Action (`src/app/actions/contact.ts`); the endpoint is `FORMSPREE_ENDPOINT` in `.env.local` (and in Vercel later), never `NEXT_PUBLIC_`. Who receives the messages is set in the Formspree dashboard (the developer's address for now, Salin's later).
+- Hosting: Vercel. Contact form: Formspree, through a Server Action (`src/app/actions/contact.ts`); the endpoint is `FORMSPREE_ENDPOINT` in `.env.local` (and in Vercel later), never `NEXT_PUBLIC_`. Who receives the messages is set in the Formspree dashboard (the developer's address for now, Salin's later). Formspree sees every message coming from our server, so its reCAPTCHA and "restrict to domain" settings must stay off. Formspree is temporary: step 36b moves contact messages to our own backend.
 - Booking, phase 1: a `/booking` page embedding the Vagaro widget, with `https://mysite.vagaro.com/hairbysalin/book-now` as fallback link. Phase 2: our own booking system (see `PLAN.md`).
 
 ## Commands

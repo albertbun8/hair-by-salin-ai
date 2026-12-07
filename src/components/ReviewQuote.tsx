@@ -11,7 +11,10 @@ function Author({ review }: { review: Review }) {
     <figcaption className="mt-5 text-xs tracking-[0.24em] text-muted uppercase">
       {review.author}
       {review.verified && (
-        <span className="tracking-[0.16em] normal-case"> · Verified</span>
+        <span className="tracking-[0.16em] normal-case">
+          {" "}
+          · {reviewsSection.verifiedLabel}
+        </span>
       )}
     </figcaption>
   );
@@ -39,7 +42,8 @@ export default function ReviewQuote() {
           <span aria-hidden="true" className="mr-2 tracking-[0.2em] text-gold">
             ★★★★★
           </span>
-          {reviewSummary.rating.toFixed(1)} · {reviewSummary.count}{" "}
+          {reviewSummary.rating.toFixed(1)}
+          <span className="sr-only"> out of 5</span> · {reviewSummary.count}{" "}
           {reviewsSection.ratingLabel}
         </p>
 

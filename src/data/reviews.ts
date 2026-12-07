@@ -84,6 +84,7 @@ export const reviewsSection = {
   featured: "Jennifer B",
   more: ["Sarah B", "Lynne S", "Narong T"],
   ratingLabel: "reviews on Vagaro",
+  verifiedLabel: "Verified",
   link: { label: "Read all reviews on Vagaro" },
 } as const;
 

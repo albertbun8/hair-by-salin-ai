@@ -1,28 +1,16 @@
 import { site } from "@/data/site";
+import ReviewAuthor from "@/components/ReviewAuthor";
+import ReviewCarousel from "@/components/ReviewCarousel";
 import {
   pickReview,
+  reviews,
   reviewSummary,
   reviewsSection,
-  type Review,
 } from "@/data/reviews";
-
-function Author({ review }: { review: Review }) {
-  return (
-    <figcaption className="mt-5 text-xs tracking-[0.24em] text-muted uppercase">
-      {review.author}
-      {review.verified && (
-        <span className="tracking-[0.16em] normal-case">
-          {" "}
-          · {reviewsSection.verifiedLabel}
-        </span>
-      )}
-    </figcaption>
-  );
-}
 
 export default function ReviewQuote() {
   const featured = pickReview(reviewsSection.featured);
-  const more = reviewsSection.more.map(pickReview);
+  const others = reviews.filter((r) => r !== featured);
 
   return (
     <section
@@ -63,21 +51,10 @@ export default function ReviewQuote() {
           <blockquote className="mt-6 font-serif text-[clamp(1.625rem,4vw,2.375rem)] leading-snug text-balance italic">
             <p>{featured.quote}</p>
           </blockquote>
-          <Author review={featured} />
+          <ReviewAuthor review={featured} />
         </figure>
 
-        <ul className="mt-14 grid gap-10 text-left md:mt-20 md:grid-cols-3 md:gap-8">
-          {more.map((review) => (
-            <li key={review.author} className="border-t border-line pt-6">
-              <figure>
-                <blockquote className="leading-relaxed">
-                  <p>“{review.quote}”</p>
-                </blockquote>
-                <Author review={review} />
-              </figure>
-            </li>
-          ))}
-        </ul>
+        <ReviewCarousel reviews={others} />
 
         <a
           href={site.reviewsUrl}

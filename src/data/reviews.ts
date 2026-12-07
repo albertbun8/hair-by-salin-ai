@@ -76,16 +76,21 @@ export const reviews: Review[] = [
 /** Overall rating and count shown on Vagaro (2026-12-06). */
 export const reviewSummary = { rating: 5.0, count: 8 } as const;
 
-// Home-page review section (PLAN.md step 17, developer 2026-12-06: one review
-// featured, a few shorter ones under it). Reviews are picked by author, as
-// Vagaro shows the name; `pickReview` fails the build if a name is wrong.
+// Home-page review section (PLAN.md step 17, developer 2026-12-06/07: one
+// review featured, every other review in a carousel under it, so a review
+// added above shows up on its own). The featured review is picked by author,
+// as Vagaro shows the name; `pickReview` fails the build if the name is wrong.
 export const reviewsSection = {
   title: "Reviews",
   featured: "Jennifer B",
-  more: ["Sarah B", "Lynne S", "Narong T"],
   ratingLabel: "reviews on Vagaro",
   verifiedLabel: "Verified",
   link: { label: "Read all reviews on Vagaro" },
+  carousel: {
+    label: "More reviews",
+    previous: "Previous reviews",
+    next: "Next reviews",
+  },
 } as const;
 
 export function pickReview(author: string): Review {

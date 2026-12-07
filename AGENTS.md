@@ -83,7 +83,7 @@ PLAN.md step N: <title>
 
 - **Read `docs/design.md` first**: layout reference (Studio Luna), palette reference, merged section order, open decisions.
 - Reference demo: https://claude.ai/artifact/KysNDLfamntR4diGiatj31 (earlier: https://claude.ai/artifact/6MAiHYPpD5V9yHiYiRGCYB)
-- Layout inspired by a "Studio Luna" mockup: centred header with the name, marble hero, arch-framed photos, full-width gold bands for About and Visit, a gallery with a taller middle column.
+- Layout inspired by a "Studio Luna" mockup: centred header with the name (sticky), marble hero, arch-framed photos, full-width gold bands for About and Visit, a gallery with a taller middle column.
 - Section order: Announcement bar → Header → Hero (marble) → Facts strip → Services → About (band) → Gallery → Review → Visit + contact form (band, footer inside the band).
 - Approved by the developer on 2026-12-05: one button in the hero, uppercase section titles, italic gold accent in the headline.
 - Mobile-first: write the phone layout first, then `md:` (≥768px) and `lg:` (≥1024px).

@@ -38,11 +38,11 @@ Booking strategy (decided 2026-12-03):
 - [x] 14. `ServiceMenu`: render by category from `serviceCategories` in `services.ts` (44 real services in 7 categories from Vagaro, Products included), "from $X" for `startingAt`, arch on the left (sticky on desktop)
 - [x] 15. `AboutBand`: gold band, arch + Salin's real bio from the Vagaro "About Me" page (plus the real hours and address from that page)
 - [x] 16. `GalleryGrid`: 6 of Salin's photos from her Vagaro home page in `public/images/gallery/01.jpg`–`06.jpg`, `next/image` with `fill`, taller middle column, 2 columns on phone, no captions yet; also her portrait in the About arch and a 7th photo in the Services arch
-- [ ] 17. `ReviewQuote`: the real Vagaro reviews from `reviews.ts` (8, 5.0 overall); how many to show is a design choice for that step
+- [ ] 17. `ReviewQuote`: the real Vagaro reviews from `reviews.ts` (8, 5.0 overall); one featured, the others in a carousel that moves on by itself (developer, 2026-12-06/07)
 - [ ] 18. `VisitBand`: hours from `hours.ts`, the address from `site.ts`, contact info, Book button, with the footer inside the band (adjust `SiteFooter` from step 9; widen it to `max-w-6xl` so its edges line up with the header, decided 2026-12-06)
 - [ ] 19. `ContactForm`: `'use client'`, controlled inputs, validation, Formspree (form ID in an env var)
-- [ ] 20. Mobile menu: `'use client'`, open/close state, `aria-expanded`, close on link click and on Escape. The menu button goes on the left of the header so the name is centred on phone and tablet too (from `lg:` it already is)
-- [ ] 20b. Sticky header (developer, 2026-12-06): the header stays at the top while scrolling (the announcement bar may scroll away). Adjust what depends on it: the `scroll-mt` of every section so anchor jumps land below the header, and the `top` of the sticky Services arch. Check it at 360 / 768 / 1280 with the mobile menu from step 20.
+- [ ] 20. Mobile menu: `'use client'`, open/close state, `aria-expanded`, close on link click and on Escape; check it inside the sticky header (step 20b). The menu button goes on the left of the header so the name is centred on phone and tablet too (from `lg:` it already is)
+- [ ] 20b. Sticky header (developer, 2026-12-06): the header stays at the top while scrolling (the announcement bar may scroll away). Adjust what depends on it: the `scroll-mt` of every section so anchor jumps land below the header, and the `top` of the sticky Services arch. Built early, in the same PR as step 17 (developer, 2026-12-07): `scroll-pt-18` on `<html>` (header about 69px) instead of per-section `scroll-mt`, Services arch at `lg:top-26`; re-check with the mobile menu in step 20.
 
 ## Booking (option A)
 

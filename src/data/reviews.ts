@@ -80,6 +80,9 @@ export const reviewSummary = { rating: 5.0, count: 8 } as const;
 // review featured, every other review in a carousel under it, so a review
 // added above shows up on its own). The featured review is picked by author,
 // as Vagaro shows the name; `pickReview` fails the build if the name is wrong.
+// When adding a review, also update `reviewSummary` and the count in the
+// comment at the top of this file: Vagaro's total includes reviews without
+// text, so it cannot be derived from the array.
 export const reviewsSection = {
   title: "Reviews",
   featured: "Jennifer B",
@@ -88,6 +91,7 @@ export const reviewsSection = {
   link: { label: "Read all reviews on Vagaro" },
   carousel: {
     label: "More reviews",
+    listLabel: "Reviews, scroll sideways",
     previous: "Previous reviews",
     next: "Next reviews",
   },

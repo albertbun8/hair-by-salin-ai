@@ -7,10 +7,12 @@ import { reviewsSection, type Review } from "@/data/reviews";
 const { carousel } = reviewsSection;
 
 const arrowClass =
-  "inline-flex min-h-11 min-w-11 items-center justify-center border border-line text-ink transition-opacity hover:border-gold disabled:opacity-30 disabled:hover:border-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
+  "inline-flex min-h-11 min-w-11 items-center justify-center border border-line text-ink transition-opacity hover:border-gold aria-disabled:cursor-default aria-disabled:opacity-30 aria-disabled:hover:border-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
 // Native horizontal scroll with snap points (touch, trackpad, keyboard once
 // the list has focus), plus previous / next buttons for a mouse. No autoplay.
+// The buttons use aria-disabled, not disabled, so keyboard focus stays on them
+// at either end.
 export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
   const listRef = useRef<HTMLUListElement>(null);
   const [canPrev, setCanPrev] = useState(false);
@@ -55,12 +57,13 @@ export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
       <ul
         ref={listRef}
         tabIndex={0}
-        aria-label={carousel.label}
+        aria-label={carousel.listLabel}
         className="flex snap-x snap-mandatory gap-8 overflow-x-auto [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
       >
-        {reviews.map((review) => (
+        {reviews.map((review, i) => (
           <li
-            key={review.author}
+            // Vagaro names are "First L": two clients may share one.
+            key={`${review.author}-${review.date ?? i}`}
             className="shrink-0 basis-[85%] snap-start border-t border-line pt-6 md:basis-[calc((100%-2rem)/2)] lg:basis-[calc((100%-4rem)/3)]"
           >
             <figure>
@@ -76,8 +79,8 @@ export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
       <div className="mt-8 flex justify-center gap-3">
         <button
           type="button"
-          onClick={() => scrollByPage(-1)}
-          disabled={!canPrev}
+          onClick={() => canPrev && scrollByPage(-1)}
+          aria-disabled={!canPrev}
           aria-label={carousel.previous}
           className={arrowClass}
         >
@@ -95,8 +98,8 @@ export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
         </button>
         <button
           type="button"
-          onClick={() => scrollByPage(1)}
-          disabled={!canNext}
+          onClick={() => canNext && scrollByPage(1)}
+          aria-disabled={!canNext}
           aria-label={carousel.next}
           className={arrowClass}
         >

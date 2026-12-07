@@ -42,7 +42,7 @@ Booking strategy (decided 2026-12-03):
 - [ ] 18. `VisitBand`: hours from `hours.ts`, the address from `site.ts`, contact info, Book button, with the footer inside the band (adjust `SiteFooter` from step 9; widen it to `max-w-6xl` so its edges line up with the header, decided 2026-12-06)
 - [ ] 19. `ContactForm`: `'use client'`, controlled inputs, validation, Formspree (form ID in an env var)
 - [ ] 20. Mobile menu: `'use client'`, open/close state, `aria-expanded`, close on link click and on Escape; check it inside the sticky header (step 20b). The menu button goes on the left of the header so the name is centred on phone and tablet too (from `lg:` it already is)
-- [ ] 20b. Sticky header (developer, 2026-12-06): the header stays at the top while scrolling (the announcement bar may scroll away). Adjust what depends on it: the `scroll-mt` of every section so anchor jumps land below the header, and the `top` of the sticky Services arch. Built early, in the same PR as step 17 (developer, 2026-12-07): `scroll-pt-18` on `<html>` (header about 69px) instead of per-section `scroll-mt`, Services arch at `lg:top-26`; re-check with the mobile menu in step 20.
+- [ ] 20b. Sticky header (developer, 2026-12-06): the header stays at the top while scrolling (the announcement bar may scroll away). Adjust what depends on it: the `scroll-mt` of every section so anchor jumps land below the header, and the `top` of the sticky Services arch. Built early, in the same PR as step 17 (developer, 2026-12-07): `scroll-pt-18` on `<html>` (header about 69px), on top of the sections' `scroll-mt-4`, Services arch at `lg:top-26`; re-check with the mobile menu in step 20.
 
 ## Booking (option A)
 

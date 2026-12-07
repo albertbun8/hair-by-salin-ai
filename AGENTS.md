@@ -77,7 +77,7 @@ PLAN.md step N: <title>
 - `npm run format`: format everything with Prettier (from step 3, a hook also formats each edited file)
 - `npm run format:check`: check formatting without writing
 - `npm run test:hooks`: tests for the Claude Code guard hook (`.claude/hooks/`)
-- `npm run screenshots -- [paths]`: Playwright screenshots at 360 / 768 / 1280 px, light and dark, plus automatic UI checks, in `.screenshots/` (gitignored). It scrolls the page first so lazily loaded images are in the shots. Uses the installed Google Chrome; elsewhere run `npx playwright install chromium` first.
+- `npm run screenshots -- [paths]`: Playwright screenshots at 360 / 768 / 1280 px, light and dark, plus automatic UI checks, in `.screenshots/` (gitignored). It scrolls the page first so lazily loaded images are in the shots. It emulates `prefers-reduced-motion: reduce`, so moving parts (the review carousel) stay still and shots are repeatable. Uses the installed Google Chrome; elsewhere run `npx playwright install chromium` first.
 
 ## Design
 

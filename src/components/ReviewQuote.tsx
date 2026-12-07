@@ -51,13 +51,13 @@ export default function ReviewQuote() {
             viewBox="0 0 36 28"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.2"
+            strokeWidth="1.6"
             className="mx-auto text-gold"
           >
             <path d="M14 2C6 6 2 12 2 19a7 7 0 1 0 7-7M34 2c-8 4-12 10-12 17a7 7 0 1 0 7-7" />
           </svg>
-          <blockquote className="mt-6 font-serif text-[clamp(1.625rem,4vw,2.375rem)] leading-snug italic">
-            <p>“{featured.quote}”</p>
+          <blockquote className="mt-6 font-serif text-[clamp(1.625rem,4vw,2.375rem)] leading-snug text-balance italic">
+            <p>{featured.quote}</p>
           </blockquote>
           <Author review={featured} />
         </figure>

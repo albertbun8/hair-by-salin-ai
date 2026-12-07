@@ -15,6 +15,7 @@ next-env.d.ts
 
 # env files
 .env*
+!.env.example
 
 # vercel
 .vercel

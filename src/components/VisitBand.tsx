@@ -84,7 +84,7 @@ export default function VisitBand() {
 
           <div className="mt-10">
             <h3 className={eyebrow}>{visit.contactTitle}</h3>
-            <ul className="mt-2 flex flex-wrap gap-x-8">
+            <ul className="mt-2 flex flex-wrap gap-x-8 gap-y-1">
               <li>
                 <a href={site.phoneHref} className={textLink}>
                   {site.phone}
@@ -111,7 +111,7 @@ export default function VisitBand() {
             rel="noopener noreferrer"
             className={`mt-10 inline-flex min-h-12 items-center bg-onband px-7 text-xs font-medium tracking-[0.22em] text-band uppercase hover:opacity-90 ${focusRing}`}
           >
-            Book now
+            {visit.book}
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>

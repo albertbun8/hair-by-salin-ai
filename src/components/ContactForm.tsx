@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { sendContact, type ContactState } from "@/app/actions/contact";
 import { contact, type ContactField } from "@/data/contact";
 import { site } from "@/data/site";
@@ -12,18 +12,28 @@ const focusRing =
 
 const labelClass = "text-xs tracking-[0.16em] uppercase";
 
-const inputClass = `mt-2 block w-full min-h-11 border border-onband/50 bg-transparent px-3 text-base text-onband aria-invalid:border-2 aria-invalid:border-onband ${focusRing}`;
+const inputClass = `mt-2 block w-full min-h-11 border border-onband/70 bg-transparent px-3 text-base text-onband aria-invalid:border-2 aria-invalid:border-onband ${focusRing}`;
 
 // Uncontrolled fields and a Server Action (the Next.js forms guide): it works
 // without JavaScript too. React resets the form after each submit, so the
 // fields take back what was sent (`defaultValue`) when there is an error.
-export default function ContactForm() {
+export default function ContactForm({ labelledBy }: { labelledBy: string }) {
   const [state, formAction, pending] = useActionState(
     sendContact,
     initialState,
   );
+  const formRef = useRef<HTMLFormElement>(null);
 
-  function field(name: ContactField, type = "text") {
+  // After a refused submit, put focus on the first field with an error, so
+  // its message is read out (the status line alone says only "check below").
+  useEffect(() => {
+    if (state.status !== "invalid") return;
+    formRef.current
+      ?.querySelector<HTMLElement>('[aria-invalid="true"]')
+      ?.focus();
+  }, [state]);
+
+  function field(name: ContactField, type = "text", pattern?: string) {
     const meta = contact.fields[name];
     const error = state.errors?.[name];
     const optional = "optional" in meta ? meta.optional : null;
@@ -40,6 +50,8 @@ export default function ContactForm() {
           name={name}
           type={type}
           required={!optional}
+          maxLength={contact.maxLength[name]}
+          pattern={pattern}
           autoComplete={"autoComplete" in meta ? meta.autoComplete : undefined}
           defaultValue={state.values?.[name]}
           aria-invalid={error ? true : undefined}
@@ -58,12 +70,17 @@ export default function ContactForm() {
   const messageError = state.errors?.message;
 
   return (
-    <form action={formAction} className="grid gap-6">
+    <form
+      ref={formRef}
+      action={formAction}
+      aria-labelledby={labelledBy}
+      className="grid gap-6"
+    >
       <div className="grid gap-6 sm:grid-cols-2">
         {field("firstName")}
         {field("lastName")}
-        {field("email", "email")}
-        {field("phone", "tel")}
+        {field("email", "email", String.raw`[^\s@]+@[^\s@]+\.[^\s@]+`)}
+        {field("phone", "tel", String.raw`[0-9+\(\)\-.\s]{7,}`)}
       </div>
 
       <div>
@@ -75,6 +92,7 @@ export default function ContactForm() {
           name="message"
           required
           rows={5}
+          maxLength={contact.maxLength.message}
           defaultValue={state.values?.message}
           aria-invalid={messageError ? true : undefined}
           aria-describedby={messageError ? "contact-message-error" : undefined}
@@ -90,7 +108,7 @@ export default function ContactForm() {
       {/* Honeypot (Formspree's name): hidden from people, filled by bots. */}
       <div aria-hidden="true" className="hidden">
         <label>
-          Leave this empty
+          {contact.honeypotLabel}
           <input name="_gotcha" type="text" tabIndex={-1} autoComplete="off" />
         </label>
       </div>

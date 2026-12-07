@@ -11,6 +11,15 @@ export const contact = {
     phone: { label: "Phone", autoComplete: "tel", optional: "(optional)" },
     message: { label: "Message" },
   },
+  /** Shared by the browser checks (`maxLength`) and the server. */
+  maxLength: {
+    firstName: 100,
+    lastName: 100,
+    email: 254,
+    phone: 30,
+    message: 5000,
+  },
+  honeypotLabel: "Leave this empty",
   submit: "Send",
   sending: "Sending…",
   success: "Thank you, your message was sent. Salin will get back to you soon.",

@@ -18,7 +18,7 @@ export default function VisitBand() {
     <section
       id="visit"
       aria-labelledby="visit-title"
-      className="scroll-mt-4 bg-band pt-16 text-onband md:pt-24"
+      className="scroll-mt-4 bg-band pt-16 pb-6 text-onband md:pt-24 md:pb-10"
     >
       {/* Padding inside max-w-6xl, as in the header and footer, so the edges
           line up. Three columns from lg spread over the full width (developer,
@@ -136,7 +136,7 @@ export default function VisitBand() {
             <p className="mt-4 max-w-sm leading-relaxed">{contact.intro}</p>
           </div>
           <div className="lg:col-span-2">
-            <ContactForm />
+            <ContactForm labelledBy="contact-title" />
           </div>
         </div>
       </div>

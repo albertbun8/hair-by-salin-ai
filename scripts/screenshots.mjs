@@ -346,6 +346,9 @@ async function main() {
           const context = await browser.newContext({
             viewport: { width, height: 800 },
             colorScheme: scheme,
+            // Keeps moving parts still (the review carousel starts paused),
+            // so shots are repeatable.
+            reducedMotion: "reduce",
           });
           const page = await context.newPage();
           const consoleErrors = [];

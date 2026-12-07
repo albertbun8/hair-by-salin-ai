@@ -75,3 +75,20 @@ export const reviews: Review[] = [
 
 /** Overall rating and count shown on Vagaro (2026-12-06). */
 export const reviewSummary = { rating: 5.0, count: 8 } as const;
+
+// Home-page review section (PLAN.md step 17, developer 2026-12-06: one review
+// featured, a few shorter ones under it). Reviews are picked by author, as
+// Vagaro shows the name; `pickReview` fails the build if a name is wrong.
+export const reviewsSection = {
+  title: "Reviews",
+  featured: "Jennifer B",
+  more: ["Sarah B", "Lynne S", "Narong T"],
+  ratingLabel: "reviews on Vagaro",
+  link: { label: "Read all reviews on Vagaro" },
+} as const;
+
+export function pickReview(author: string): Review {
+  const review = reviews.find((r) => r.author === author);
+  if (!review) throw new Error(`No review by "${author}" in reviews.ts`);
+  return review;
+}

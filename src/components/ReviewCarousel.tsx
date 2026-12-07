@@ -1,27 +1,70 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import ReviewAuthor from "@/components/ReviewAuthor";
 import { reviewsSection, type Review } from "@/data/reviews";
 
 const { carousel } = reviewsSection;
+const intervalMs = carousel.intervalSeconds * 1000;
 
-const arrowClass =
+const buttonClass =
   "inline-flex min-h-11 min-w-11 items-center justify-center border border-line text-ink transition-opacity hover:border-gold aria-disabled:cursor-default aria-disabled:opacity-30 aria-disabled:hover:border-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onChange: () => void) {
+  const media = window.matchMedia(reducedMotionQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function scrollList(list: HTMLElement, left: number, instant: boolean) {
+  list.scrollTo({ left, behavior: instant ? "auto" : "smooth" });
+}
+
+const icon = {
+  width: 18,
+  height: 12,
+  viewBox: "0 0 18 12",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.2,
+  "aria-hidden": true,
+} as const;
+
 // Native horizontal scroll with snap points (touch, trackpad, keyboard once
-// the list has focus), plus previous / next buttons for a mouse. No autoplay.
-// The buttons use aria-disabled, not disabled, so keyboard focus stays on them
-// at either end.
+// the list has focus), previous / next buttons for a mouse, and an automatic
+// move to the next page every few seconds (developer, 2026-12-07), back to
+// the start after the last one.
+// Accessibility (WCAG 2.2.2): a pause / play button; autoplay waits while the
+// pointer is over the carousel or focus is in it, restarts its count after
+// any scroll (a swipe included), and is off by default under
+// prefers-reduced-motion. While it plays the list is not a live region.
+// The arrows use aria-disabled, not disabled, so focus stays on them.
 export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
   const listRef = useRef<HTMLUListElement>(null);
+  const lastScroll = useRef(0);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
+  // null until the visitor presses pause / play.
+  const [userPlaying, setUserPlaying] = useState<boolean | null>(null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(reducedMotionQuery).matches,
+    () => false,
+  );
+  const playing = userPlaying ?? !reducedMotion;
+  const moving = playing && !hovered && !focused;
 
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
+    lastScroll.current = Date.now();
     const update = () => {
+      lastScroll.current = Date.now();
       setCanPrev(list.scrollLeft > 1);
       setCanNext(list.scrollLeft + list.clientWidth < list.scrollWidth - 1);
     };
@@ -38,14 +81,30 @@ export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
   function scrollByPage(direction: 1 | -1) {
     const list = listRef.current;
     if (!list) return;
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    list.scrollBy({
-      left: direction * list.clientWidth,
-      behavior: reduce ? "auto" : "smooth",
-    });
+    scrollList(
+      list,
+      list.scrollLeft + direction * list.clientWidth,
+      reducedMotion,
+    );
   }
+
+  useEffect(() => {
+    if (!moving) return;
+    // Restart the count when autoplay resumes.
+    lastScroll.current = Date.now();
+    // A short tick, so the delay counts from the last scroll of any kind.
+    const timer = window.setInterval(() => {
+      const list = listRef.current;
+      if (!list || Date.now() - lastScroll.current < intervalMs) return;
+      const atEnd = list.scrollLeft + list.clientWidth >= list.scrollWidth - 1;
+      scrollList(
+        list,
+        atEnd ? 0 : list.scrollLeft + list.clientWidth,
+        reducedMotion,
+      );
+    }, 500);
+    return () => window.clearInterval(timer);
+  }, [moving, reducedMotion]);
 
   return (
     <div
@@ -53,11 +112,20 @@ export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
       aria-roledescription="carousel"
       aria-label={carousel.label}
       className="mt-14 text-left md:mt-20"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setFocused(false);
+        }
+      }}
     >
       <ul
         ref={listRef}
         tabIndex={0}
         aria-label={carousel.listLabel}
+        aria-live={moving ? "off" : "polite"}
         className="flex snap-x snap-mandatory gap-8 overflow-x-auto [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
       >
         {reviews.map((review, i) => (
@@ -82,36 +150,36 @@ export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
           onClick={() => canPrev && scrollByPage(-1)}
           aria-disabled={!canPrev}
           aria-label={carousel.previous}
-          className={arrowClass}
+          className={buttonClass}
         >
-          <svg
-            aria-hidden="true"
-            width="18"
-            height="12"
-            viewBox="0 0 18 12"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.2"
-          >
+          <svg {...icon}>
             <path d="M17 6H1M6 1L1 6l5 5" />
           </svg>
+        </button>
+        <button
+          type="button"
+          onClick={() => setUserPlaying(!playing)}
+          aria-label={playing ? carousel.pause : carousel.play}
+          className={buttonClass}
+        >
+          {playing ? (
+            <svg {...icon}>
+              <path d="M7 1v10M11 1v10" />
+            </svg>
+          ) : (
+            <svg {...icon}>
+              <path d="M6 1l7 5-7 5z" />
+            </svg>
+          )}
         </button>
         <button
           type="button"
           onClick={() => canNext && scrollByPage(1)}
           aria-disabled={!canNext}
           aria-label={carousel.next}
-          className={arrowClass}
+          className={buttonClass}
         >
-          <svg
-            aria-hidden="true"
-            width="18"
-            height="12"
-            viewBox="0 0 18 12"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.2"
-          >
+          <svg {...icon}>
             <path d="M1 6h16M12 1l5 5-5 5" />
           </svg>
         </button>

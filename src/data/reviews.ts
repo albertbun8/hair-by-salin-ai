@@ -77,8 +77,8 @@ export const reviews: Review[] = [
 export const reviewSummary = { rating: 5.0, count: 8 } as const;
 
 // Home-page review section (PLAN.md step 17, developer 2026-12-06/07: one
-// review featured, every other review in a carousel under it, so a review
-// added above shows up on its own). The featured review is picked by author,
+// review featured, every other review in a carousel under it that moves on by
+// itself, so a review added above shows up on its own). The featured review is picked by author,
 // as Vagaro shows the name; `pickReview` fails the build if the name is wrong.
 // When adding a review, also update `reviewSummary` and the count in the
 // comment at the top of this file: Vagaro's total includes reviews without
@@ -94,6 +94,10 @@ export const reviewsSection = {
     listLabel: "Reviews, scroll sideways",
     previous: "Previous reviews",
     next: "Next reviews",
+    pause: "Pause the reviews",
+    play: "Play the reviews",
+    /** Seconds between automatic moves (developer, 2026-12-07). */
+    intervalSeconds: 6,
   },
 } as const;
 

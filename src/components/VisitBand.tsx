@@ -1,4 +1,4 @@
-import { openingHours } from "@/data/hours";
+import { formatTime, openingHours } from "@/data/hours";
 import { site } from "@/data/site";
 import { visit } from "@/data/visit";
 
@@ -70,7 +70,13 @@ export default function VisitBand() {
                     <td className="py-2 text-right">
                       {hours ? (
                         <>
-                          <time>{hours.from}</time> – <time>{hours.to}</time>
+                          <time dateTime={hours.from}>
+                            {formatTime(hours.from)}
+                          </time>{" "}
+                          –{" "}
+                          <time dateTime={hours.to}>
+                            {formatTime(hours.to)}
+                          </time>
                         </>
                       ) : (
                         visit.closed

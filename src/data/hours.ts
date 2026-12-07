@@ -25,3 +25,10 @@ export const openingHours: OpeningHours[] = [
   { dayOfWeek: "Saturday", hours: { from: "09:00", to: "16:00" } },
   { dayOfWeek: "Sunday", hours: null },
 ];
+
+/** "09:00" → "9:00 am", "19:00" → "7:00 pm" (developer, 2026-12-07: 12-hour). */
+export function formatTime(time: string): string {
+  const [h, m] = time.split(":").map(Number);
+  const suffix = h < 12 ? "am" : "pm";
+  return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${suffix}`;
+}

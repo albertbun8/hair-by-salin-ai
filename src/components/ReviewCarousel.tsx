@@ -36,10 +36,12 @@ const icon = {
 // the list has focus), previous / next buttons for a mouse, and an automatic
 // move to the next page every few seconds (developer, 2026-12-07), back to
 // the start after the last one.
-// Accessibility (WCAG 2.2.2): a pause / play button; autoplay waits while the
-// pointer is over the carousel or focus is in it, restarts its count after
-// any scroll (a swipe included), and is off by default under
-// prefers-reduced-motion. While it plays the list is not a live region.
+// Accessibility (WCAG 2.2.2): a pause / play button; autoplay waits while a
+// mouse is over the carousel or keyboard focus is in it, restarts its count
+// after any scroll (a swipe included), and is off by default under
+// prefers-reduced-motion. A tap or a mouse click does not hold it: touch
+// emulates hover with no "leave", and a click would otherwise keep Play from
+// doing anything.
 // The arrows use aria-disabled, not disabled, so focus stays on them.
 export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
   const listRef = useRef<HTMLUListElement>(null);
@@ -112,9 +114,13 @@ export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
       aria-roledescription="carousel"
       aria-label={carousel.label}
       className="mt-14 text-left md:mt-20"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setHovered(true);
+      }}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(event) => {
+        if (event.target.matches(":focus-visible")) setFocused(true);
+      }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {
           setFocused(false);
@@ -125,7 +131,6 @@ export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
         ref={listRef}
         tabIndex={0}
         aria-label={carousel.listLabel}
-        aria-live={moving ? "off" : "polite"}
         className="flex snap-x snap-mandatory gap-8 overflow-x-auto [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
       >
         {reviews.map((review, i) => (
@@ -158,7 +163,11 @@ export default function ReviewCarousel({ reviews }: { reviews: Review[] }) {
         </button>
         <button
           type="button"
-          onClick={() => setUserPlaying(!playing)}
+          onClick={() => {
+            // An explicit Play starts now, even with the mouse still here.
+            if (!playing) setHovered(false);
+            setUserPlaying(!playing);
+          }}
           aria-label={playing ? carousel.pause : carousel.play}
           className={buttonClass}
         >

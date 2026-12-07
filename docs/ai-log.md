@@ -355,3 +355,23 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
 - Lesson for next time:
   - Check the PR is still open before every push. The agent kept pushing to a merged PR's branch, ignored the `[new branch]` line in the push output, and even rewrote the merged PR's description; the work only reached `main` through a second PR. The `/step` skill now says to run `gh pr view --json state` before each push and to treat `[new branch]` as a red flag.
   - One step per PR was bent on purpose here (17 + 20b, the developer's call); say so in the PR and tick both after the merge.
+
+## Step 18: Visit band, no Vagaro outside booking (PR #20, 2026-12-07)
+
+- Agents used:
+  - The main session planned the band from the demo and asked three questions (directions link, footer "Reviews" target, intro line), then a follow-up on how far "no reference to Vagaro" should go.
+  - It caught two problems in its own screenshots before any agent ran: the Visit content started 24px left of the header and footer edges, and the "Book now" hover was unreadable in dark mode. After the three-column change it caught a lone Contact block on tablet.
+  - `ui-checker`: ready, nits only; raised the 24-hour vs 12-hour question.
+  - `code-reviewer`: nothing blocking; stale docs, a hardcoded "Book now" label, no vertical gap in the contact links.
+- What the developer changed or decided:
+  - A Google Maps "Get directions" link; the real closing line as intro.
+  - No link to or mention of Vagaro on the site, except the "Book now" buttons until `/booking` (step 23): "in the end there will only be our site". Applied in the same PR (reviews line and link, About and footer links), rule recorded in `AGENTS.md`.
+  - Rejected the first layout (content on one side, the right half waiting for the form): three columns over the full width; the contact form (step 19) goes on its own row below.
+  - Hours in 12-hour format.
+  - Reviews should not stay hardcoded: added phase 2 step 37b (reviews in the database, with our own booking).
+- Review findings fixed / rejected:
+  - Fixed: edge alignment, dark-mode hover, docs (design.md, AGENTS.md, README, PLAN), `visit.book` label, `gap-y-1` on contact links, tablet layout.
+  - Rejected: "Book now" twice near the end of the page (both useful); the header's hardcoded "Book now" label (step 23 touches every Book button).
+- Lesson for next time:
+  - A column kept empty for a later step reads as a broken layout to the developer; design each step to look finished on its own, and say where the next step's content will go.
+  - The new `/step` rule worked: the PR state was checked before each of the four follow-up pushes.

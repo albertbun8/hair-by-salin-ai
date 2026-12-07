@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Fragment } from "react";
 import ArchFrame from "@/components/ArchFrame";
+import KeepOpenedInView from "@/components/KeepOpenedInView";
 import {
   serviceCategories,
   servicesSection,
@@ -56,59 +57,64 @@ export default function ServiceMenu() {
           </ArchFrame>
 
           <div className="min-w-0">
-            {serviceCategories.map((category) => (
-              <details
-                key={category.id}
-                open={category.id === servicesSection.openCategoryId}
-                className="group border-b border-line"
-              >
-                <summary
-                  className={`flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-xs tracking-[0.22em] uppercase [&::-webkit-details-marker]:hidden ${focusRing}`}
+            <KeepOpenedInView>
+              {serviceCategories.map((category) => (
+                // All closed on load; a shared `name` makes them an exclusive
+                // accordion, natively (opening one closes the others, no
+                // JavaScript), developer 2026-12-07.
+                <details
+                  key={category.id}
+                  name="service-categories"
+                  className="group scroll-mt-4 border-b border-line"
                 >
-                  <h3>
-                    {category.name}{" "}
-                    <span className="text-muted lining-nums">
-                      ({category.services.length})
-                    </span>
-                  </h3>
-                  <svg
-                    aria-hidden="true"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                    className="shrink-0 text-gold transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                  <summary
+                    className={`flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-xs tracking-[0.22em] uppercase [&::-webkit-details-marker]:hidden ${focusRing}`}
                   >
-                    <path d="M7 0v14M0 7h14" />
-                  </svg>
-                </summary>
-
-                <ul className="pb-4">
-                  {category.services.map((service) => (
-                    <li
-                      key={service.id}
-                      className="flex items-baseline justify-between gap-4 border-t border-line py-4"
+                    <h3>
+                      {category.name}{" "}
+                      <span className="text-muted lining-nums">
+                        ({category.services.length})
+                      </span>
+                    </h3>
+                    <svg
+                      aria-hidden="true"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                      className="shrink-0 text-gold transition-transform group-open:rotate-45 motion-reduce:transition-none"
                     >
-                      <div className="min-w-0">
-                        <p className="font-serif text-[1.375rem] leading-tight font-medium lining-nums">
-                          <ServiceName name={service.name} />
-                        </p>
-                        {service.description && (
-                          <p className="mt-1 text-sm text-muted">
-                            {service.description}
+                      <path d="M7 0v14M0 7h14" />
+                    </svg>
+                  </summary>
+
+                  <ul className="pb-4">
+                    {category.services.map((service) => (
+                      <li
+                        key={service.id}
+                        className="flex items-baseline justify-between gap-4 border-t border-line py-4"
+                      >
+                        <div className="min-w-0">
+                          <p className="font-serif text-[1.375rem] leading-tight font-medium lining-nums">
+                            <ServiceName name={service.name} />
                           </p>
-                        )}
-                      </div>
-                      <p className="shrink-0 text-sm whitespace-nowrap">
-                        <PriceTag price={service.price} />
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ))}
+                          {service.description && (
+                            <p className="mt-1 text-sm text-muted">
+                              {service.description}
+                            </p>
+                          )}
+                        </div>
+                        <p className="shrink-0 text-sm whitespace-nowrap">
+                          <PriceTag price={service.price} />
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
+            </KeepOpenedInView>
 
             <div className="mt-10 text-center">
               {/* TODO: points to Vagaro until the /booking page exists (PLAN.md step 23). */}

@@ -1,3 +1,5 @@
+import ContactForm from "@/components/ContactForm";
+import { contact } from "@/data/contact";
 import { formatTime, openingHours } from "@/data/hours";
 import { site } from "@/data/site";
 import { visit } from "@/data/visit";
@@ -16,7 +18,7 @@ export default function VisitBand() {
     <section
       id="visit"
       aria-labelledby="visit-title"
-      className="scroll-mt-4 bg-band pt-16 text-onband md:pt-24"
+      className="scroll-mt-4 bg-band pt-16 pb-6 text-onband md:pt-24 md:pb-10"
     >
       {/* Padding inside max-w-6xl, as in the header and footer, so the edges
           line up. Three columns from lg spread over the full width (developer,
@@ -118,6 +120,23 @@ export default function VisitBand() {
               {visit.book}
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
+          </div>
+        </div>
+
+        {/* Contact form on its own row under the three columns (developer,
+            2026-12-07): heading on the left, form over two columns. */}
+        <div className="mt-16 grid gap-10 border-t border-onband/30 pt-12 md:mt-20 lg:grid-cols-3 lg:gap-16">
+          <div>
+            <h3
+              id="contact-title"
+              className="font-serif text-3xl font-light tracking-[0.06em] uppercase"
+            >
+              {contact.title}
+            </h3>
+            <p className="mt-4 max-w-sm leading-relaxed">{contact.intro}</p>
+          </div>
+          <div className="lg:col-span-2">
+            <ContactForm labelledBy="contact-title" />
           </div>
         </div>
       </div>

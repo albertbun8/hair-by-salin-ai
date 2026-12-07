@@ -413,8 +413,6 @@ export const services: Service[] = serviceCategories.flatMap((c) => c.services);
 export const servicesSection = {
   eyebrow: "The menu",
   title: "Services",
-  /** Category open when the page loads: Salin's speciality. */
-  openCategoryId: "hair-colour-and-other",
   // Salin's photo from her Vagaro home page (2026-12-06), as for the gallery.
   photo: {
     src: "/images/services.jpg",

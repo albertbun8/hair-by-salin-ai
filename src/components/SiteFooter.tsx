@@ -9,7 +9,7 @@ type FooterLink = {
 // TODO: "Book now" points to Vagaro until the /booking page exists (PLAN.md step 23).
 const links: FooterLink[] = [
   { label: "Book now", href: site.bookingUrl, external: true },
-  { label: "Reviews", href: site.reviewsUrl, external: true },
+  { label: "Reviews", href: "/#reviews", external: false },
   { label: "Instagram", href: site.instagram.url, external: true },
   { label: site.phone, href: site.phoneHref, external: false },
 ];
@@ -22,7 +22,7 @@ export default function SiteFooter() {
 
   return (
     <footer className="bg-band text-onband">
-      <div className="mx-auto max-w-5xl px-6 pt-10 pb-8">
+      <div className="mx-auto max-w-6xl px-6 pt-10 pb-8">
         <div className="flex flex-col items-center gap-4 border-t border-onband/40 pt-6 text-center text-sm tracking-wide lg:flex-row lg:justify-between lg:text-left">
           <p>
             {site.name} · {site.location}

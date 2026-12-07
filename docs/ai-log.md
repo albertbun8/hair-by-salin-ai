@@ -338,3 +338,20 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
 - Lesson for next time:
   - Look at the screenshots of every new image yourself: a check tool can pass while showing nothing (lazy images, no alt finding, no error).
   - When the source site may hold assets, check before proposing placeholders; the developer did not know the agent could fetch them.
+
+## Steps 17 and 20b: reviews carousel and sticky header (PRs #18 and #19, 2026-12-07)
+
+- Agents used:
+  - The main session read the approved demo (one centred quote) and proposed three layouts; it built the reviews section, then the carousel, autoplay and sticky header as the developer asked for them, and tested the carousel and the anchors with throwaway Playwright scripts (arrows, ends, keyboard, autoplay loop, hover/focus hold, pause, taps, reduced motion, header offset at 360 / 768 / 1280).
+  - `ui-checker`, 3 runs (fixed list, carousel, sticky header): nothing blocking each time; nits on the quote mark, an uneven last line and the faint disabled arrow. It could not judge sticky behaviour from full-page shots; the main session's scripts covered it.
+  - `code-reviewer`, 3 runs: stale docs, a hardcoded label, the rating scale for screen readers; then disabled buttons dropping focus, a doubled label, React keys; then the autoplay hold logic (Play seemed to do nothing, taps stopped it for good), a useless `aria-live`, non-repeatable screenshots.
+- What the developer changed or decided:
+  - Option B (one featured review, others under it), then a carousel "since there will be other reviews", then autoplay ("shuffle avec le temps", read as autoplay), with swipe + arrows and no stop on its own.
+  - Asked to build the sticky header (step 20b) in the same PR.
+  - Merged PR #18 while the agent was still pushing to its branch: only the first version (featured + three fixed reviews) reached `main`. The developer noticed "it seems to break", opened PR #19 from the recreated branch, merged `main` into it, and merged it.
+- Review findings fixed / rejected:
+  - Fixed: everything listed above (`text-balance`, quote mark, `verifiedLabel`, sr-only "out of 5", `aria-disabled` arrows, distinct list label, keys, `reviewSummary` note, hold only on mouse hover or keyboard focus, `aria-live` removed, screenshots under reduced motion, README / PLAN / design docs).
+  - Rejected: hidden scrollbar (arrows arrive with hydration; a scrollbar clashes with the design); ARIA "slide N of M" roles (optional); `scroll-mt-4` stacking with `scroll-pt-18` (kept as breathing room); faint disabled arrow (intended).
+- Lesson for next time:
+  - Check the PR is still open before every push. The agent kept pushing to a merged PR's branch, ignored the `[new branch]` line in the push output, and even rewrote the merged PR's description; the work only reached `main` through a second PR. The `/step` skill now says to run `gh pr view --json state` before each push and to treat `[new branch]` as a red flag.
+  - One step per PR was bent on purpose here (17 + 20b, the developer's call); say so in the PR and tick both after the merge.

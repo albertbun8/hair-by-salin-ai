@@ -87,9 +87,8 @@ export const reviewSummary = { rating: 5.0, count: 8 } as const;
 export const reviewsSection = {
   title: "Reviews",
   featured: "Jennifer B",
-  ratingLabel: "reviews on Vagaro",
+  ratingLabel: "reviews",
   verifiedLabel: "Verified",
-  link: { label: "Read all reviews on Vagaro" },
   carousel: {
     label: "More reviews",
     listLabel: "Reviews, scroll sideways",

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import ArchFrame from "@/components/ArchFrame";
 import { about } from "@/data/about";
 
@@ -33,15 +34,12 @@ export default function AboutBand() {
             ))}
           </div>
 
-          <a
+          <Link
             href={about.link.href}
-            target="_blank"
-            rel="noopener noreferrer"
             className="mt-8 inline-flex min-h-11 items-center text-xs tracking-[0.22em] uppercase underline decoration-onband/60 underline-offset-8 hover:decoration-onband focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-onband"
           >
             {about.link.label}
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

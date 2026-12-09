@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MobileMenu from "@/components/MobileMenu";
 import { site } from "@/data/site";
 
 const smallCaps = "text-xs uppercase tracking-[0.2em]";
@@ -23,8 +24,10 @@ export default function SiteHeader() {
       </div>
 
       <header className="sticky top-0 z-40 border-b border-line bg-bg">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-          {/* Phone and tablet get these links from the mobile menu (PLAN.md step 20). */}
+        {/* Three columns at every width, so the name stays centred: the menu
+            button (phone, tablet) or the links (desktop), the name, the actions. */}
+        <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-6 py-3">
+          <MobileMenu />
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex gap-6">
               {site.nav.map((item) => (
@@ -44,7 +47,7 @@ export default function SiteHeader() {
             {site.name}
           </Link>
 
-          <div className="flex items-center gap-6 lg:justify-self-end">
+          <div className="flex items-center gap-6 justify-self-end">
             <a
               href={site.instagram.url}
               target="_blank"
@@ -54,14 +57,16 @@ export default function SiteHeader() {
               Instagram
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
+            {/* On phones it is in the menu: no room beside the centred name
+                (developer, 2026-12-08). */}
             {/* TODO: points to Vagaro until the /booking page exists (PLAN.md step 23). */}
             <a
               href={site.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex min-h-11 items-center bg-ink px-5 text-bg ${smallCaps} hover:bg-gold ${focusRing}`}
+              className={`hidden md:inline-flex min-h-11 items-center bg-ink px-5 text-bg ${smallCaps} hover:bg-gold ${focusRing}`}
             >
-              Book now
+              {site.bookLabel}
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>

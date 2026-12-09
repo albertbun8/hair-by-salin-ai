@@ -418,7 +418,7 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - `code-reviewer`: `/step next` would have stopped on an undefined 29a, on 29b until a domain is bought, and on an empty step 31; two stale README lines; an unused Vagaro URL step 39 should remove; a note that steps now run in file order; one wording in the step 20 entry.
 - What the developer changed or decided:
   - Old steps 21-23 dropped; Salin leaves Vagaro (confirmed by the developer); deploy first, then booking, then polish; no deposit for now, cancellation policy as a placeholder.
-  - Deployed the site to Vercel himself after the merge (https://hairbysalin.vercel.app), with the main session's step-by-step guide.
+  - The developer deployed the site to Vercel after the merge (https://hairbysalin.vercel.app), with the main session's step-by-step guide.
 - Review findings fixed / rejected:
   - Fixed: all of the above (29a defined with an agent PR, 29b moved to polish, 31 folded into the recorded decisions, README, `currentSiteUrl`, file-order note, log wording).
   - Rejected: recording "Salin leaves Vagaro" only after Salin's own confirmation: the developer answered that she had confirmed it.

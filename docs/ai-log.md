@@ -375,3 +375,21 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
 - Lesson for next time:
   - A column kept empty for a later step reads as a broken layout to the developer; design each step to look finished on its own, and say where the next step's content will go.
   - The new `/step` rule worked: the PR state was checked before each of the four follow-up pushes.
+
+## Step 19: contact form, services one at a time (PR #21, 2026-12-07)
+
+- Agents used:
+  - The main session read the Next.js forms guide (`useActionState`, Server Action, uncontrolled inputs) and built the form and the action, then the services accordion the developer asked for in the same PR.
+  - It tested with throwaway Playwright scripts against a production build and a local fake Formspree: browser and server validation, honeypot, Formspree 500, missing endpoint, JavaScript off, and the accordion at 360 and 1280. It caught on its own that the opened category heading flew off screen when a long category above it closed, and added `KeepOpenedInView`.
+  - `ui-checker` at 360 / 768 / 1280, light and dark: ready, nits only (tight gap above the footer, faint input borders).
+  - `code-reviewer`: no focus move after a server refusal, browser checks looser than the server's, form without an accessible name, hardcoded honeypot label, scroll helper reacting to find-in-page, line breaks in the subject; and the Server Action as a public endpoint that blinds Formspree's spam protection.
+- What the developer changed or decided:
+  - Approved the form copy; the form goes on its own row under the three Visit columns.
+  - Service categories all closed on load, one open at a time (added to this step).
+  - Keep our own Server Action rather than posting the form straight to Formspree: contact messages will move to our own backend with our own spam protection (new phase 2 step 36b). Formspree's reCAPTCHA and "restrict to domain" must stay off until then.
+  - Creates the Formspree form and sets `FORMSPREE_ENDPOINT` in `.env.local` after the merge.
+- Review findings fixed / rejected:
+  - Fixed: all the code-reviewer and ui-checker findings above, and the main session's heading scroll.
+  - Rejected: `.claude/settings.json` denying Read on `.env.example` (deny beats allow; narrowing a guard rail is the developer's call, left open); exclusive `<details>` needing Safari 17.2+ / Firefox 130+ (older browsers just allow several open).
+- Lesson for next time:
+  - A security finding about a third-party service (here, Formspree's spam protection) is a product decision, not a code fix: bring it to the developer with the options, and record the outcome in `AGENTS.md` and the plan (done: `AGENTS.md` stack section, step 36b). No change to `CLAUDE.md`.

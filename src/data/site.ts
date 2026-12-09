@@ -46,8 +46,12 @@ export const site = {
     handle: "@hairbysalin",
     url: "https://instagram.com/hairbysalin",
   },
-  // Header navigation. The anchors point to home-page sections built in
-  // PLAN.md steps 14 to 18; until then they lead nowhere.
+  // Label of the header's booking button, also in the mobile menu.
+  bookLabel: "Book now",
+  // Screen-reader name of the menu button on phones and tablets.
+  menuLabel: "Menu",
+
+  // Header navigation (desktop links and the mobile menu): home-page sections.
   nav: [
     { label: "Services", href: "/#services" },
     { label: "About", href: "/#about" },

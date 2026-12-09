@@ -116,7 +116,7 @@ PLAN.md step N: <title>
 - Editable content (services, prices, hours, gallery captions, site info) lives in `src/data/*.ts`, never hardcoded in components.
 - Server components by default; `'use client'` only where state or events are needed (mobile menu, contact form, review carousel, the services accordion's scroll helper).
 - Images in `public/images/`, rendered with `next/image`.
-- Accessibility: 44px tap targets (`min-h-11`), visible focus (`focus-visible:outline-*`), `alt` on every image, `aria-expanded` on the menu button, external links with `target="_blank" rel="noopener noreferrer"` plus an sr-only "(opens in a new tab)".
+- Accessibility: 44px tap targets (`min-h-11`), visible focus (`focus-visible:outline-*`), `alt` on every image, an expanded state on the menu button (the mobile menu is a `<details>`, whose `<summary>` exposes it natively; a `<button>` needs `aria-expanded`), external links with `target="_blank" rel="noopener noreferrer"` plus an sr-only "(opens in a new tab)".
 - Phone numbers: store a display value and a `tel:` href separately (`phone`, `phoneHref`).
 
 ## Content facts

@@ -8,7 +8,7 @@ type FooterLink = {
 
 // TODO: "Book now" points to Vagaro until the /booking page exists (PLAN.md step 23).
 const links: FooterLink[] = [
-  { label: "Book now", href: site.bookingUrl, external: true },
+  { label: site.bookLabel, href: site.bookingUrl, external: true },
   { label: "Reviews", href: "/#reviews", external: false },
   { label: "Instagram", href: site.instagram.url, external: true },
   { label: site.phone, href: site.phoneHref, external: false },

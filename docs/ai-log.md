@@ -393,3 +393,20 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - Rejected: `.claude/settings.json` denying Read on `.env.example` (deny beats allow; narrowing a guard rail is the developer's call, left open); exclusive `<details>` needing Safari 17.2+ / Firefox 130+ (older browsers just allow several open).
 - Lesson for next time:
   - A security finding about a third-party service (here, Formspree's spam protection) is a product decision, not a code fix: bring it to the developer with the options, and record the outcome in `AGENTS.md` and the plan (done: `AGENTS.md` stack section, step 36b). No change to `CLAUDE.md`.
+
+## Step 20: mobile menu (PR #22, 2026-12-08)
+
+- Agents used:
+  - The main session planned the header at 360px, found that the menu button, a centred name and the full "Book now" button do not fit (about 100px short), and asked the developer three questions (where "Book now" goes on phones, panel or full-screen menu, a no-JavaScript fallback).
+  - It built the menu as a `<details>` element, checked in Chrome's accessibility tree that `<summary>` reports expanded / collapsed, and tested with throwaway Playwright scripts against the production build (centring, Escape and focus, tap outside, resize to `lg:`, anchor landing at 88px, JavaScript off). Its own screenshots caught the menu button floating in its grid column and Instagram shown twice at 768 before any agent ran.
+  - `ui-checker`, `/` at 360 / 768 / 1280 plus its own open-menu and focus shots: ready, nothing blocking.
+  - `code-reviewer`: without JavaScript the open panel covered the section after a jump; the panel's max height ignored the announcement bar; "Book now" written in three places; a stale `nav` comment; PLAN step 20 wording and the 20b re-check not recorded.
+- What the developer changed or decided:
+  - Option A: below `md:` "Book now" moves into the menu.
+  - A panel dropping under the header, not a full-screen menu.
+  - The menu must work without JavaScript.
+- Review findings fixed / rejected:
+  - Fixed: all the code-reviewer findings (without JavaScript the header stops sticking while the menu is open, `noscript:has-open:relative`; max height 6.5rem; `site.bookLabel` used in header, menu, footer and Visit band; comment; PLAN wording and 20b result).
+  - Rejected: the carousel card peeking in at 360 (the next review, by design since step 17); the hidden "Book now" reported as a small tap target while the menu is closed (not rendered then); a scrim behind the panel (optional, kept the plain panel).
+- Lesson for next time:
+  - When the developer asks for a no-JavaScript fallback, test the whole journey without JavaScript, not only open and close: the first version opened and closed fine but left the panel over the section after a jump; the reviewer found it by reading, the scripts had only checked that the URL changed. No change to `CLAUDE.md` or `AGENTS.md`.

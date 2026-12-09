@@ -1,5 +1,6 @@
 import Link from "next/link";
 import MobileMenu from "@/components/MobileMenu";
+import ThemeToggle from "@/components/ThemeToggle";
 import { site } from "@/data/site";
 
 const smallCaps = "text-xs uppercase tracking-[0.2em]";
@@ -51,11 +52,13 @@ export default function SiteHeader() {
           </Link>
 
           <div className="flex items-center gap-6 justify-self-end">
+            {/* Temporary, for Salin to compare the themes (PLAN.md step 20c). */}
+            <ThemeToggle />
             <a
               href={site.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className={`hidden md:inline-flex ${textLink}`}
+              className={`hidden lg:inline-flex ${textLink}`}
             >
               Instagram
               <span className="sr-only"> (opens in a new tab)</span>
@@ -67,7 +70,7 @@ export default function SiteHeader() {
               href={site.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`hidden md:inline-flex min-h-11 items-center bg-ink px-5 text-bg ${smallCaps} hover:bg-gold ${focusRing}`}
+              className={`hidden md:inline-flex min-h-11 items-center whitespace-nowrap bg-ink px-5 text-bg ${smallCaps} hover:bg-gold ${focusRing}`}
             >
               {site.bookLabel}
               <span className="sr-only"> (opens in a new tab)</span>

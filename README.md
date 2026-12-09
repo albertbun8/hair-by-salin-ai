@@ -4,7 +4,7 @@ Website for Hair by Salin, a luxury colour and blonding stylist in Kanata, Ontar
 
 This repo builds the site **with AI coding agents**. A twin repo, [hair-by-salin](https://github.com/albertbun8/hair-by-salin), builds the same site by hand. The goal is to show how to work with agents properly: the developer gives direction, sets clear rules, checks the result and merges.
 
-Starting point: Salin's current Vagaro page, https://mysite.vagaro.com/hairbysalin/home. The goal is a complete site of our own that replaces it, with booking built in (our own booking system possibly at the very end), hosted on Vercel with a custom domain.
+Starting point: Salin's current Vagaro page, https://mysite.vagaro.com/hairbysalin/home. The goal is a complete site of our own that replaces it, with our own booking system built in, hosted on Vercel with a custom domain.
 
 ## How it works
 
@@ -18,11 +18,11 @@ Agents plan, implement, verify (lint, build, visual check at 3 screen sizes) and
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Vercel, Formspree. Booking through Vagaro to start, our own system later.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Vercel, Formspree. Our own booking system is planned (PLAN.md phase 2); until it goes live (step 39), "Book now" links to Vagaro.
 
 ## Status
 
-Phase 0 (setup) done: scaffold, Claude Code hooks and permissions, subagents, `/step` skill and AI log, CI and a protected `main`. Phase 1 started: palette, fonts and metadata (step 7), content data in `src/data/` (step 8; real services, prices, reviews, bio, hours, address and photos from Vagaro since 2026-12-06), site footer (step 9), announcement bar and header (step 10), hero (step 11), facts strip (step 12), `ArchFrame` component (step 13), service menu (step 14), About band with Salin's bio, real hours and address from Vagaro (step 15), gallery with Salin's photos from Vagaro (step 16), reviews section with Salin's Vagaro reviews in a carousel (step 17), sticky header (step 20b, built with step 17), Visit band with the address, hours and contact (step 18); no link to Vagaro except booking. Contact form sent through Formspree (step 19); service categories open one at a time. Mobile menu for phones and tablets, working without JavaScript too (step 20). Design approved on 2026-12-05 (demo: https://claude.ai/artifact/KysNDLfamntR4diGiatj31). See `PLAN.md`.
+Phase 0 (setup) done: scaffold, Claude Code hooks and permissions, subagents, `/step` skill and AI log, CI and a protected `main`. Phase 1 started: palette, fonts and metadata (step 7), content data in `src/data/` (step 8; real services, prices, reviews, bio, hours, address and photos from Vagaro since 2026-12-06), site footer (step 9), announcement bar and header (step 10), hero (step 11), facts strip (step 12), `ArchFrame` component (step 13), service menu (step 14), About band with Salin's bio, real hours and address from Vagaro (step 15), gallery with Salin's photos from Vagaro (step 16), reviews section with Salin's Vagaro reviews in a carousel (step 17), sticky header (step 20b, built with step 17), Visit band with the address, hours and contact (step 18); no link to Vagaro except booking. Contact form sent through Formspree (step 19); service categories open one at a time. Mobile menu for phones and tablets, working without JavaScript too (step 20). Next (developer, 2026-12-08): deploy to Vercel, then our own booking system instead of the Vagaro widget, then polish. Design approved on 2026-12-05 (demo: https://claude.ai/artifact/KysNDLfamntR4diGiatj31). See `PLAN.md`.
 
 ## Local setup
 

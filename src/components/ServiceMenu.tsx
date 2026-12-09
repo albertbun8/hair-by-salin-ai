@@ -117,7 +117,7 @@ export default function ServiceMenu() {
             </KeepOpenedInView>
 
             <div className="mt-10 text-center">
-              {/* TODO: points to Vagaro until the /booking page exists (PLAN.md step 23). */}
+              {/* TODO: points to Vagaro until our own booking goes live (PLAN.md step 39). */}
               <a
                 href={site.bookingUrl}
                 target="_blank"

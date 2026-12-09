@@ -110,7 +110,7 @@ export default function VisitBand() {
               </li>
             </ul>
 
-            {/* TODO: points to Vagaro until the /booking page exists (PLAN.md step 23). */}
+            {/* TODO: points to Vagaro until our own booking goes live (PLAN.md step 39). */}
             <a
               href={site.bookingUrl}
               target="_blank"

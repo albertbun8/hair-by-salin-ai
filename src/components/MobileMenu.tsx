@@ -81,8 +81,9 @@ export default function MobileMenu() {
         </svg>
       </summary>
 
-      {/* Positioned against the sticky header, right under its border. */}
-      <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-y border-line bg-bg">
+      {/* Positioned against the header, right under its border. Its height
+          leaves room for the header and the announcement bar (6.5rem). */}
+      <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-6.5rem)] overflow-y-auto border-y border-line bg-bg">
         <nav aria-label="Main" className="mx-auto max-w-6xl px-6 pt-2 pb-6">
           <ul>
             {site.nav.map((item) => (

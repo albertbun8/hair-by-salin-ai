@@ -23,7 +23,10 @@ export default function SiteHeader() {
         </p>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-line bg-bg">
+      {/* Without JavaScript the open menu cannot close itself on a link, so
+          the header stops sticking while it is open: a jump to a section then
+          leaves the menu at the top of the page instead of over the section. */}
+      <header className="sticky top-0 z-40 border-b border-line bg-bg noscript:has-open:relative">
         {/* Three columns at every width, so the name stays centred: the menu
             button (phone, tablet) or the links (desktop), the name, the actions. */}
         <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-6 py-3">

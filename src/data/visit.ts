@@ -12,7 +12,7 @@ export const visit = {
   hoursTitle: "Hours",
   closed: "Closed",
   contactTitle: "Contact",
-  book: "Book now",
+  book: site.bookLabel,
   directions: {
     label: "Get directions",
     // Google Maps URL search (no key needed); opens the app on phones.

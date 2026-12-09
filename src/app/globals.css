@@ -6,6 +6,17 @@
 }
 
 /*
+ * The temporary theme button (PLAN.md step 20c) overrides the system by
+ * setting data-theme on <html>; light-dark() then follows color-scheme.
+ */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/*
  * Palette (AGENTS.md, docs/design.md). Tailwind's default colours are removed,
  * so only these classes exist: bg-bg, bg-alt, bg-sand, bg-wheat, text-ink,
  * text-hero-ink, text-muted, text-gold, bg-band, border-line, text-onband...

@@ -97,8 +97,9 @@ export default function MobileMenu() {
                 </Link>
               </li>
             ))}
-            {/* From `md:` the header shows Instagram itself. */}
-            <li className="border-t border-line md:hidden">
+            {/* From `lg:` the header shows Instagram itself (room for the
+                theme button on tablets, step 20c). */}
+            <li className="border-t border-line">
               <a
                 href={site.instagram.url}
                 target="_blank"

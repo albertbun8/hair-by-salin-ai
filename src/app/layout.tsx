@@ -30,12 +30,22 @@ export const metadata: Metadata = {
     "Personalized luxury colour, blonding and modern styling by Salin Han, a Kanata, Ontario stylist with 15+ years of experience. By appointment.",
 };
 
+// Applies the theme chosen with the temporary theme button (PLAN.md step 20c)
+// before the first paint, so the page never flashes the other theme
+// (node_modules/next/dist/docs/app/guides/preventing-flash-before-hydration.md).
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${cormorant.variable} ${jost.variable} h-full scroll-pt-18 antialiased`}
+      // The theme script sets data-theme on <html> before React hydrates.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <SiteHeader />
         {children}

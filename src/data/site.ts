@@ -50,6 +50,9 @@ export const site = {
   bookLabel: "Book now",
   // Screen-reader name of the menu button on phones and tablets.
   menuLabel: "Menu",
+  // Name of the temporary theme button (PLAN.md step 20c); it is a toggle,
+  // pressed when the dark theme is on.
+  darkThemeLabel: "Dark theme",
 
   // Header navigation (desktop links and the mobile menu): home-page sections.
   nav: [

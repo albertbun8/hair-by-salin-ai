@@ -93,6 +93,13 @@ PLAN.md step N: <title>
 :root {
   color-scheme: light dark;
 }
+/* Temporary theme button (PLAN.md 20c, removed in 28b). */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
 
 @theme {
   --color-*: initial;

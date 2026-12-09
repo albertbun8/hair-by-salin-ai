@@ -60,7 +60,7 @@ export default function ThemeToggle() {
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
-          className="size-5"
+          className="size-6"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.25"

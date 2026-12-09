@@ -410,3 +410,17 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - Rejected: the carousel card peeking in at 360 (the next review, by design since step 17); the hidden "Book now" reported as a small tap target while the menu is closed (not rendered then); a scrim behind the panel (optional, kept the plain panel).
 - Lesson for next time:
   - When the developer asks for a no-JavaScript fallback, test the whole journey without JavaScript, not only open and close: the first version opened and closed fine but left the panel over the section after a jump; the reviewer found it by reading, the scripts had only checked that the URL changed. No change to `CLAUDE.md` or `AGENTS.md`.
+
+## Plan change: our own booking instead of the Vagaro widget (PR #23, 2026-12-08)
+
+- Agents used:
+  - When step 21 (the Vagaro widget embed code) came up as a developer task, the developer decided to skip Vagaro and build our own booking. The main session asked three questions (has Salin confirmed leaving Vagaro, what order, deposit and cancellation policy), proposed the new plan and stopped for the go.
+  - `code-reviewer`: `/step next` would have stopped on an undefined 29a, on 29b until a domain is bought, and on an empty step 31; two stale README lines; an unused Vagaro URL step 39 should remove; a note that steps now run in file order; one wording in the step 20 entry.
+- What the developer changed or decided:
+  - Old steps 21-23 dropped; Salin leaves Vagaro (confirmed by the developer); deploy first, then booking, then polish; no deposit for now, cancellation policy as a placeholder.
+  - Deployed the site to Vercel himself after the merge (https://hairbysalin.vercel.app), with the main session's step-by-step guide.
+- Review findings fixed / rejected:
+  - Fixed: all of the above (29a defined with an agent PR, 29b moved to polish, 31 folded into the recorded decisions, README, `currentSiteUrl`, file-order note, log wording).
+  - Rejected: recording "Salin leaves Vagaro" only after Salin's own confirmation: the developer answered that she had confirmed it.
+- Lesson for next time:
+  - After reordering the plan, walk `/step next` through it: a step with no agent work, or one waiting on a purchase, blocks the whole queue. No change to `CLAUDE.md` or `AGENTS.md`.

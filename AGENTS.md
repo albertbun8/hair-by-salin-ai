@@ -87,7 +87,7 @@ PLAN.md step N: <title>
 - Section order: Announcement bar → Header → Hero (marble) → Facts strip → Services → About (band) → Gallery → Review → Visit + contact form (band, footer inside the band).
 - Approved by the developer on 2026-12-05: one button in the hero, uppercase section titles, italic gold accent in the headline.
 - Mobile-first: write the phone layout first, then `md:` (≥768px) and `lg:` (≥1024px).
-- Palette in `@theme`, each colour with a `light-dark()` value so dark mode follows the system. Use the classes (`bg-sand`, `text-gold`, `border-line`, `bg-band text-onband`), never raw hex in components. Tailwind's default colours are removed (`--color-*: initial`, decided 2026-12-05), so `text-white` or `bg-zinc-100` do not exist; only `transparent` and `current` remain. The real file is `src/app/globals.css`:
+- Palette in `@theme`, each colour with a `light-dark()` value so dark mode follows the system (until Salin picks a theme, a temporary header button can force light or dark: `data-theme` on `<html>`, PLAN.md steps 20c and 28b). Use the classes (`bg-sand`, `text-gold`, `border-line`, `bg-band text-onband`), never raw hex in components. Tailwind's default colours are removed (`--color-*: initial`, decided 2026-12-05), so `text-white` or `bg-zinc-100` do not exist; only `transparent` and `current` remain. The real file is `src/app/globals.css`:
 
 ```css
 :root {
@@ -114,7 +114,7 @@ PLAN.md step N: <title>
 
 - Components in `src/components/`, one file per component in PascalCase (`SiteHeader.tsx`).
 - Editable content (services, prices, hours, gallery captions, site info) lives in `src/data/*.ts`, never hardcoded in components.
-- Server components by default; `'use client'` only where state or events are needed (mobile menu, contact form, review carousel, the services accordion's scroll helper).
+- Server components by default; `'use client'` only where state or events are needed (mobile menu, contact form, review carousel, the services accordion's scroll helper, the temporary theme button).
 - Images in `public/images/`, rendered with `next/image`.
 - Accessibility: 44px tap targets (`min-h-11`), visible focus (`focus-visible:outline-*`), `alt` on every image, an expanded state on the menu button (the mobile menu is a `<details>`, whose `<summary>` exposes it natively; a `<button>` needs `aria-expanded`), external links with `target="_blank" rel="noopener noreferrer"` plus an sr-only "(opens in a new tab)".
 - Phone numbers: store a display value and a `tel:` href separately (`phone`, `phoneHref`).

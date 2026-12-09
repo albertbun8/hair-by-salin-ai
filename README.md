@@ -4,7 +4,7 @@ Website for Hair by Salin, a luxury colour and blonding stylist in Kanata, Ontar
 
 This repo builds the site **with AI coding agents**. A twin repo, [hair-by-salin](https://github.com/albertbun8/hair-by-salin), builds the same site by hand. The goal is to show how to work with agents properly: the developer gives direction, sets clear rules, checks the result and merges.
 
-Starting point: Salin's current Vagaro page, https://mysite.vagaro.com/hairbysalin/home. The goal is a complete site of our own that replaces it, with booking built in (our own booking system possibly at the very end), hosted on Vercel with a custom domain.
+Starting point: Salin's current Vagaro page, https://mysite.vagaro.com/hairbysalin/home. The goal is a complete site of our own that replaces it, with our own booking system built in, hosted on Vercel with a custom domain.
 
 ## How it works
 
@@ -18,7 +18,7 @@ Agents plan, implement, verify (lint, build, visual check at 3 screen sizes) and
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Vercel, Formspree. Booking through Vagaro to start, our own system later.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Vercel, Formspree. Our own booking system is planned (PLAN.md phase 2); until it goes live (step 39), "Book now" links to Vagaro.
 
 ## Status
 

@@ -1,6 +1,6 @@
 # Plan
 
-One step = one branch = one PR, following the workflow in `AGENTS.md`. Tick a step once its PR is merged. Keep this file current: add, split or reword steps as decisions change.
+One step = one branch = one PR, following the workflow in `AGENTS.md`. Tick a step once its PR is merged. Steps run in file order, not number order (the order changed on 2026-12-08). Keep this file current: add, split or reword steps as decisions change.
 
 **Goal:** a complete site that replaces the current Vagaro page (https://mysite.vagaro.com/hairbysalin/home), with our own booking system built in (no Vagaro in the end), hosted on Vercel with a custom domain.
 
@@ -9,7 +9,7 @@ Design: see `docs/design.md` (approved demo: https://claude.ai/artifact/KysNDLfa
 Booking strategy (decided 2026-12-03, changed 2026-12-08):
 
 - First plan: a `/booking` page embedding Vagaro's widget (option A), our own system later (option B).
-- **Now (developer, 2026-12-08):** option A is dropped. Salin leaves Vagaro: our site becomes her only calendar once our own booking goes live, so no double bookings are possible. Until then every "Book now" button still points to Vagaro.
+- **Now (developer, 2026-12-08):** option A is dropped. Salin leaves Vagaro (confirmed by the developer on 2026-12-08): our site becomes her only calendar once our own booking goes live, so no double bookings are possible. Until then every "Book now" button still points to Vagaro.
 - Order (developer, 2026-12-08): deploy the showcase site first (phase 1, step 29a), then build the booking system (phase 2), then polish (phase 3).
 
 # Phase 0: project and agent setup
@@ -55,12 +55,12 @@ Dropped by the developer on 2026-12-08: we build our own booking system instead 
 
 ## Deploy
 
-- [ ] 29a. Deploy to Vercel: the developer creates the Vercel project from this repo (developer task) and sets `FORMSPREE_ENDPOINT` there; preview deploys on every PR, production on the Vercel URL. "Book now" still points to Vagaro.
-- [ ] 29b. Custom domain (the developer buys it), later.
+- [ ] 29a. Deploy to Vercel. First the developer creates the Vercel project from this repo and sets `FORMSPREE_ENDPOINT` there (developer task; Vercel's GitHub integration then deploys every PR as a preview and `main` to production). Then the agent's PR: check the production URL (pages, contact form sending, no console errors) and a preview deploy on that PR, and record the live URL and how deploys work in `README.md` and `AGENTS.md` ("Hosting"). Ticked when that PR is merged. "Book now" still points to Vagaro.
 
 # Phase 2: our own booking system
 
-- [ ] 31. Decisions (developer, 2026-12-08): our site is the single calendar, Salin leaves Vagaro; no deposit for now (Stripe stays optional, step 38); the cancellation policy is sample text marked `// TODO: placeholder` until Salin gives hers.
+Decided by the developer on 2026-12-08 (was step 31): our site is the single calendar, Salin leaves Vagaro; no deposit for now (Stripe stays optional, step 38); the cancellation policy is sample text marked `// TODO: placeholder` until Salin gives hers (shown in the booking flow, step 34).
+
 - [ ] 32. Database: Postgres (Supabase or Neon), schema for services, availability, bookings, clients
 - [ ] 33. Availability logic, with unit tests: working hours (`hours.ts`), service durations, buffers, blocked days. **Needs from Salin first:** the duration of each service and the buffer between clients (Vagaro shows no durations, so `durationMinutes` is `null` for all 44 services).
 - [ ] 34. Multi-step booking flow on `/booking`: service → date and time → contact details → confirmation
@@ -70,7 +70,7 @@ Dropped by the developer on 2026-12-08: we build our own booking system instead 
 - [ ] 37. Admin page for Salin: view, move and cancel bookings, block time (with authentication)
 - [ ] 37b. Reviews from the database instead of `src/data/reviews.ts` (developer, 2026-12-07: not hardcoded, set up with our own booking): a `reviews` table (with the Vagaro reviews imported word for word), a way for a client to leave one after a booking (link in the follow-up email), moderation in Salin's admin page (approve, hide, pick the featured one), the rating and count computed from the table. The carousel already shows every review it is given.
 - [ ] 38. Optional: Stripe deposits
-- [ ] 39. Go live: every "Book now" button (`site.bookingUrl`) points to `/booking`; Salin's upcoming appointments in Vagaro are moved into our database (the developer with Salin); Salin stops taking bookings on Vagaro; then `bookingUrl`, the last link to Vagaro, is removed.
+- [ ] 39. Go live: every "Book now" button (`site.bookingUrl`) points to `/booking`; Salin's upcoming appointments in Vagaro are moved into our database (the developer with Salin); Salin stops taking bookings on Vagaro; then `bookingUrl`, the last link to Vagaro, is removed, with `currentSiteUrl` (unused, kept as a source note until then).
 
 # Phase 3: polish
 
@@ -79,4 +79,5 @@ Dropped by the developer on 2026-12-08: we build our own booking system instead 
 - [ ] 26. Full check at 360px, 768px and 1280px, plus dark mode, plus a Lighthouse run (accessibility and performance)
 - [ ] 27. SEO: `metadata`, Open Graph image, local business JSON-LD; favicon and Open Graph from Salin's "HS / Hair by Salin" logo on Vagaro (developer, 2026-12-06: later, not before)
 - [ ] 28. Replace the remaining placeholders with Salin's real content: gallery captions if Salin gives them, the hero headline, the cancellation policy (step 31). (Services, prices, reviews, bio, hours, address and photos from Vagaro are already in, since 2026-12-06.)
+- [ ] 29b. Custom domain, once the developer has bought one (developer task first), then point Vercel to it.
 - [ ] 30. Write-up in `README.md`: how the agents were used, what worked, what needed the human, comparison with the hand-written repo (from `docs/ai-log.md`)

@@ -406,7 +406,7 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - A panel dropping under the header, not a full-screen menu.
   - The menu must work without JavaScript.
 - Review findings fixed / rejected:
-  - Fixed: all the code-reviewer findings (without JavaScript the header stops sticking while the menu is open, `noscript:has-open:relative`; max height 6.5rem; `site.bookLabel` used in header, menu, footer and Visit band; comment; PLAN wording and 20b result).
+  - Fixed: all the code-reviewer findings (without JavaScript the header stops sticking while the menu is open, `noscript:has-open:relative`; the panel's max height now leaves room for the announcement bar, `100dvh - 6.5rem`; `site.bookLabel` used in header, menu, footer and Visit band; comment; PLAN wording and 20b result).
   - Rejected: the carousel card peeking in at 360 (the next review, by design since step 17); the hidden "Book now" reported as a small tap target while the menu is closed (not rendered then); a scrim behind the panel (optional, kept the plain panel).
 - Lesson for next time:
   - When the developer asks for a no-JavaScript fallback, test the whole journey without JavaScript, not only open and close: the first version opened and closed fine but left the panel over the section after a jump; the reviewer found it by reading, the scripts had only checked that the URL changed. No change to `CLAUDE.md` or `AGENTS.md`.

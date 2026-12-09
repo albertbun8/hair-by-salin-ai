@@ -62,7 +62,7 @@ export default function SiteHeader() {
             </a>
             {/* On phones it is in the menu: no room beside the centred name
                 (developer, 2026-12-08). */}
-            {/* TODO: points to Vagaro until the /booking page exists (PLAN.md step 23). */}
+            {/* TODO: points to Vagaro until our own booking goes live (PLAN.md step 39). */}
             <a
               href={site.bookingUrl}
               target="_blank"

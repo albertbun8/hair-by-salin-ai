@@ -112,7 +112,7 @@ export default function MobileMenu() {
             </li>
           </ul>
           {/* On phones the header has no room for it (developer, 2026-12-08). */}
-          {/* TODO: points to Vagaro until the /booking page exists (PLAN.md step 23). */}
+          {/* TODO: points to Vagaro until our own booking goes live (PLAN.md step 39). */}
           <a
             href={site.bookingUrl}
             target="_blank"

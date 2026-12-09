@@ -6,7 +6,7 @@ type FooterLink = {
   external: boolean;
 };
 
-// TODO: "Book now" points to Vagaro until the /booking page exists (PLAN.md step 23).
+// TODO: "Book now" points to Vagaro until our own booking goes live (PLAN.md step 39).
 const links: FooterLink[] = [
   { label: site.bookLabel, href: site.bookingUrl, external: true },
   { label: "Reviews", href: "/#reviews", external: false },

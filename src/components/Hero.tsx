@@ -28,7 +28,7 @@ export default function Hero() {
 
         <p className="mx-auto mt-6 max-w-lg text-lg">{hero.intro}</p>
 
-        {/* TODO: points to Vagaro until the /booking page exists (PLAN.md step 23). */}
+        {/* TODO: points to Vagaro until our own booking goes live (PLAN.md step 39). */}
         <a
           href={site.bookingUrl}
           target="_blank"

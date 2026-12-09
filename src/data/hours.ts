@@ -15,7 +15,7 @@ export type OpeningHours = {
 
 // Salin's hours, copied from the Vagaro "About Me" page on 2026-12-06
 // (https://mysite.vagaro.com/hairbysalin/about-me). Live availability comes
-// with booking (PLAN.md steps 22 and 33).
+// with our own booking (PLAN.md step 33).
 export const openingHours: OpeningHours[] = [
   { dayOfWeek: "Monday", hours: null },
   { dayOfWeek: "Tuesday", hours: { from: "10:00", to: "19:00" } },

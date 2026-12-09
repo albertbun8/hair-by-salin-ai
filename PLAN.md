@@ -2,14 +2,15 @@
 
 One step = one branch = one PR, following the workflow in `AGENTS.md`. Tick a step once its PR is merged. Keep this file current: add, split or reword steps as decisions change.
 
-**Goal:** a complete site that replaces the current Vagaro page (https://mysite.vagaro.com/hairbysalin/home), with booking built in (our own system possibly at the very end), hosted on Vercel with a custom domain.
+**Goal:** a complete site that replaces the current Vagaro page (https://mysite.vagaro.com/hairbysalin/home), with our own booking system built in (no Vagaro in the end), hosted on Vercel with a custom domain.
 
 Design: see `docs/design.md` (approved demo: https://claude.ai/artifact/KysNDLfamntR4diGiatj31).
 
-Booking strategy (decided 2026-12-03):
+Booking strategy (decided 2026-12-03, changed 2026-12-08):
 
-- **Phase 1 (A):** the showcase site plus a `/booking` page that embeds Vagaro's booking widget. Salin's calendar, reminders, payments and cancellations stay in Vagaro.
-- **Phase 2 (B):** our own booking system, built only after Salin confirms one single calendar (leave Vagaro or sync with it), so no double bookings are possible.
+- First plan: a `/booking` page embedding Vagaro's widget (option A), our own system later (option B).
+- **Now (developer, 2026-12-08):** option A is dropped. Salin leaves Vagaro: our site becomes her only calendar once our own booking goes live, so no double bookings are possible. Until then every "Book now" button still points to Vagaro.
+- Order (developer, 2026-12-08): deploy the showcase site first (phase 1, step 29a), then build the booking system (phase 2), then polish (phase 3).
 
 # Phase 0: project and agent setup
 
@@ -21,7 +22,7 @@ Booking strategy (decided 2026-12-03):
 - [x] 5. `/step` skill in `.claude/skills/step/`, plus `docs/ai-log.md` with its header
 - [x] 6. GitHub: PR template (`.github/pull_request_template.md`, from `AGENTS.md`), CI workflow running lint + build on every PR, branch protection on `main` (PR required, CI green)
 
-# Phase 1: showcase site + Vagaro booking
+# Phase 1: showcase site, then deploy
 
 ## Foundation
 
@@ -44,34 +45,38 @@ Booking strategy (decided 2026-12-03):
 - [x] 20. Mobile menu below `lg:`: a `<details>` element (developer, 2026-12-08: it must work without JavaScript; its `<summary>` reports open/closed to screen readers, no `aria-expanded` needed), a panel dropping under the sticky header (developer, 2026-12-08), and a small `'use client'` part that closes it on a link, on Escape (focus back on the button), on a tap outside and when the window grows to `lg:`. Without JavaScript the header stops sticking while the menu is open, so a jump does not leave the panel over the section. The menu button goes on the left of the header so the name is centred on phone and tablet too (from `lg:` it already is); below `md:` "Book now" moves into the menu (developer, 2026-12-08)
 - [x] 20b. Sticky header (developer, 2026-12-06): the header stays at the top while scrolling (the announcement bar may scroll away). Adjust what depends on it: the `scroll-mt` of every section so anchor jumps land below the header, and the `top` of the sticky Services arch. Built early, in the same PR as step 17 (developer, 2026-12-07): `scroll-pt-18` on `<html>` (header about 69px), on top of the sections' `scroll-mt-4`, Services arch at `lg:top-26`; re-checked in step 20: the header stays 69px at 360 / 768 / 1280 (the menu button replaced the phone "Book now", both 44px) and anchors from the menu land 88px from the top, below it.
 
-## Booking (option A)
+## Booking with the Vagaro widget (dropped)
 
-- [ ] 21. Get the Vagaro booking widget embed code (Vagaro business settings, or ask Salin). Developer task.
-- [ ] 22. `app/booking/page.tsx`: page title, short intro, the embedded widget, fallback link to Vagaro if it fails to load
-- [ ] 23. Point every "Book now" button to `/booking` instead of the external Vagaro URL
+Dropped by the developer on 2026-12-08: we build our own booking system instead (phase 2).
 
-## Polish
+- ~~21. Get the Vagaro booking widget embed code~~
+- ~~22. `app/booking/page.tsx` embedding the Vagaro widget~~
+- ~~23. Point every "Book now" button to `/booking`~~ (now part of step 39)
 
-- [ ] 24. Marble hero background (SVG or image); re-check the gold eyebrow contrast on it (3.61:1 on sand, kept for now)
-- [ ] 25. One motion: hero fade-in, off under `prefers-reduced-motion`
-- [ ] 26. Full check at 360px, 768px and 1280px, plus dark mode, plus a Lighthouse run (accessibility and performance)
-- [ ] 27. SEO: `metadata`, Open Graph image, local business JSON-LD; favicon and Open Graph from Salin's "HS / Hair by Salin" logo on Vagaro (developer, 2026-12-06: later, not before)
-- [ ] 28. Replace the remaining placeholders with Salin's real content: gallery captions if Salin gives them, the hero headline, durations if she gives them. (Services, prices, reviews, bio, hours, address and photos from Vagaro are already in, since 2026-12-06.)
-- [ ] 29. Deploy to Vercel (preview deploys on PRs), then production and custom domain
-- [ ] 30. Write-up in `README.md`: how the agents were used, what worked, what needed the human, comparison with the hand-written repo (from `docs/ai-log.md`)
+## Deploy
 
-# Phase 2: our own booking system (option B)
+- [ ] 29a. Deploy to Vercel: the developer creates the Vercel project from this repo (developer task) and sets `FORMSPREE_ENDPOINT` there; preview deploys on every PR, production on the Vercel URL. "Book now" still points to Vagaro.
+- [ ] 29b. Custom domain (the developer buys it), later.
 
-Prerequisite: decide with Salin how the calendar works (leave Vagaro, or check whether Vagaro offers an API to sync with). Do not start before this is settled.
+# Phase 2: our own booking system
 
-- [ ] 31. Decision with Salin: single source of truth for the calendar, payments (deposit or not), cancellation policy
+- [ ] 31. Decisions (developer, 2026-12-08): our site is the single calendar, Salin leaves Vagaro; no deposit for now (Stripe stays optional, step 38); the cancellation policy is sample text marked `// TODO: placeholder` until Salin gives hers.
 - [ ] 32. Database: Postgres (Supabase or Neon), schema for services, availability, bookings, clients
-- [ ] 33. Availability logic, with unit tests: working hours, service durations, buffers, blocked days
-- [ ] 34. Multi-step booking flow: service → date and time → contact details → confirmation
+- [ ] 33. Availability logic, with unit tests: working hours (`hours.ts`), service durations, buffers, blocked days. **Needs from Salin first:** the duration of each service and the buffer between clients (Vagaro shows no durations, so `durationMinutes` is `null` for all 44 services).
+- [ ] 34. Multi-step booking flow on `/booking`: service → date and time → contact details → confirmation
 - [ ] 35. Server side: route handlers or server actions, validation, prevent double booking (test it)
 - [ ] 36. Confirmation and reminder emails (Resend or similar)
 - [ ] 36b. Contact messages in our own backend (developer, 2026-12-07): the Server Action from step 19 stores each message in the database and emails it with the same library as the booking emails (step 36), instead of Formspree; messages listed in the admin page; spam protection becomes ours: a per-visitor limit kept in the database and a bot check (e.g. Cloudflare Turnstile). Then remove Formspree and `FORMSPREE_ENDPOINT`.
 - [ ] 37. Admin page for Salin: view, move and cancel bookings, block time (with authentication)
 - [ ] 37b. Reviews from the database instead of `src/data/reviews.ts` (developer, 2026-12-07: not hardcoded, set up with our own booking): a `reviews` table (with the Vagaro reviews imported word for word), a way for a client to leave one after a booking (link in the follow-up email), moderation in Salin's admin page (approve, hide, pick the featured one), the rating and count computed from the table. The carousel already shows every review it is given.
 - [ ] 38. Optional: Stripe deposits
-- [ ] 39. Switch `/booking` from the Vagaro widget to our own flow
+- [ ] 39. Go live: every "Book now" button (`site.bookingUrl`) points to `/booking`; Salin's upcoming appointments in Vagaro are moved into our database (the developer with Salin); Salin stops taking bookings on Vagaro; then `bookingUrl`, the last link to Vagaro, is removed.
+
+# Phase 3: polish
+
+- [ ] 24. Marble hero background (SVG or image); re-check the gold eyebrow contrast on it (3.61:1 on sand, kept for now)
+- [ ] 25. One motion: hero fade-in, off under `prefers-reduced-motion`
+- [ ] 26. Full check at 360px, 768px and 1280px, plus dark mode, plus a Lighthouse run (accessibility and performance)
+- [ ] 27. SEO: `metadata`, Open Graph image, local business JSON-LD; favicon and Open Graph from Salin's "HS / Hair by Salin" logo on Vagaro (developer, 2026-12-06: later, not before)
+- [ ] 28. Replace the remaining placeholders with Salin's real content: gallery captions if Salin gives them, the hero headline, the cancellation policy (step 31). (Services, prices, reviews, bio, hours, address and photos from Vagaro are already in, since 2026-12-06.)
+- [ ] 30. Write-up in `README.md`: how the agents were used, what worked, what needed the human, comparison with the hand-written repo (from `docs/ai-log.md`)

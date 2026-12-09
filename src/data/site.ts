@@ -31,8 +31,8 @@ export const site = {
   // Confirmed by the developer on 2026-12-06.
   announcement: "Kanata, Ontario · By appointment only",
 
-  // The site links to Vagaro only for booking, until /booking exists (PLAN.md
-  // step 23); no other link or mention of Vagaro (developer, 2026-12-07: in
+  // The site links to Vagaro only for booking, until our own booking goes live
+  // (PLAN.md step 39); no other link or mention of Vagaro (developer, 2026-12-07: in
   // the end there will only be this site).
   currentSiteUrl: "https://mysite.vagaro.com/hairbysalin/home",
   bookingUrl: "https://mysite.vagaro.com/hairbysalin/book-now",

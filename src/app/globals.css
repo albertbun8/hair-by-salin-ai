@@ -1,15 +1,12 @@
 @import "tailwindcss";
 
-/* Dark mode follows the system: every colour below has a light-dark() pair. */
-:root {
-  color-scheme: light dark;
-}
-
 /*
- * The temporary theme button (PLAN.md step 20c) overrides the system by
- * setting data-theme on <html>; light-dark() then follows color-scheme.
+ * Light by default, whatever the device (developer, 2026-12-11, PLAN.md 20d).
+ * Every colour below has a light-dark() pair: the temporary theme button
+ * (PLAN.md step 20c) sets data-theme="dark" on <html> to switch to dark, and
+ * light-dark() follows color-scheme.
  */
-:root[data-theme="light"] {
+:root {
   color-scheme: light;
 }
 :root[data-theme="dark"] {

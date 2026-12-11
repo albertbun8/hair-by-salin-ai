@@ -66,7 +66,7 @@ PLAN.md step N: <title>
 - Tailwind CSS v4: no config file; the theme lives in `src/app/globals.css` (`@theme`). Tailwind runs through the `@tailwindcss/turbopack` loader declared in `next.config.ts` (no PostCSS config).
 - Fonts via `next/font/google` in `layout.tsx`: Cormorant Garamond (display, `font-serif`, 300/400/500 + italic) and Jost (text, `font-sans`, 300/400/500; body text is Jost 300), mapped to Tailwind in `@theme inline`. Only weights 300/400/500 are loaded: no `font-semibold`/`font-bold` (use `font-medium` for emphasis), and italics only in `font-serif` (Jost has no italic loaded)
 - Prettier (default config) for formatting
-- Hosting: Vercel, live at https://hairbysalin.vercel.app (first deployed by the developer on 2026-12-08, contact form working there since 2026-12-11; custom domain later, step 29b). The Vercel project behind that URL is linked to this GitHub repo; the hand-written twin has its own Vercel project: do not mix their settings. Vercel's GitHub integration builds every PR as a preview deploy (its URL is posted on the PR) and every push to `main` to production; nothing is deployed by hand. Environment variables are set in the Vercel project (Settings → Environment Variables); `FORMSPREE_ENDPOINT` must be ticked for Production and Preview, or the form fails on PR previews. A variable only reaches deploys built after the change: redeploy after editing one. A preview's form sends real messages to the same Formspree inbox.
+- Hosting: Vercel, live at https://hairbysalin.vercel.app (first deployed by the developer on 2026-12-08, contact form working there since 2026-12-11; custom domain later, step 29b). The Vercel project behind that URL is the only one linked to this GitHub repo (a second one, `hair-by-salin`, was deleted by the developer on 2026-12-11: it built the same repo and held the env variable by mistake). Vercel's GitHub integration builds every PR as a preview deploy (its URL is posted on the PR) and every push to `main` to production; nothing is deployed by hand. Environment variables are set in the Vercel project (Settings → Environment Variables); `FORMSPREE_ENDPOINT` must be ticked for Production and Preview, or the form fails on PR previews. A variable only reaches deploys built after the change: redeploy after editing one. A preview's form sends real messages to the same Formspree inbox.
 - Contact form: Formspree, through a Server Action (`src/app/actions/contact.ts`); the endpoint is `FORMSPREE_ENDPOINT` in `.env.local` and in the Vercel project (the full URL, e.g. `https://formspree.io/f/<id>`), never `NEXT_PUBLIC_`. If the form answers "failed", the reason is in the Vercel runtime logs (`FORMSPREE_ENDPOINT is not set`, `Formspree answered <status>`, `Formspree request failed`). Who receives the messages is set in the Formspree dashboard (the developer's address for now, Salin's later). Formspree sees every message coming from our server, so its reCAPTCHA and "restrict to domain" settings must stay off. Formspree is temporary: step 36b moves contact messages to our own backend.
 - Booking: our own system on `/booking` (PLAN.md phase 2; developer, 2026-12-08: no Vagaro widget, Salin leaves Vagaro, no deposit for now). Until it goes live (step 39), "Book now" links to `https://mysite.vagaro.com/hairbysalin/book-now`.
 
@@ -78,7 +78,7 @@ PLAN.md step N: <title>
 - `npm run format`: format everything with Prettier (from step 3, a hook also formats each edited file)
 - `npm run format:check`: check formatting without writing
 - `npm run test:hooks`: tests for the Claude Code guard hook (`.claude/hooks/`)
-- `npm run screenshots -- [paths]`: Playwright screenshots at 360 / 768 / 1280 px, light and dark, plus automatic UI checks, in `.screenshots/` (gitignored). It scrolls the page first so lazily loaded images are in the shots. It emulates `prefers-reduced-motion: reduce`, so moving parts (the review carousel) stay still and shots are repeatable. Uses the installed Google Chrome; elsewhere run `npx playwright install chromium` first.
+- `npm run screenshots -- [paths]`: Playwright screenshots at 360 / 768 / 1280 px, light and dark, plus automatic UI checks, in `.screenshots/` (gitignored). It scrolls the page first so lazily loaded images are in the shots. The dark shots store the theme button's choice (`theme=dark` in `localStorage`), since the site no longer follows the device. It emulates `prefers-reduced-motion: reduce`, so moving parts (the review carousel) stay still and shots are repeatable. Uses the installed Google Chrome; elsewhere run `npx playwright install chromium` first.
 
 ## Design
 
@@ -88,16 +88,14 @@ PLAN.md step N: <title>
 - Section order: Announcement bar → Header → Hero (marble) → Facts strip → Services → About (band) → Gallery → Review → Visit + contact form (band, footer inside the band).
 - Approved by the developer on 2026-12-05: one button in the hero, uppercase section titles, italic gold accent in the headline.
 - Mobile-first: write the phone layout first, then `md:` (≥768px) and `lg:` (≥1024px).
-- Palette in `@theme`, each colour with a `light-dark()` value so dark mode follows the system (until Salin picks a theme, a temporary header button can force light or dark: `data-theme` on `<html>`, PLAN.md steps 20c and 28b). Use the classes (`bg-sand`, `text-gold`, `border-line`, `bg-band text-onband`), never raw hex in components. Tailwind's default colours are removed (`--color-*: initial`, decided 2026-12-05), so `text-white` or `bg-zinc-100` do not exist; only `transparent` and `current` remain. The real file is `src/app/globals.css`:
+- Palette in `@theme`, each colour with a `light-dark()` value. The site is light by default, whatever the device (developer, 2026-12-11, PLAN.md 20d); until Salin picks a theme, a temporary header button switches to dark (`data-theme="dark"` on `<html>`, PLAN.md steps 20c and 28b). Use the classes (`bg-sand`, `text-gold`, `border-line`, `bg-band text-onband`), never raw hex in components. Tailwind's default colours are removed (`--color-*: initial`, decided 2026-12-05), so `text-white` or `bg-zinc-100` do not exist; only `transparent` and `current` remain. The real file is `src/app/globals.css`:
 
 ```css
+/* Light by default (PLAN.md 20d). */
 :root {
-  color-scheme: light dark;
-}
-/* Temporary theme button (PLAN.md 20c, removed in 28b). */
-:root[data-theme="light"] {
   color-scheme: light;
 }
+/* Temporary theme button (PLAN.md 20c, removed in 28b). */
 :root[data-theme="dark"] {
   color-scheme: dark;
 }

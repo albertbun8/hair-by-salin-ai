@@ -439,3 +439,31 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - Rejected: the React `<script>` warning (checked: none in `npm run dev`); shared constant and cross-tab sync (the button is temporary); reordering the branch to put the PR #23 entry first (a plan change merged mid-session, not a `/step done`; history kept as is); from `ui-checker`, the 4.42:1 cream on the gold band, the hidden "Book now" in the closed menu and the carousel peek at 360 (all accepted in earlier steps).
 - Lesson for next time:
   - Adding one control to a tight header moves everything else: re-check every breakpoint, not only the one the control was designed for (768 broke while 360 and 1280 were fine). No change to `CLAUDE.md` or `AGENTS.md`.
+
+## Step 29a: Vercel deploy (PR #25, 2026-12-11)
+
+- Agents used:
+  - The main session helped the developer get the contact form working in production: where the URL goes in Vercel (Key and Value), redeploying, then a `curl` to Formspree that showed the form ID had a typo (404). It wrongly read Next.js's `"b"` field in the action response as proof of a stale deploy, and said so once it held no longer.
+  - `ui-checker`, `npm run screenshots -- --url https://hairbysalin.vercel.app /`: no console errors or failed requests, fonts and all 8 photos load; a 40px-wide icon link at 360 (pre-existing).
+  - `code-reviewer`: the deploy date (first deployed 2026-12-08, not 12-11); README still said "Phase 1 started"; "Production and Preview" stated as fact; the step's checks still to record in the PR; repo vs project naming.
+- What the developer changed or decided:
+  - Found, on the main session's hint, that `FORMSPREE_ENDPOINT` was on another Vercel project. After the PR it turned out both projects (`hairbysalin` and `hair-by-salin`) built this repo, not the twin; the developer deleted `hair-by-salin`, and PR #26 corrected the `AGENTS.md` sentence that blamed the twin.
+- Review findings fixed / rejected:
+  - Fixed: all of the code-reviewer findings (dates, phase 1 done, Production and Preview as a requirement plus a note that previews send real messages, naming, checks recorded in the PR).
+  - Rejected: none. The pre-existing 40px tap target and the known contrast values stay out of scope (step 26).
+- Lesson for next time:
+  - When a production form fails, ask for the runtime log line first, and check which project a URL belongs to (here a quick `curl` of both sites settled it) instead of guessing from response payloads. The deploy setup and the log lines to look for are now in `AGENTS.md` ("Hosting", "Contact form").
+
+## Step 20d: light theme by default (PR #26, 2026-12-11)
+
+- Agents used:
+  - The main session changed `globals.css` (`color-scheme: light`), `ThemeToggle` (no device listener) and the screenshot script, whose dark shots relied on the device setting.
+  - `ui-checker`: light and dark shots as expected; a throwaway Playwright script confirmed a dark device with nothing stored gets the light page, and the button switches to dark and keeps it after reload.
+  - `code-reviewer`: PLAN 20c still said "follows the device"; README status missing 20d; the script stored a theme for light shots too, so the default was never tested; a `localStorage` call without `try`; AGENTS.md wording vs the script.
+- What the developer changed or decided:
+  - Asked for it (2026-12-11): light by default, the button still switches as before. Merged PR #25 first; the main session merged `main` into the branch to resolve the PLAN.md and README.md conflicts.
+- Review findings fixed / rejected:
+  - Fixed: all of the above.
+  - Rejected: removing the `matchMedia` condition from the contrast audit's canvas colour (still correct as is).
+- Lesson for next time:
+  - Changing a default can silently break the test tooling built on the old one: the dark screenshots would have turned light and still "passed". Grep the scripts for the old assumption. No change to `CLAUDE.md` or `AGENTS.md`.

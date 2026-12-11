@@ -424,3 +424,18 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - Rejected: recording "Salin leaves Vagaro" only after Salin's own confirmation: the developer answered that she had confirmed it.
 - Lesson for next time:
   - After reordering the plan, walk `/step next` through it: a step with no agent work, or one waiting on a purchase, blocks the whole queue. No change to `CLAUDE.md` or `AGENTS.md`.
+
+## Step 20c: temporary theme button (PR #24, 2026-12-09)
+
+- Agents used:
+  - `nextjs-docs`: how to apply a saved theme before paint without a hydration mismatch (answer from `app/guides/preventing-flash-before-hydration.md`: inline script in `<head>`, `suppressHydrationWarning` on `<html>`).
+  - The main session built `ThemeToggle` (`useSyncExternalStore`, `aria-pressed`, hidden without JavaScript) and tested with throwaway Playwright scripts against the production build: centring at 360 / 768 / 1024 / 1280, toggle by click and Enter, choice kept after reload with no flash, dark device, JavaScript off, the step 20 menu checks. Looking at its own header shots, it caught "Book now" wrapping at 768 and moved Instagram into the mobile menu below `lg:`.
+  - `ui-checker`, `/` at 360 / 768 / 1280 light and dark plus toggled and open-menu shots: ready; theme icon smaller than the menu icon.
+  - `code-reviewer`: `README.md` recorded the live URL (step 29a's job); the `AGENTS.md` palette block lacked the `data-theme` rules; a possible React warning on the `<script>`; a shared storage-key constant and a cross-tab `storage` listener; the PR #23 log entry not being the branch's first commit.
+- What the developer changed or decided:
+  - Asked for the step (2026-12-08): a button to show Salin both themes so she can choose; its removal is step 28b once she has picked.
+- Review findings fixed / rejected:
+  - Fixed: README live URL removed (29a records it), `data-theme` rules in `AGENTS.md`, icon size (`size-6` for both).
+  - Rejected: the React `<script>` warning (checked: none in `npm run dev`); shared constant and cross-tab sync (the button is temporary); reordering the branch to put the PR #23 entry first (a plan change merged mid-session, not a `/step done`; history kept as is); from `ui-checker`, the 4.42:1 cream on the gold band, the hidden "Book now" in the closed menu and the carousel peek at 360 (all accepted in earlier steps).
+- Lesson for next time:
+  - Adding one control to a tight header moves everything else: re-check every breakpoint, not only the one the control was designed for (768 broke while 360 and 1280 were fine). No change to `CLAUDE.md` or `AGENTS.md`.

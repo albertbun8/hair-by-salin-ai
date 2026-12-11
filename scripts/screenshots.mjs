@@ -351,10 +351,17 @@ async function main() {
             reducedMotion: "reduce",
           });
           // The site starts light whatever the device (PLAN.md 20d): for the
-          // dark shots, store the choice the theme button would make.
-          await context.addInitScript((theme) => {
-            localStorage.setItem("theme", theme);
-          }, scheme);
+          // dark shots, store the choice the theme button would make. The
+          // light shots keep the real default (nothing stored).
+          if (scheme === "dark") {
+            await context.addInitScript(() => {
+              try {
+                localStorage.setItem("theme", "dark");
+              } catch {
+                // No storage on this document (e.g. about:blank).
+              }
+            });
+          }
           const page = await context.newPage();
           const consoleErrors = [];
           page.on("console", (m) => {

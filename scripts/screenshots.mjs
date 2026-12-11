@@ -350,6 +350,11 @@ async function main() {
             // so shots are repeatable.
             reducedMotion: "reduce",
           });
+          // The site starts light whatever the device (PLAN.md 20d): for the
+          // dark shots, store the choice the theme button would make.
+          await context.addInitScript((theme) => {
+            localStorage.setItem("theme", theme);
+          }, scheme);
           const page = await context.newPage();
           const consoleErrors = [];
           page.on("console", (m) => {

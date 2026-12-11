@@ -5,28 +5,21 @@ import { site } from "@/data/site";
 
 // Temporary (PLAN.md step 20c, developer 2026-12-08): lets Salin compare the
 // light and dark themes. Once she picks one, the site uses it and this
-// button goes. The first visit follows the device; a choice is kept in
-// localStorage ("theme") and applied before paint by the script in layout.tsx.
+// button goes. The site starts light, whatever the device (developer,
+// 2026-12-11); a choice is kept in localStorage ("theme") and applied before
+// paint by the script in layout.tsx.
 
 type Theme = "light" | "dark";
 
-const darkQuery = "(prefers-color-scheme: dark)";
 const changeEvent = "themechange";
 
 function currentTheme(): Theme {
-  const chosen = document.documentElement.dataset.theme;
-  if (chosen === "light" || chosen === "dark") return chosen;
-  return window.matchMedia(darkQuery).matches ? "dark" : "light";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 function subscribe(onChange: () => void) {
-  const media = window.matchMedia(darkQuery);
-  media.addEventListener("change", onChange);
   window.addEventListener(changeEvent, onChange);
-  return () => {
-    media.removeEventListener("change", onChange);
-    window.removeEventListener(changeEvent, onChange);
-  };
+  return () => window.removeEventListener(changeEvent, onChange);
 }
 
 function setTheme(theme: Theme) {
@@ -48,7 +41,7 @@ export default function ThemeToggle() {
   const dark = theme === "dark";
 
   return (
-    // Hidden without JavaScript: the site then follows the device.
+    // Hidden without JavaScript: the site then stays light.
     <button
       type="button"
       aria-pressed={theme ? dark : undefined}

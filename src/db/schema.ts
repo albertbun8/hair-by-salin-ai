@@ -34,7 +34,10 @@ export const clients = pgTable(
     id: uuid("id").primaryKey().defaultRandom(),
     firstName: text("first_name").notNull(),
     lastName: text("last_name").notNull(),
-    /** Stored as given; unique ignoring case, so a returning client is found. */
+    /**
+     * Stored as given; unique ignoring case. The booking code (step 35) must
+     * look a returning client up by lower(email) or upsert, not insert blindly.
+     */
     email: text("email").notNull(),
     phone: text("phone"),
     createdAt,
@@ -53,6 +56,8 @@ export const bookings = pgTable(
     id: uuid("id").primaryKey().defaultRandom(),
     clientId: uuid("client_id")
       .notNull()
+      // A client with bookings cannot be deleted; erasing one (step 37) means
+      // anonymising them or deleting their bookings first.
       .references(() => clients.id, { onDelete: "restrict" }),
     /** `Service.id` in src/data/services.ts. */
     serviceId: text("service_id").notNull(),
@@ -73,7 +78,9 @@ export const bookings = pgTable(
     index("bookings_client_id_idx").on(t.clientId),
     // Also: no two confirmed bookings may overlap (bookings_no_overlap, an
     // EXCLUDE constraint Drizzle cannot express, added in a custom migration
-    // in drizzle/).
+    // in drizzle/). It does not cover the buffer between clients nor
+    // blocked_times: step 33 decides whether ends_at includes the buffer, and
+    // step 35 must check blocked times inside a locked transaction.
   ],
 ).enableRLS();
 

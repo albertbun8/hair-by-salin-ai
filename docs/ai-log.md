@@ -467,3 +467,18 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - Rejected: removing the `matchMedia` condition from the contrast audit's canvas colour (still correct as is).
 - Lesson for next time:
   - Changing a default can silently break the test tooling built on the old one: the dark screenshots would have turned light and still "passed". Grep the scripts for the old assumption. No change to `CLAUDE.md` or `AGENTS.md`.
+
+## Step 32: database with Supabase and Drizzle (PR #27, 2026-12-14)
+
+- Agents used:
+  - The main session wrote the schema (`clients`, `bookings`, `blocked_times`, row level security on with no policy), the generated migration and a custom one (`bookings_no_overlap`, an EXCLUDE constraint on confirmed bookings), and `getDb()` created on first use so the build and CI need no `DATABASE_URL`. It tested both migrations on PGlite before touching Supabase (overlap refused, back-to-back accepted, cancelled slot rebookable, email unique ignoring case, client with bookings not deletable), then ran `npm run db:migrate` when the developer asked.
+  - `code-reviewer`: nothing blocking; uncommitted `@supabase/*` packages contradicting the docs; the Supabase project ref in `AGENTS.md` (public repo); the constraint covers neither the buffer between clients nor blocked times; a plain insert fails for a returning client (unique `lower(email)`); `onDelete: restrict` blocks erasing a client with bookings; a CHECK tying `cancelled_at` to `status`; no clear error for a missing `DATABASE_URL` in `drizzle.config.ts`; `server-only` not installed.
+- What the developer changed or decided:
+  - Chose Supabase + Drizzle (2026-12-11). Removed `@supabase/ssr` and `@supabase/supabase-js` (2026-12-13): not needed with Drizzle, reconsidered only if step 37 uses Supabase Auth.
+  - Set `DATABASE_URL` in `.env.local` and Vercel (Production + Preview), then asked the agent to apply the migrations (2026-12-13). Kept reviews from the database in step 37b.
+  - Open in the PR, not yet answered: allowing `db:generate` in `.claude/settings.json`; one database shared by previews and production until step 39.
+- Review findings fixed / rejected:
+  - Fixed: `@supabase/*` removed, project ref removed, the buffer, blocked-times and returning-client gaps noted in `schema.ts` and PLAN.md step 35, the delete restriction noted for step 37.
+  - Rejected: the `cancelled_at`/`status` CHECK (the booking code in step 35 sets both in one place; revisit then), a top-level throw in `drizzle.config.ts` (it would break `db:generate`, which needs no URL), installing `server-only` (Next aliases it; revisit if step 33's unit tests import `src/db`).
+- Lesson for next time:
+  - Test a migration on a throwaway Postgres (PGlite) before running it on the one shared database: the constraints were proven without risk, and `db:migrate` stayed a single command the developer asked for. Also, packages installed while trying an option must be removed or committed before review, or the docs and the lockfile disagree. No change to `CLAUDE.md` or `AGENTS.md`.

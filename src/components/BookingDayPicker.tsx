@@ -125,6 +125,8 @@ export default function BookingDayPicker({
               {step.weeks.map((week, w) => (
                 <tr key={w}>
                   {week.map((day, d) => (
+                    // No padding on phones: at 360px the 312px table gives each cell
+                    // 44.6px, just above the 44px tap target.
                     <td key={day?.date ?? `pad-${d}`} className="p-0 sm:p-1">
                       {day &&
                         (day.open ? (
@@ -140,7 +142,7 @@ export default function BookingDayPicker({
                             </span>
                           </a>
                         ) : (
-                          <span className="flex aspect-square min-h-11 w-full items-center justify-center text-muted opacity-50 lining-nums">
+                          <span className="flex aspect-square min-h-11 w-full items-center justify-center text-muted lining-nums">
                             <span aria-hidden="true">
                               {Number(day.date.slice(8))}
                             </span>

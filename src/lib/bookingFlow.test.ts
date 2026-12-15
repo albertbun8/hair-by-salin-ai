@@ -162,6 +162,32 @@ describe("resolveStep", () => {
     }
   });
 
+  test("refuses months that do not exist, across a year boundary", () => {
+    // From 14 December, a 60-day window runs to February: "2026-13" and
+    // "2027-00" sort inside it as text.
+    const winter = {
+      ...context,
+      now: new Date("2026-12-14T17:00:00Z"),
+      rules: { ...rules, maxDaysAhead: 60 },
+    };
+    for (const month of ["2026-13", "2026-99", "2027-00"]) {
+      const step = resolveStep({ service: cut, month }, winter);
+      assert.ok(step.step === "date" && step.month === "2026-12", month);
+    }
+  });
+
+  test("counts today in Toronto, not in UTC", () => {
+    // 22:00 on 31 December in Toronto is already 1 January in UTC: December
+    // is still in the window, so January has a previous month.
+    const step = resolveStep(
+      { service: cut },
+      { ...context, now: new Date("2027-01-01T03:00:00Z") },
+    );
+    assert.ok(step.step === "date");
+    assert.equal(step.month, "2027-01");
+    assert.equal(step.previousMonth, "2026-12");
+  });
+
   test("says when no day is open", () => {
     const step = resolveStep(
       { service: cut },

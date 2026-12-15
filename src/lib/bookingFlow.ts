@@ -165,7 +165,8 @@ export function resolveStep(
   const calendar = (month?: string, notice?: "dateUnavailable") => {
     const valid =
       month !== undefined &&
-      /^\d{4}-\d{2}$/.test(month) &&
+      // A real month: 2026-13 would sort inside a December-to-February window.
+      /^\d{4}-(0[1-9]|1[0-2])$/.test(month) &&
       month >= firstMonth &&
       month <= lastMonth;
     // By default, the month of the first open day.

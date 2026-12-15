@@ -1,11 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
 import { requestBooking, type BookingState } from "@/app/actions/booking";
-import { bookingPage, type BookingField } from "@/data/booking";
+import { bookingPage, type BookingField } from "@/data/bookingPage";
 import { site } from "@/data/site";
-import { bookingHref } from "@/lib/bookingFlow";
 import { emailInputPattern, phoneInputPattern } from "@/lib/formFields";
 
 const initialState: BookingState = { status: "idle" };
@@ -26,10 +24,13 @@ export default function BookingDetailsForm({
   service,
   date,
   time,
+  chooseAnotherHref,
 }: {
   service: string;
   date: string;
   time: string;
+  /** The times of the same day, if this one is no longer free. */
+  chooseAnotherHref: string;
 }) {
   const [state, formAction, pending] = useActionState(
     requestBooking,
@@ -160,12 +161,9 @@ export default function BookingDetailsForm({
             {state.status === "unavailable" && (
               <>
                 {bookingPage.unavailable}{" "}
-                <Link
-                  href={bookingHref({ service, date })}
-                  className={linkClass}
-                >
+                <a href={chooseAnotherHref} className={linkClass}>
                   {bookingPage.chooseAnother}
-                </Link>
+                </a>
               </>
             )}
             {state.status === "failed" && (

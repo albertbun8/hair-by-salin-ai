@@ -1,6 +1,5 @@
-import Link from "next/link";
 import BookingNotice from "@/components/BookingNotice";
-import { bookingPage } from "@/data/booking";
+import { bookingPage } from "@/data/bookingPage";
 import { site } from "@/data/site";
 import { bookingHref, formatDay, type BookingStep } from "@/lib/bookingFlow";
 
@@ -9,7 +8,7 @@ const focusRing =
 
 const pageLink = `inline-flex min-h-11 items-center text-xs tracking-[0.16em] uppercase underline underline-offset-4 ${focusRing}`;
 
-// Step 2: the next open days, `daysPerPage` at a time (developer, 2026-12-15).
+// Step 2: the next open days, `daysPerPage` at a time (developer, 2026-12-14).
 export default function BookingDayPicker({
   step,
 }: {
@@ -43,7 +42,7 @@ export default function BookingDayPicker({
         <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
           {step.days.map(({ date }) => (
             <li key={date}>
-              <Link
+              <a
                 href={bookingHref({ service, date })}
                 className={`flex min-h-16 flex-col justify-center border border-line px-4 py-2 hover:border-gold ${focusRing}`}
               >
@@ -53,7 +52,7 @@ export default function BookingDayPicker({
                 <span className="font-serif text-xl lining-nums">
                   {formatDay(date, { month: "long", day: "numeric" })}
                 </span>
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
@@ -61,26 +60,26 @@ export default function BookingDayPicker({
 
       {step.pageCount > 1 && (
         <nav
-          aria-label={bookingPage.headings.date}
+          aria-label={bookingPage.moreDays}
           className="mt-6 flex justify-between gap-4"
         >
           {step.page > 1 ? (
-            <Link
+            <a
               href={bookingHref({ service, page: String(step.page - 1) })}
               className={pageLink}
             >
               {bookingPage.earlierDays}
-            </Link>
+            </a>
           ) : (
             <span />
           )}
           {step.page < step.pageCount && (
-            <Link
+            <a
               href={bookingHref({ service, page: String(step.page + 1) })}
               className={pageLink}
             >
               {bookingPage.laterDays}
-            </Link>
+            </a>
           )}
         </nav>
       )}

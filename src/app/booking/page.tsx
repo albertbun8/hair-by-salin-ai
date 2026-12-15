@@ -4,9 +4,11 @@ import BookingDetailsForm from "@/components/BookingDetailsForm";
 import BookingServicePicker from "@/components/BookingServicePicker";
 import BookingSteps from "@/components/BookingSteps";
 import BookingTimePicker from "@/components/BookingTimePicker";
-import { bookingPage } from "@/data/booking";
+import { bookingPage } from "@/data/bookingPage";
 import { site } from "@/data/site";
 import {
+  bookingHref,
+  findBookableService,
   readParams,
   resolveStep,
   type BookingStep,
@@ -32,8 +34,11 @@ export default async function BookingPage(props: PageProps<"/booking">) {
   const now = new Date();
 
   let step: BookingStep;
+  // The service is checked first, so a wrong link never reads the database.
   if (!params.service) {
     step = { step: "service" };
+  } else if (!findBookableService(params.service)) {
+    step = { step: "service", notice: "unknownService" };
   } else {
     let busy: BusyTimes;
     try {
@@ -74,6 +79,10 @@ export default async function BookingPage(props: PageProps<"/booking">) {
             service={step.service.service.id}
             date={step.date}
             time={step.time}
+            chooseAnotherHref={bookingHref({
+              service: step.service.service.id,
+              date: step.date,
+            })}
           />
         )}
       </div>

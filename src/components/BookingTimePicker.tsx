@@ -1,6 +1,6 @@
-import Link from "next/link";
 import BookingNotice from "@/components/BookingNotice";
-import { bookingPage, bookingRules } from "@/data/booking";
+import { bookingRules } from "@/data/booking";
+import { bookingPage } from "@/data/bookingPage";
 import { formatTime } from "@/data/hours";
 import { localTime } from "@/lib/availability";
 import { bookingHref, type BookingStep } from "@/lib/bookingFlow";
@@ -30,7 +30,7 @@ export default function BookingTimePicker({
           const time = localTime(slot, bookingRules.timeZone);
           return (
             <li key={time}>
-              <Link
+              <a
                 href={bookingHref({
                   service: step.service.service.id,
                   date: step.date,
@@ -39,7 +39,7 @@ export default function BookingTimePicker({
                 className={`flex min-h-11 items-center justify-center border border-line px-2 text-sm whitespace-nowrap lining-nums hover:border-gold ${focusRing}`}
               >
                 {formatTime(time)}
-              </Link>
+              </a>
             </li>
           );
         })}

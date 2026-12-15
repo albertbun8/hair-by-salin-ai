@@ -5,6 +5,7 @@ import type { OpeningHours } from "../data/hours.ts";
 import {
   bookableCategories,
   bookingHref,
+  type BookableService,
   findBookableService,
   formatDay,
   readParams,
@@ -29,7 +30,24 @@ const rules = {
   minNoticeHours: 24,
   maxDaysAhead: 20,
 };
+// Own services too: a 60-minute cut, and an add-on not bookable alone.
+const cut = "cut";
+const services: Record<string, BookableService | null> = {
+  [cut]: {
+    service: {
+      id: cut,
+      name: "Cut",
+      description: null,
+      price: { amount: 50, startingAt: false },
+      durationMinutes: 60,
+    },
+    category: { id: "cuts", name: "Cuts", services: [] },
+    durationMinutes: 60,
+  },
+  addon: null,
+};
 const context = {
+  findService: (id: string) => services[id] ?? null,
   bookings: [],
   blockedTimes: [],
   now: new Date("2027-01-01T12:00:00Z"),
@@ -37,7 +55,6 @@ const context = {
   rules,
   hours,
 };
-const cut = "womens-cut-and-style";
 
 describe("readParams", () => {
   test("keeps the first value of a repeated parameter", () => {
@@ -62,7 +79,8 @@ describe("bookable services", () => {
   });
 
   test("finds a bookable service, not an add-on or an unknown id", () => {
-    assert.equal(findBookableService(cut)?.service.id, cut);
+    const real = "womens-cut-and-style";
+    assert.equal(findBookableService(real)?.service.id, real);
     assert.equal(findBookableService("add-on-k18-to-any-services"), null);
     assert.equal(findBookableService("nope"), null);
   });
@@ -74,7 +92,7 @@ describe("resolveStep", () => {
   });
 
   test("sends an unknown or add-on service back to the list", () => {
-    for (const service of ["nope", "shampoo"]) {
+    for (const service of ["nope", "addon"]) {
       assert.deepEqual(resolveStep({ service }, context), {
         step: "service",
         notice: "unknownService",
@@ -159,8 +177,8 @@ describe("links and labels", () => {
   test("builds links with only the choices made", () => {
     assert.equal(bookingHref({}), "/booking");
     assert.equal(
-      bookingHref({ service: cut, date: "2027-01-05", time: "10:30" }),
-      `/booking?service=${cut}&date=2027-01-05&time=10%3A30`,
+      bookingHref({ service: "a-b", date: "2027-01-05", time: "10:30" }),
+      "/booking?service=a-b&date=2027-01-05&time=10%3A30",
     );
   });
 

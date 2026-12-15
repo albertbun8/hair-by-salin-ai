@@ -483,14 +483,14 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
 - Lesson for next time:
   - Test a migration on a throwaway Postgres (PGlite) before running it on the one shared database: the constraints were proven without risk, and `db:migrate` stayed a single command the developer asked for. Also, packages installed while trying an option must be removed or committed before review, or the docs and the lockfile disagree. No change to `CLAUDE.md` or `AGENTS.md`.
 
-## Step 33: availability logic (PR #29, 2026-12-15)
+## Step 33: availability logic (PR #29, 2026-12-14)
 
 - Agents used:
   - The main session wrote `src/data/booking.ts` (rules and sample durations), `getAvailableSlots()` in `src/lib/availability.ts` (Toronto time with `Intl`, no library) and its unit tests, run with Node's built-in runner (`npm run test`, added to CI, no new dependency). It also handled PR #28 before the step: the step 32 log, `db:generate` allowed and the shared database recorded, after the developer answered PR #27's questions.
   - `code-reviewer` on PR #28: nothing blocking; README did not say a preview writes to the production database; `npx drizzle-kit generate --config` could run any TypeScript config; the bare `npx drizzle-kit generate` form not allowed.
   - `code-reviewer` on PR #29: nothing blocking; Colour Correction would get the 3-hour colour slot instead of its 15-minute consultation; category keys not tied to real ids (a typo would silently make a category unbookable); tests built on Salin's hours and the sample rules, so step 28 would break them; PLAN.md step 33 still said "needs from Salin first"; the past-day test could not fail; nits on a comment, the inclusive window bound, the en-CA date format and the November ambiguous hour.
 - What the developer changed or decided:
-  - Buffer between clients: 2 hours for now (2026-12-14). Build on sample durations rather than wait for Salin, with add-ons and products not bookable alone, the last booking allowed to end at closing, a 30-minute step, 24 hours' notice and 60 days ahead (2026-12-15).
+  - Buffer between clients: 2 hours for now (2026-12-14). Build on sample durations rather than wait for Salin, with add-ons and products not bookable alone, the last booking allowed to end at closing, a 30-minute step, 24 hours' notice and 60 days ahead (2026-12-14).
   - Allowed `db:generate`, `npx drizzle-kit generate` and `npm run test` in `.claude/settings.json`; one database for previews and production is fine for now.
 - Review findings fixed / rejected:
   - PR #28. Fixed: README note on the shared database. Rejected: the `--config` risk (no wider than the `npm run build` permission); the bare `npx` form (a reviewer's suggestion is not enough to widen permissions; asked the developer in the PR).

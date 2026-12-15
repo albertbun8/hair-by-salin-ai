@@ -1,7 +1,7 @@
-import Link from "next/link";
 import PriceTag from "@/components/PriceTag";
 import ServiceName from "@/components/ServiceName";
-import { bookingPage, bookingRules } from "@/data/booking";
+import { bookingRules } from "@/data/booking";
+import { bookingPage } from "@/data/bookingPage";
 import { formatTime } from "@/data/hours";
 import { bookingHref, formatDay, type BookingStep } from "@/lib/bookingFlow";
 import { localTime } from "@/lib/availability";
@@ -25,7 +25,13 @@ export default function BookingSteps({ step }: { step: BookingStep }) {
 
   return (
     <>
-      <ol className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs tracking-[0.16em] uppercase">
+      {/* Two by two on phones, where four labels do not fit on one line. */}
+      <ol
+        className="mx-auto mt-8 grid w-fit grid-cols-2 gap-x-8 gap-y-3 text-xs tracking-[0.16em] uppercase sm:flex sm:gap-x-6"
+        // Preflight removes the markers, and Safari then stops calling it a list.
+        role="list"
+        aria-label={bookingPage.stepsLabel}
+      >
         {order.map((name, i) => (
           <li
             key={name}
@@ -38,6 +44,9 @@ export default function BookingSteps({ step }: { step: BookingStep }) {
           >
             <span className="lining-nums">{i + 1}.</span>{" "}
             {bookingPage.steps[name]}
+            {i < current && (
+              <span className="sr-only"> {bookingPage.stepDone}</span>
+            )}
           </li>
         ))}
       </ol>
@@ -95,13 +104,13 @@ function Choice({
         </dt>
         <dd className="mt-1">{value}</dd>
       </div>
-      <Link
+      <a
         href={href}
         className={`inline-flex min-h-11 items-center text-xs tracking-[0.16em] uppercase underline underline-offset-4 ${focusRing}`}
       >
         {bookingPage.change}
         <span className="sr-only"> {label.toLowerCase()}</span>
-      </Link>
+      </a>
     </div>
   );
 }

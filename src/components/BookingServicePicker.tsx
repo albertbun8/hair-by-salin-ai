@@ -1,8 +1,7 @@
-import Link from "next/link";
 import BookingNotice from "@/components/BookingNotice";
 import PriceTag from "@/components/PriceTag";
 import ServiceName from "@/components/ServiceName";
-import { bookingPage } from "@/data/booking";
+import { bookingPage } from "@/data/bookingPage";
 import {
   bookableCategories,
   bookingHref,
@@ -37,7 +36,7 @@ export default function BookingServicePicker({
           <ul className="mt-2 border-t border-line">
             {services.map((service) => (
               <li key={service.id} className="border-b border-line">
-                <Link
+                <a
                   href={bookingHref({ service: service.id })}
                   className={`flex min-h-14 items-baseline justify-between gap-4 py-3 hover:text-gold ${focusRing}`}
                 >
@@ -47,7 +46,7 @@ export default function BookingServicePicker({
                   <span className="shrink-0 text-sm whitespace-nowrap text-ink">
                     <PriceTag price={service.price} />
                   </span>
-                </Link>
+                </a>
               </li>
             ))}
           </ul>

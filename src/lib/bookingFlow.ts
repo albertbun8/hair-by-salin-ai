@@ -28,9 +28,11 @@ export type OpenDay = { date: string; slots: Date[] };
 
 export type BusyTimes = { bookings: TimeRange[]; blockedTimes: TimeRange[] };
 
-type Context = BusyTimes & {
+export type FlowContext = BusyTimes & {
   now: Date;
   daysPerPage: number;
+  /** Defaults to the real menu; tests pass their own services. */
+  findService?: (id: string) => BookableService | null;
   rules?: typeof bookingRules;
   hours?: OpeningHours[];
 };
@@ -119,7 +121,7 @@ export function openDays(
     now,
     rules = bookingRules,
     hours = openingHours,
-  }: Omit<Context, "daysPerPage">,
+  }: Omit<FlowContext, "daysPerPage" | "findService">,
 ): OpenDay[] {
   const today = localDate(now, rules.timeZone);
   const days: OpenDay[] = [];
@@ -141,10 +143,10 @@ export function openDays(
 
 export function resolveStep(
   params: BookingParams,
-  context: Context,
+  context: FlowContext,
 ): BookingStep {
   if (!params.service) return { step: "service" };
-  const service = findBookableService(params.service);
+  const service = (context.findService ?? findBookableService)(params.service);
   if (!service) return { step: "service", notice: "unknownService" };
 
   const days = openDays(service.durationMinutes, context);

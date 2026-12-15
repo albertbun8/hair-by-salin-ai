@@ -72,7 +72,7 @@ Decided by the developer on 2026-12-08 (was step 31): our site is the single cal
 - [ ] 37. Admin page for Salin: view, move and cancel bookings, block time (with authentication)
 - [ ] 37b. Reviews from the database instead of `src/data/reviews.ts` (developer, 2026-12-07: not hardcoded, set up with our own booking): a `reviews` table (with the Vagaro reviews imported word for word), a way for a client to leave one after a booking (link in the follow-up email), moderation in Salin's admin page (approve, hide, pick the featured one), the rating and count computed from the table. The carousel already shows every review it is given.
 - [ ] 38. Optional: Stripe deposits
-- [ ] 39. Go live: every "Book now" button (`site.bookingUrl`) points to `/booking`; Salin's upcoming appointments in Vagaro are moved into our database (the developer with Salin); Salin stops taking bookings on Vagaro; then `bookingUrl`, the last link to Vagaro, is removed, with `currentSiteUrl` (unused, kept as a source note until then).
+- [ ] 39. Go live: every "Book now" button (`site.bookingUrl`) points to `/booking`; Salin's upcoming appointments in Vagaro are moved into our database (the developer with Salin); Salin stops taking bookings on Vagaro; decide whether previews get their own database (they share production's since step 32, developer OK on 2026-12-14); then `bookingUrl`, the last link to Vagaro, is removed, with `currentSiteUrl` (unused, kept as a source note until then).
 
 # Phase 3: polish
 

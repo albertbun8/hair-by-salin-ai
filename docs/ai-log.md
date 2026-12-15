@@ -476,7 +476,7 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
 - What the developer changed or decided:
   - Chose Supabase + Drizzle (2026-12-11). Removed `@supabase/ssr` and `@supabase/supabase-js` (2026-12-13): not needed with Drizzle, reconsidered only if step 37 uses Supabase Auth.
   - Set `DATABASE_URL` in `.env.local` and Vercel (Production + Preview), then asked the agent to apply the migrations (2026-12-13). Kept reviews from the database in step 37b.
-  - Open in the PR, not yet answered: allowing `db:generate` in `.claude/settings.json`; one database shared by previews and production until step 39.
+  - Answered after the merge (2026-12-14): `db:generate` allowed in `.claude/settings.json`; one database shared by previews and production is fine for now.
 - Review findings fixed / rejected:
   - Fixed: `@supabase/*` removed, project ref removed, the buffer, blocked-times and returning-client gaps noted in `schema.ts` and PLAN.md step 35, the delete restriction noted for step 37.
   - Rejected: the `cancelled_at`/`status` CHECK (the booking code in step 35 sets both in one place; revisit then), a top-level throw in `drizzle.config.ts` (it would break `db:generate`, which needs no URL), installing `server-only` (Next aliases it; revisit if step 33's unit tests import `src/db`).

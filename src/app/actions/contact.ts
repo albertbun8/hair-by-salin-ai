@@ -1,6 +1,7 @@
 "use server";
 
 import { contact, type ContactField } from "@/data/contact";
+import { emailPattern, phonePattern, readField } from "@/lib/formFields";
 
 export type ContactState = {
   status: "idle" | "success" | "invalid" | "failed";
@@ -11,15 +12,8 @@ export type ContactState = {
 
 const { maxLength } = contact;
 
-// Same rules as the `pattern` attributes in ContactForm.
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const phonePattern = /^[0-9+()\-.\s]{7,}$/;
-
 function read(formData: FormData, field: string) {
-  const value = formData.get(field);
-  // Trim, and fold runs of spaces and line breaks in one-line fields.
-  if (typeof value !== "string") return "";
-  return field === "message" ? value.trim() : value.replace(/\s+/g, " ").trim();
+  return readField(formData, field, field === "message");
 }
 
 // Validates on the server (the browser checks the same rules first), then

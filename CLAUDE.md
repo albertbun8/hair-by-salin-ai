@@ -52,7 +52,7 @@ Notes from trying the agents (step 4):
   - the guard is a guard rail for agents, not a security boundary. Known gaps: `git pull <branch>` while on `main` (a push would still be blocked), deleting remote branches, `cd` into another repo. Branch protection on GitHub (active since step 6: PR required, `ci` green, no force push or deletion, admins included) is the real backstop.
   - tests: `npm run test:hooks`. Add a case there whenever the guard changes.
   - Claude Code reads hooks at session start; after changing them, open `/hooks` once or restart the session.
-- **Permissions:** allow lint, build, dev, format, `test` (developer, 2026-12-15), `test:hooks`, `screenshots`, `db:generate` and `npx drizzle-kit generate` (offline, no database access; developer, 2026-12-14; `db:migrate` still asks), Prettier, `git status/diff/log/switch/add/commit/push` (feature branches), `git fetch`, `git pull --ff-only`, `git branch -d` and `gh pr create/view`. Deny reading `.env*`, `gh pr merge` and force-push. Personal overrides go in `.claude/settings.local.json` (gitignored).
+- **Permissions:** allow lint, build, dev, format, `test` (developer, 2026-12-14), `test:hooks`, `screenshots`, `db:generate` and `npx drizzle-kit generate` (offline, no database access; developer, 2026-12-14; `db:migrate` still asks), Prettier, `git status/diff/log/switch/add/commit/push` (feature branches), `git fetch`, `git pull --ff-only`, `git branch -d` and `gh pr create/view`. Deny reading `.env*`, `gh pr merge` and force-push. Personal overrides go in `.claude/settings.local.json` (gitignored).
 
 ## AI log
 

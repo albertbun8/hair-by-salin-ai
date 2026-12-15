@@ -1,38 +1,13 @@
 import Image from "next/image";
-import { Fragment } from "react";
 import ArchFrame from "@/components/ArchFrame";
 import KeepOpenedInView from "@/components/KeepOpenedInView";
-import {
-  serviceCategories,
-  servicesSection,
-  type Price,
-} from "@/data/services";
+import PriceTag from "@/components/PriceTag";
+import ServiceName from "@/components/ServiceName";
+import { serviceCategories, servicesSection } from "@/data/services";
 import { site } from "@/data/site";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
-
-// Cormorant's "+" is small and sits low; Jost's matches the serif capitals.
-function ServiceName({ name }: { name: string }) {
-  return name.split("+").map((part, i) => (
-    <Fragment key={i}>
-      {i > 0 && <span className="font-sans font-light">+</span>}
-      {part}
-    </Fragment>
-  ));
-}
-
-function PriceTag({ price }: { price: Price }) {
-  const labels = servicesSection.priceLabels;
-  if (price === "consultation") return <>{labels.consultation}</>;
-  if (price === "complimentary") return <>{labels.complimentary}</>;
-  return (
-    <>
-      {price.startingAt && <span className="text-muted">{labels.from} </span>}
-      <span className="lining-nums">${price.amount}</span>
-    </>
-  );
-}
 
 export default function ServiceMenu() {
   return (

@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef } from "react";
 import { sendContact, type ContactState } from "@/app/actions/contact";
 import { contact, type ContactField } from "@/data/contact";
 import { site } from "@/data/site";
+import { emailInputPattern, phoneInputPattern } from "@/lib/formFields";
 
 const initialState: ContactState = { status: "idle" };
 
@@ -79,8 +80,8 @@ export default function ContactForm({ labelledBy }: { labelledBy: string }) {
       <div className="grid gap-6 sm:grid-cols-2">
         {field("firstName")}
         {field("lastName")}
-        {field("email", "email", String.raw`[^\s@]+@[^\s@]+\.[^\s@]+`)}
-        {field("phone", "tel", String.raw`[0-9+\(\)\-.\s]{7,}`)}
+        {field("email", "email", emailInputPattern)}
+        {field("phone", "tel", phoneInputPattern)}
       </div>
 
       <div>

@@ -482,3 +482,18 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - Rejected: the `cancelled_at`/`status` CHECK (the booking code in step 35 sets both in one place; revisit then), a top-level throw in `drizzle.config.ts` (it would break `db:generate`, which needs no URL), installing `server-only` (Next aliases it; revisit if step 33's unit tests import `src/db`).
 - Lesson for next time:
   - Test a migration on a throwaway Postgres (PGlite) before running it on the one shared database: the constraints were proven without risk, and `db:migrate` stayed a single command the developer asked for. Also, packages installed while trying an option must be removed or committed before review, or the docs and the lockfile disagree. No change to `CLAUDE.md` or `AGENTS.md`.
+
+## Step 33: availability logic (PR #29, 2026-12-15)
+
+- Agents used:
+  - The main session wrote `src/data/booking.ts` (rules and sample durations), `getAvailableSlots()` in `src/lib/availability.ts` (Toronto time with `Intl`, no library) and its unit tests, run with Node's built-in runner (`npm run test`, added to CI, no new dependency). It also handled PR #28 before the step: the step 32 log, `db:generate` allowed and the shared database recorded, after the developer answered PR #27's questions.
+  - `code-reviewer` on PR #28: nothing blocking; README did not say a preview writes to the production database; `npx drizzle-kit generate --config` could run any TypeScript config; the bare `npx drizzle-kit generate` form not allowed.
+  - `code-reviewer` on PR #29: nothing blocking; Colour Correction would get the 3-hour colour slot instead of its 15-minute consultation; category keys not tied to real ids (a typo would silently make a category unbookable); tests built on Salin's hours and the sample rules, so step 28 would break them; PLAN.md step 33 still said "needs from Salin first"; the past-day test could not fail; nits on a comment, the inclusive window bound, the en-CA date format and the November ambiguous hour.
+- What the developer changed or decided:
+  - Buffer between clients: 2 hours for now (2026-12-14). Build on sample durations rather than wait for Salin, with add-ons and products not bookable alone, the last booking allowed to end at closing, a 30-minute step, 24 hours' notice and 60 days ahead (2026-12-15).
+  - Allowed `db:generate`, `npx drizzle-kit generate` and `npm run test` in `.claude/settings.json`; one database for previews and production is fine for now.
+- Review findings fixed / rejected:
+  - PR #28. Fixed: README note on the shared database. Rejected: the `--config` risk (no wider than the `npm run build` permission); the bare `npx` form (a reviewer's suggestion is not enough to widen permissions; asked the developer in the PR).
+  - PR #29. Fixed: all findings. Colour Correction set to 15 minutes in `services.ts`; tests on their own fixtures plus one test of the defaults; a test that every category has a sample duration; PLAN.md reworded; the nits. The past-day finding turned out different: a mutation check showed no test can catch removing `daysAhead < 0`, since past slots also fail the notice check; the comment now calls it a shortcut. Rejected: none.
+- Lesson for next time:
+  - Break the code on purpose to check that a test can fail: here it showed a check was redundant, not untested. Also, tests should carry their own fixtures, not the `src/data/` values that later steps are meant to replace. No change to `CLAUDE.md` or `AGENTS.md`.

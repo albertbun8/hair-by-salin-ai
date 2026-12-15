@@ -21,13 +21,13 @@ A twin repo, written by hand, exists at `../salin_website` (GitHub: `albertbun8/
 2. **Plan.** State in a few lines what will change and why. If the step is ambiguous or needs content only Salin can give, stop and ask; do not guess.
 3. **Branch.** `git switch -c <type>/<short-name>` from an up-to-date `main`. Types: `feat`, `fix`, `chore`, `refactor`, `docs`, `test`.
 4. **Implement.** Keep the diff to the step. No drive-by refactors and no new dependency without saying why in the PR.
-5. **Verify.** Run what CI runs: `npm run format:check`, `npm run lint`, `npm run test:hooks` and `npm run build` must pass. For UI work, look at the page at 360px, 768px and 1280px, in light and dark mode.
+5. **Verify.** Run what CI runs: `npm run format:check`, `npm run lint`, `npm run test`, `npm run test:hooks` and `npm run build` must pass. For UI work, look at the page at 360px, 768px and 1280px, in light and dark mode.
 6. **Review.** Get an independent review of the diff (see the reviewer agent in `CLAUDE.md`), fix what holds up, and note what was rejected and why.
 7. **PR.** Small commits with typed messages (`feat: add site header`). Push the branch and open a PR using the template below (also in `.github/pull_request_template.md`). Never merge it.
 
 8. **After merge.** The step is ticked in `PLAN.md` and logged in `docs/ai-log.md`, as the first `docs:` commit of the next step's branch (Claude Code: `/step done`, then `/step <N>`).
 
-**CI and protection.** The `ci` workflow (`.github/workflows/ci.yml`) runs `format:check`, `lint`, `test:hooks` and `build` on every PR and on `main`. `main` is protected on GitHub, for admins too: changes only through a PR, the `ci` check green and the branch up to date with `main`, no force push, no deletion. If CI fails, fix it on the branch; never ask to lift the protection to get a change in.
+**CI and protection.** The `ci` workflow (`.github/workflows/ci.yml`) runs `format:check`, `lint`, `test`, `test:hooks` and `build` on every PR and on `main`. `main` is protected on GitHub, for admins too: changes only through a PR, the `ci` check green and the branch up to date with `main`, no force push, no deletion. If CI fails, fix it on the branch; never ask to lift the protection to get a change in.
 
 **Keep the docs current.** `AGENTS.md`, `CLAUDE.md`, `PLAN.md`, `README.md` and `docs/design.md` must always match reality. Whenever a decision, a convention, the plan, the design or the project status changes, update the affected files in the same PR (or in a `docs:` commit if no code changes). A step is not done while these files are stale.
 
@@ -78,6 +78,7 @@ PLAN.md step N: <title>
 - `npm run lint`: ESLint
 - `npm run format`: format everything with Prettier (from step 3, a hook also formats each edited file)
 - `npm run format:check`: check formatting without writing
+- `npm run test`: unit tests (`src/**/*.test.ts`) with Node's built-in runner, no extra dependency (Node runs the TypeScript directly)
 - `npm run test:hooks`: tests for the Claude Code guard hook (`.claude/hooks/`)
 - `npm run db:generate`: write a SQL migration in `drizzle/` from the changes in `src/db/schema.ts` (`npx drizzle-kit generate --custom --name <name>` for an empty one to fill by hand)
 - `npm run db:migrate`: apply the pending migrations to the database in `DATABASE_URL` (read from `.env.local`). It changes the one shared database (previews and production included): agents run it only when the developer asks.
@@ -123,6 +124,7 @@ PLAN.md step N: <title>
 
 - Components in `src/components/`, one file per component in PascalCase (`SiteHeader.tsx`).
 - Editable content (services, prices, hours, gallery captions, site info) lives in `src/data/*.ts`, never hardcoded in components.
+- Logic without UI (booking availability) goes in `src/lib/`, with its unit tests next to it (`availability.test.ts`). Files those tests load use relative imports with the `.ts` extension (`../data/hours.ts`, allowed by `allowImportingTsExtensions`), since Node does not resolve `@/` or extensionless paths; components keep `@/`.
 - Server components by default; `'use client'` only where state or events are needed (mobile menu, contact form, review carousel, the services accordion's scroll helper, the temporary theme button).
 - Images in `public/images/`, rendered with `next/image`.
 - Accessibility: 44px tap targets (`min-h-11`), visible focus (`focus-visible:outline-*`), `alt` on every image, an expanded state on the menu button (the mobile menu is a `<details>`, whose `<summary>` exposes it natively; a `<button>` needs `aria-expanded`), external links with `target="_blank" rel="noopener noreferrer"` plus an sr-only "(opens in a new tab)".
@@ -136,7 +138,7 @@ PLAN.md step N: <title>
 - **Source of truth for content (developer, 2026-12-05):** all data (services, prices, durations, reviews, hours, contact) comes from the current Vagaro site. What it showed on 2026-12-05, copied into `src/data/site.ts`: the intro paragraph, the tagline "Dedicated to Helping You Feel Your Best" and the line "Your journey to confidence, balance, and self-care starts here." On 2026-12-05 the services and reviews widget did not render for an automated browser. On 2026-12-06 Vagaro was back and a plain headless Chrome load worked: the full service menu (44 entries in 7 categories, prices, "Starting at" flags, descriptions) and the reviews were copied into `src/data/services.ts` and `src/data/reviews.ts`. That copy is the final data (developer, 2026-12-06): word for word, typos and the $0 products included; changes are made with Salin when the site is presented to her. Vagaro shows no durations, so `durationMinutes` stays `null`. The "About Me" page (https://mysite.vagaro.com/hairbysalin/about-me) gave the bio, the address and the hours, copied on 2026-12-06 into `src/data/about.ts`, `site.ts` and `hours.ts`; the bio keeps Vagaro's wording except the Canadian spelling "colour". Do not try to get around the site's bot protection.
 - Prices: `{ amount, startingAt }` (Vagaro's "Starting at" is shown as "from $X"), `"consultation"` for Colour Correction (Vagaro: $0 and a free 15-minute consultation) and `"complimentary"` for the Complimentary Consultation (developer, 2026-12-06).
 - Hours (Vagaro, 2026-12-06): Tuesday 10:00–19:00, Wednesday 9:00–17:00, Friday 9:00–18:00, Saturday 9:00–16:00, closed otherwise, in `src/data/hours.ts`. Live availability comes later with booking.
-- Everything still marked `// TODO: placeholder` in `src/data/` is sample data or unconfirmed (the hero headline in `src/data/hero.ts`). Do not render sample text in a way that reads as a real policy or price.
+- Everything still marked `// TODO: placeholder` in `src/data/` is sample data or unconfirmed (the hero headline in `src/data/hero.ts`; in `src/data/booking.ts`, the sample duration of each service category, the slot step, the minimum notice and the booking window, step 33). The buffer between clients, 2 hours, is the developer's choice for now (2026-12-14). Do not render sample text in a way that reads as a real policy or price.
 - Given or confirmed by the developer on 2026-12-05: phone (613) 863-6687, Instagram @hairbysalin. Confirmed on 2026-12-06: the announcement line "Kanata, Ontario · By appointment only".
 - Photos (developer, 2026-12-06: Salin's photos on Vagaro are to be used): 6 work photos in the gallery, a 7th in the Services arch and her portrait in the About arch, from the Vagaro home and "About Me" pages, resized and re-saved without metadata in `public/images/`. Alt text describes only what is visible (no technique named); no captions until Salin gives them. Her "HS / Hair by Salin" logo is on Vagaro too, kept for the favicon and Open Graph image in step 27.
 

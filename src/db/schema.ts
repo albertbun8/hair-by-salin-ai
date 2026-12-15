@@ -79,8 +79,9 @@ export const bookings = pgTable(
     // Also: no two confirmed bookings may overlap (bookings_no_overlap, an
     // EXCLUDE constraint Drizzle cannot express, added in a custom migration
     // in drizzle/). It does not cover the buffer between clients nor
-    // blocked_times: step 33 decides whether ends_at includes the buffer, and
-    // step 35 must check blocked times inside a locked transaction.
+    // blocked_times: ends_at is the real end (step 33 applies the buffer in
+    // src/lib/availability.ts), and step 35 must check both inside a locked
+    // transaction.
   ],
 ).enableRLS();
 

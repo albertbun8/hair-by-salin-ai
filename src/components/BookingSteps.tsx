@@ -3,7 +3,12 @@ import ServiceName from "@/components/ServiceName";
 import { bookingRules } from "@/data/booking";
 import { bookingPage } from "@/data/bookingPage";
 import { formatTime } from "@/data/hours";
-import { bookingHref, formatDay, type BookingStep } from "@/lib/bookingFlow";
+import {
+  bookingHref,
+  formatDay,
+  stepLinks,
+  type BookingStep,
+} from "@/lib/bookingFlow";
 import { localTime } from "@/lib/availability";
 
 const focusRing =
@@ -15,6 +20,7 @@ const order = ["service", "date", "time", "details"] as const;
 // with a link back to change it.
 export default function BookingSteps({ step }: { step: BookingStep }) {
   const current = order.indexOf(step.step);
+  const links = stepLinks(step);
   const service = step.step === "service" ? null : step.service;
   const date =
     step.step === "time" || step.step === "details" ? step.date : null;
@@ -27,28 +33,51 @@ export default function BookingSteps({ step }: { step: BookingStep }) {
     <>
       {/* Two by two on phones, where four labels do not fit on one line. */}
       <ol
-        className="mx-auto mt-8 grid w-fit grid-cols-2 gap-x-8 gap-y-3 text-xs tracking-[0.16em] uppercase sm:flex sm:gap-x-6"
+        className="mx-auto mt-8 grid w-fit grid-cols-2 gap-x-8 gap-y-1 text-xs tracking-[0.16em] uppercase sm:flex sm:gap-x-6"
         // Preflight removes the markers, and Safari then stops calling it a list.
         role="list"
         aria-label={bookingPage.stepsLabel}
       >
-        {order.map((name, i) => (
-          <li
-            key={name}
-            aria-current={i === current ? "step" : undefined}
-            className={
-              i === current
-                ? "w-fit border-b border-gold pb-1 text-ink"
-                : "w-fit pb-1 text-muted"
-            }
-          >
-            <span className="lining-nums">{i + 1}.</span>{" "}
-            {bookingPage.steps[name]}
-            {i < current && (
-              <span className="sr-only"> {bookingPage.stepDone}</span>
-            )}
-          </li>
-        ))}
+        {order.map((name, i) => {
+          // One span, so a flex parent keeps the space after the number.
+          const label = (
+            <span>
+              <span className="lining-nums">{i + 1}.</span>{" "}
+              {bookingPage.steps[name]}
+            </span>
+          );
+          const href = links[name];
+          return (
+            <li
+              key={name}
+              aria-current={i === current ? "step" : undefined}
+              className={
+                i === current
+                  ? "flex min-h-11 w-fit items-center"
+                  : "flex min-h-11 w-fit items-center text-muted"
+              }
+            >
+              {href ? (
+                // A step already passed: back to it (developer, 2026-12-14).
+                <a
+                  href={href}
+                  className={`inline-flex min-h-11 min-w-11 items-center text-ink underline decoration-line underline-offset-4 hover:decoration-gold ${focusRing}`}
+                >
+                  {label}
+                  <span className="sr-only"> {bookingPage.stepDone}</span>
+                </a>
+              ) : (
+                <span
+                  className={
+                    i === current ? "border-b border-gold pb-1 text-ink" : ""
+                  }
+                >
+                  {label}
+                </span>
+              )}
+            </li>
+          );
+        })}
       </ol>
 
       {service && (

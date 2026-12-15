@@ -12,6 +12,7 @@ import {
   formatDay,
   readParams,
   resolveStep,
+  stepLinks,
 } from "./bookingFlow.ts";
 
 // Own hours and rules, as in availability.test.ts. 2027-01-05 is a Tuesday
@@ -268,6 +269,41 @@ describe("calendar", () => {
   test("adds months across years", () => {
     assert.equal(addMonths("2026-12", 1), "2027-01");
     assert.equal(addMonths("2027-01", -1), "2026-12");
+  });
+});
+
+describe("stepLinks", () => {
+  const at = (params: Parameters<typeof resolveStep>[0]) =>
+    stepLinks(resolveStep(params, context));
+
+  test("links nothing on the first step", () => {
+    assert.deepEqual(at({}), {
+      service: null,
+      date: null,
+      time: null,
+      details: null,
+    });
+  });
+
+  test("links only the steps already passed, keeping earlier choices", () => {
+    assert.deepEqual(at({ service: cut }), {
+      service: "/booking",
+      date: null,
+      time: null,
+      details: null,
+    });
+    assert.deepEqual(at({ service: cut, date: "2027-01-05" }), {
+      service: "/booking",
+      date: "/booking?service=cut&month=2027-01",
+      time: null,
+      details: null,
+    });
+    assert.deepEqual(at({ service: cut, date: "2027-01-05", time: "10:30" }), {
+      service: "/booking",
+      date: "/booking?service=cut&month=2027-01",
+      time: "/booking?service=cut&date=2027-01-05",
+      details: null,
+    });
   });
 });
 

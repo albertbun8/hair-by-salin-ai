@@ -269,3 +269,26 @@ export function calendarWeeks(
   for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
   return weeks;
 }
+
+/**
+ * Links back to the steps already passed (step 34c), keeping the choices made
+ * before each one; `null` for the current step and the ones after it.
+ */
+export function stepLinks(
+  step: BookingStep,
+): Record<BookingStep["step"], string | null> {
+  const links: Record<BookingStep["step"], string | null> = {
+    service: null,
+    date: null,
+    time: null,
+    details: null,
+  };
+  if (step.step === "service") return links;
+  links.service = bookingHref({});
+  if (step.step === "date") return links;
+  const service = step.service.service.id;
+  links.date = bookingHref({ service, month: step.date.slice(0, 7) });
+  if (step.step === "time") return links;
+  links.time = bookingHref({ service, date: step.date });
+  return links;
+}

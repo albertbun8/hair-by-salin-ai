@@ -513,3 +513,17 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - Rejected: rate limiting the "Confirm booking" POST (read only, page hidden; planned with steps 35/36b); the header's 40px icon link (pre-existing, step 26); the accepted gold contrast.
 - Lesson for next time:
   - `next/link` between server-rendered steps of a flow drops focus and swallows status messages for screen readers; a plain `<a>` costs one page load and fixes both. Also, the machine runs on Toronto time while GitHub reports UTC: write the local date in docs. No change to `CLAUDE.md` or `AGENTS.md`.
+
+## Step 34b: calendar for the day step (PR #31, 2026-12-14)
+
+- Agents used:
+  - The main session replaced the list of 14 open days with a month calendar (`calendarWeeks()`, `addMonths()`, the month bounds in `resolveStep()`, a `<table>` in `BookingDayPicker`) and looked at the 360 light and 1280 dark shots itself before the reviews.
+  - `ui-checker`: ready, nothing to fix; keyboard order and focus checked, closed days never focused; noted 15 December greyed out (24-hour notice) and the holidays shown open.
+  - `code-reviewer`: one blocking bug, `month=2026-13` accepted across a year boundary and crashing the page; no test of "today" in Toronto vs UTC; the day's "Change" link lost the month; closed days at about 2.1:1; the weekday read twice in table mode; the 44.6px cells at 360.
+- What the developer changed or decided:
+  - Asked for the calendar after PR #30 merged (2026-12-14): weeks from Sunday, one month at a time, toggling between months. After PR #31 merged: the step indicator should link back to the steps already passed (step 34c).
+- Review findings fixed / rejected:
+  - Fixed: the invalid months (only 01–12 now, tested across December–February), a Toronto-today test, the "Change" link keeps the month, closed days in plain `text-muted`, a comment on the 360px cells.
+  - Rejected: the weekday read twice (harmless; the full date helps when tabbing outside table mode); from `ui-checker`, the 24-hour notice and holidays (intended; step 37).
+- Lesson for next time:
+  - Comparing "YYYY-MM" strings checks order, not validity: `2026-13` sorts between December and February. Validate the shape fully before comparing. Mutation checks confirmed both new tests fail on the old code. No change to `CLAUDE.md` or `AGENTS.md`.

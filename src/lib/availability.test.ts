@@ -1,11 +1,35 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { bookingRules, getServiceDuration } from "../data/booking.ts";
+import {
+  bookingRules,
+  getServiceDuration,
+  sampleCategoryDurations,
+} from "../data/booking.ts";
+import { openingHours, type OpeningHours } from "../data/hours.ts";
+import { serviceCategories } from "../data/services.ts";
 import { getAvailableSlots, type SlotQuery } from "./availability.ts";
 
 // Dates chosen in 2027: Tuesday 5 January is in standard time (UTC-5), the
 // clocks go forward on Sunday 14 March and back on Sunday 7 November.
-// Hours (hours.ts): Tuesday 10:00-19:00, Saturday 9:00-16:00, closed Monday.
+// The tests use their own hours and rules, so changing Salin's hours or the
+// sample rules in src/data/ does not break them.
+
+const hours: OpeningHours[] = [
+  { dayOfWeek: "Monday", hours: null },
+  { dayOfWeek: "Tuesday", hours: { from: "10:00", to: "19:00" } },
+  { dayOfWeek: "Wednesday", hours: { from: "09:00", to: "17:00" } },
+  { dayOfWeek: "Thursday", hours: null },
+  { dayOfWeek: "Friday", hours: { from: "09:00", to: "18:00" } },
+  { dayOfWeek: "Saturday", hours: { from: "09:00", to: "16:00" } },
+  { dayOfWeek: "Sunday", hours: null },
+];
+const rules = {
+  timeZone: "America/Toronto",
+  bufferMinutes: 120,
+  slotStepMinutes: 30,
+  minNoticeHours: 24,
+  maxDaysAhead: 60,
+};
 
 const at = (iso: string) => new Date(iso);
 const range = (from: string, to: string) => ({
@@ -20,6 +44,8 @@ function slots(query: Partial<SlotQuery> & { date: string }) {
     bookings: [],
     blockedTimes: [],
     now: at("2027-01-01T12:00:00Z"),
+    rules,
+    hours,
     ...query,
   });
 }
@@ -91,7 +117,10 @@ describe("getAvailableSlots", () => {
   });
 
   test("offers nothing in the past or beyond the booking window", () => {
-    assert.deepEqual(slots({ date: "2026-12-29" }), []);
+    // Even with no notice, yesterday (a Tuesday) offers nothing.
+    const noNotice = { ...rules, minNoticeHours: 0 };
+    const now = at("2027-01-06T12:00:00Z");
+    assert.deepEqual(slots({ date: "2027-01-05", now, rules: noNotice }), []);
     // 60 days after 1 January is Tuesday 2 March; 3 March is one too many.
     assert.ok(slots({ date: "2027-03-02" }).length > 0);
     assert.deepEqual(slots({ date: "2027-03-03" }), []);
@@ -99,7 +128,7 @@ describe("getAvailableSlots", () => {
 
   test("counts the window in local days, not UTC days", () => {
     // 21:00 on 1 January in Toronto is already 2 January in UTC: 3 March
-    // is 61 local days ahead (closed), though only 60 UTC days.
+    // is 61 local days ahead (outside the window), though only 60 UTC days.
     const now = at("2027-01-02T02:00:00Z");
     assert.deepEqual(slots({ date: "2027-03-03", now }), []);
   });
@@ -143,9 +172,23 @@ describe("getAvailableSlots", () => {
   test("uses the rules it is given", () => {
     const result = slots({
       date: "2027-01-05",
-      rules: { ...bookingRules, slotStepMinutes: 60 },
+      rules: { ...rules, slotStepMinutes: 60 },
     });
     assert.equal(result.length, 9);
+  });
+
+  test("uses Salin's hours and the booking rules by default", () => {
+    const query = {
+      date: "2027-01-05",
+      durationMinutes: 60,
+      bookings: [],
+      blockedTimes: [],
+      now: at("2027-01-01T12:00:00Z"),
+    };
+    assert.deepEqual(
+      getAvailableSlots(query),
+      getAvailableSlots({ ...query, rules: bookingRules, hours: openingHours }),
+    );
   });
 
   test("rejects a malformed date or duration", () => {
@@ -159,9 +202,27 @@ describe("getAvailableSlots", () => {
 });
 
 describe("getServiceDuration", () => {
-  test("uses the sample duration of the service's category", () => {
-    assert.equal(getServiceDuration("womens-cut-and-style"), 60);
-    assert.equal(getServiceDuration("complimentary-consultation"), 15);
+  test("has a sample duration entry for every category, and no other", () => {
+    assert.deepEqual(
+      Object.keys(sampleCategoryDurations).sort(),
+      serviceCategories.map((c) => c.id).sort(),
+    );
+  });
+
+  test("uses the service's own duration, else its category's", () => {
+    for (const category of serviceCategories) {
+      for (const service of category.services) {
+        assert.equal(
+          getServiceDuration(service.id),
+          service.durationMinutes ?? sampleCategoryDurations[category.id],
+          service.id,
+        );
+      }
+    }
+  });
+
+  test("books Colour Correction as its 15-minute consultation", () => {
+    assert.equal(getServiceDuration("colour-correction"), 15);
   });
 
   test("returns null for add-ons, products and unknown ids", () => {

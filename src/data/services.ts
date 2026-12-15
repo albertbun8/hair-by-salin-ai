@@ -2,7 +2,9 @@
 // https://mysite.vagaro.com/hairbysalin/services. This is the source of truth
 // (developer, 2026-12-06): names, prices and descriptions are word for word,
 // including Vagaro's typos and odd descriptions; changes happen with Salin.
-// Vagaro does not show durations, so they stay null.
+// Vagaro does not show durations, so they stay null (sample ones by category
+// in booking.ts), except Colour Correction: its booking is Vagaro's free
+// 15-minute consultation.
 
 export type Price =
   /** In CAD. `startingAt` is Vagaro's "Starting at" (show "from $X"). */
@@ -190,7 +192,7 @@ export const serviceCategories: ServiceCategory[] = [
         description: "Need to book for a 15 min free consultation.",
         // Vagaro: "Starting at $0.00" with a free 15-minute consultation.
         price: "consultation",
-        durationMinutes: null,
+        durationMinutes: 15,
       },
       {
         id: "colour-and-partial-highlight-style",

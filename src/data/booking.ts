@@ -16,7 +16,10 @@ export const bookingRules = {
   slotStepMinutes: 30,
   /** TODO: placeholder. No booking that starts sooner than this. */
   minNoticeHours: 24,
-  /** TODO: placeholder. No booking further ahead than this many days. */
+  /**
+   * TODO: placeholder. Last bookable day, counted from today in local days:
+   * up to and including day N (today is day 0).
+   */
   maxDaysAhead: 60,
 };
 

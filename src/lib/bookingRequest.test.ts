@@ -26,7 +26,6 @@ const context: FlowContext = {
   bookings: [],
   blockedTimes: [],
   now: new Date("2027-01-01T12:00:00Z"),
-  daysPerPage: 14,
   rules: {
     timeZone: "America/Toronto",
     bufferMinutes: 120,

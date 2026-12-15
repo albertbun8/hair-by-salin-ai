@@ -70,7 +70,10 @@ export default function BookingSteps({ step }: { step: BookingStep }) {
           {date && (
             <Choice
               label={bookingPage.steps.date}
-              href={bookingHref({ service: service.service.id })}
+              href={bookingHref({
+                service: service.service.id,
+                month: date.slice(0, 7),
+              })}
               value={formatDay(date)}
             />
           )}

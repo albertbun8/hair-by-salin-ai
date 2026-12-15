@@ -5,8 +5,6 @@
 export const bookingPage = {
   title: "Book an appointment",
   eyebrow: "Online booking",
-  /** Open days shown at a time (developer, 2026-12-14). */
-  daysPerPage: 14,
   steps: {
     service: "Service",
     date: "Day",
@@ -20,14 +18,16 @@ export const bookingPage = {
     details: "Your details",
   },
   change: "Change",
-  /** Name of the navigation between pages of days. */
-  moreDays: "More days",
+  /** Name of the navigation between months. */
+  months: "Months",
   /** Name of the step indicator. */
   stepsLabel: "Booking steps",
   /** Read after a step already done. */
   stepDone: "(done)",
-  earlierDays: "Earlier days",
-  laterDays: "Later days",
+  previousMonth: "Previous month",
+  nextMonth: "Next month",
+  /** Read after a day of the calendar that cannot be booked. */
+  dayClosed: "not available",
   notices: {
     unknownService:
       "That service cannot be booked online. Please choose one below.",

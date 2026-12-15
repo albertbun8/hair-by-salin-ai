@@ -1,6 +1,5 @@
 "use server";
 
-import { bookingPage } from "@/data/bookingPage";
 import { getBusyTimes } from "@/lib/bookingQueries";
 import { checkBookingRequest, type BookingState } from "@/lib/bookingRequest";
 
@@ -17,7 +16,6 @@ export async function requestBooking(
     return {
       ...(await getBusyTimes(now)),
       now,
-      daysPerPage: bookingPage.daysPerPage,
     };
   });
 }

@@ -497,3 +497,19 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - PR #29. Fixed: all findings. Colour Correction set to 15 minutes in `services.ts`; tests on their own fixtures plus one test of the defaults; a test that every category has a sample duration; PLAN.md reworded; the nits. The past-day finding turned out different: a mutation check showed no test can catch removing `daysAhead < 0`, since past slots also fail the notice check; the comment now calls it a shortcut. Rejected: none.
 - Lesson for next time:
   - Break the code on purpose to check that a test can fail: here it showed a check was redundant, not untested. Also, tests should carry their own fixtures, not the `src/data/` values that later steps are meant to replace. No change to `CLAUDE.md` or `AGENTS.md`.
+
+## Step 34: booking flow on /booking (PR #30, 2026-12-14)
+
+- Agents used:
+  - `nextjs-docs`: `searchParams` is a Promise and makes the page dynamic (no `connection()` needed, Cache Components off), `PageProps<"/booking">`, `robots` metadata for noindex, `redirect`/`notFound` caveats.
+  - The main session built the flow: one step per URL rendered on the server, `resolveStep()` (pure, tested), a read-only query of busy times, and a "Confirm booking" Server Action that validates and re-checks but saves nothing. It walked the steps on a local production server against the real database (read only) and submitted the form with JavaScript on and off.
+  - `ui-checker`, twice: the step indicator left "4. Your details" alone on a second line at 360; then its underline was wider than the label; a 40px-wide icon link in the header at 360; keyboard focus checked through step 4.
+  - `code-reviewer`: 11 findings, nothing blocking. Tests depended on the sample durations; the Server Action had no test; the client form pulled `services.ts` into the browser; client navigations left focus on `<body>`; the step list lost its list role in Safari, and the day pager shared the heading's name; an unknown service read the database; the "just taken" wording; no rate limit; a README typo; dates written in UTC.
+- What the developer changed or decided:
+  - Before the build (2026-12-14): a URL-driven flow that works without JavaScript, "Confirm booking" saving nothing until step 35, the cancellation policy shown as a labelled sample, 14 open days at a time.
+  - After the PR opened: Salin will enter and edit her own availability in an admin mode, holidays included (PLAN.md step 37), so no holiday list in code. After the merge: the day step should be a calendar, easier to read by weekday (step 34b).
+- Review findings fixed / rejected:
+  - Fixed: both `ui-checker` layout findings; every `code-reviewer` finding except one. Notably the services are injected into `resolveStep` for tests, the Server Action's logic moved to `checkBookingRequest()` with tests, page text moved to an import-free `bookingPage.ts`, and links between steps became plain `<a>` (full page load).
+  - Rejected: rate limiting the "Confirm booking" POST (read only, page hidden; planned with steps 35/36b); the header's 40px icon link (pre-existing, step 26); the accepted gold contrast.
+- Lesson for next time:
+  - `next/link` between server-rendered steps of a flow drops focus and swallows status messages for screen readers; a plain `<a>` costs one page load and fixes both. Also, the machine runs on Toronto time while GitHub reports UTC: write the local date in docs. No change to `CLAUDE.md` or `AGENTS.md`.

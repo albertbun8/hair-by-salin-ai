@@ -63,7 +63,6 @@ export default async function BookingPage(props: PageProps<"/booking">) {
     step = resolveStep(params, {
       ...busy,
       now,
-      daysPerPage: bookingPage.daysPerPage,
     });
   }
 

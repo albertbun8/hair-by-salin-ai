@@ -15,7 +15,8 @@ import {
 } from "./availability.ts";
 
 // Which step of the booking flow on /booking to show, from the URL
-// (PLAN.md step 34): ?service=<id>&date=<YYYY-MM-DD>&time=<HH:MM>&page=<n>.
+// (PLAN.md steps 34, 34b): ?service=<id>&month=<YYYY-MM>&date=<YYYY-MM-DD>
+// &time=<HH:MM>.
 // Pure, so it is unit tested; the page reads the database and renders.
 
 export type BookableService = {
@@ -26,11 +27,12 @@ export type BookableService = {
 
 export type OpenDay = { date: string; slots: Date[] };
 
+export type CalendarDay = { date: string; open: boolean };
+
 export type BusyTimes = { bookings: TimeRange[]; blockedTimes: TimeRange[] };
 
 export type FlowContext = BusyTimes & {
   now: Date;
-  daysPerPage: number;
   /** Defaults to the real menu; tests pass their own services. */
   findService?: (id: string) => BookableService | null;
   rules?: typeof bookingRules;
@@ -42,9 +44,14 @@ export type BookingStep =
   | {
       step: "date";
       service: BookableService;
-      days: OpenDay[];
-      page: number;
-      pageCount: number;
+      /** "YYYY-MM" shown, and the months before and after it, if any. */
+      month: string;
+      previousMonth: string | null;
+      nextMonth: string | null;
+      /** Weeks from Sunday; `null` pads the days outside the month. */
+      weeks: (CalendarDay | null)[][];
+      /** Whether any day of the booking window is open. */
+      anyOpen: boolean;
       notice?: "dateUnavailable";
     }
   | {
@@ -66,7 +73,7 @@ export type BookingParams = {
   service?: string;
   date?: string;
   time?: string;
-  page?: string;
+  month?: string;
 };
 
 /** The first value of each parameter we use; repeated ones are ignored. */
@@ -81,7 +88,7 @@ export function readParams(
     service: first("service"),
     date: first("date"),
     time: first("time"),
-    page: first("page"),
+    month: first("month"),
   };
 }
 
@@ -121,7 +128,7 @@ export function openDays(
     now,
     rules = bookingRules,
     hours = openingHours,
-  }: Omit<FlowContext, "daysPerPage" | "findService">,
+  }: Omit<FlowContext, "findService">,
 ): OpenDay[] {
   const today = localDate(now, rules.timeZone);
   const days: OpenDay[] = [];
@@ -149,31 +156,39 @@ export function resolveStep(
   const service = (context.findService ?? findBookableService)(params.service);
   if (!service) return { step: "service", notice: "unknownService" };
 
+  const rules = context.rules ?? bookingRules;
   const days = openDays(service.durationMinutes, context);
-  const pageCount = Math.max(1, Math.ceil(days.length / context.daysPerPage));
-  const datePage = (page: number, notice?: "dateUnavailable") => ({
-    step: "date" as const,
-    service,
-    days: days.slice(
-      (page - 1) * context.daysPerPage,
-      page * context.daysPerPage,
-    ),
-    page,
-    pageCount,
-    notice,
-  });
+  // Months the booking window touches, from today's to its last day's.
+  const today = localDate(context.now, rules.timeZone);
+  const firstMonth = today.slice(0, 7);
+  const lastMonth = addDays(today, rules.maxDaysAhead).slice(0, 7);
+  const calendar = (month?: string, notice?: "dateUnavailable") => {
+    const valid =
+      month !== undefined &&
+      /^\d{4}-\d{2}$/.test(month) &&
+      month >= firstMonth &&
+      month <= lastMonth;
+    // By default, the month of the first open day.
+    const shown = valid ? month : (days[0]?.date.slice(0, 7) ?? firstMonth);
+    return {
+      step: "date" as const,
+      service,
+      month: shown,
+      previousMonth: shown > firstMonth ? addMonths(shown, -1) : null,
+      nextMonth: shown < lastMonth ? addMonths(shown, 1) : null,
+      weeks: calendarWeeks(shown, new Set(days.map((d) => d.date))),
+      anyOpen: days.length > 0,
+      notice,
+    };
+  };
 
-  if (!params.date) {
-    const page = Number(params.page);
-    const valid = Number.isInteger(page) && page >= 1 && page <= pageCount;
-    return datePage(valid ? page : 1);
-  }
+  if (!params.date) return calendar(params.month);
   const day = isDate(params.date)
     ? days.find((d) => d.date === params.date)
     : undefined;
-  if (!day) return datePage(1, "dateUnavailable");
+  if (!day) return calendar(undefined, "dateUnavailable");
 
-  const timeZone = (context.rules ?? bookingRules).timeZone;
+  const timeZone = rules.timeZone;
   if (!params.time) {
     return { step: "time", service, date: day.date, slots: day.slots };
   }
@@ -201,7 +216,7 @@ export function resolveStep(
 /** Link to a step of /booking with these choices. */
 export function bookingHref(params: BookingParams): string {
   const query = new URLSearchParams();
-  for (const key of ["service", "date", "time", "page"] as const) {
+  for (const key of ["service", "month", "date", "time"] as const) {
     const value = params[key];
     if (value) query.set(key, value);
   }
@@ -223,4 +238,33 @@ export function formatDay(
     ...options,
     timeZone: "UTC",
   }).format(new Date(`${date}T12:00:00Z`));
+}
+
+/** "YYYY-MM" `months` months after `month` (before, if negative). */
+export function addMonths(month: string, months: number): string {
+  const [year, m] = month.split("-").map(Number);
+  const date = new Date(Date.UTC(year, m - 1 + months, 1));
+  return date.toISOString().slice(0, 7);
+}
+
+/**
+ * The days of a "YYYY-MM" month in weeks from Sunday (developer, 2026-12-14),
+ * padded with `null` before the 1st and after the last day.
+ */
+export function calendarWeeks(
+  month: string,
+  openDates: Set<string>,
+): (CalendarDay | null)[][] {
+  const [year, m] = month.split("-").map(Number);
+  const firstWeekday = new Date(Date.UTC(year, m - 1, 1)).getUTCDay();
+  const length = new Date(Date.UTC(year, m, 0)).getUTCDate();
+  const cells: (CalendarDay | null)[] = Array(firstWeekday).fill(null);
+  for (let day = 1; day <= length; day++) {
+    const date = `${month}-${String(day).padStart(2, "0")}`;
+    cells.push({ date, open: openDates.has(date) });
+  }
+  while (cells.length % 7 !== 0) cells.push(null);
+  const weeks: (CalendarDay | null)[][] = [];
+  for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+  return weeks;
 }

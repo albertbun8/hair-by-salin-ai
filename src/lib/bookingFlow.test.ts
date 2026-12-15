@@ -7,6 +7,8 @@ import {
   bookingHref,
   type BookableService,
   findBookableService,
+  addMonths,
+  calendarWeeks,
   formatDay,
   readParams,
   resolveStep,
@@ -51,7 +53,6 @@ const context = {
   bookings: [],
   blockedTimes: [],
   now: new Date("2027-01-01T12:00:00Z"),
-  daysPerPage: 4,
   rules,
   hours,
 };
@@ -62,7 +63,7 @@ describe("readParams", () => {
       service: cut,
       date: "2027-01-05",
       time: undefined,
-      page: undefined,
+      month: undefined,
     });
   });
 });
@@ -100,31 +101,74 @@ describe("resolveStep", () => {
     }
   });
 
-  test("lists the open days a page at a time", () => {
+  test("shows the month of the first open day, open days marked", () => {
     // Open Tuesdays and Saturdays from 2 January (24 hours' notice) to
     // 21 January: 2, 5, 9, 12, 16, 19.
-    const first = resolveStep({ service: cut }, context);
-    assert.equal(first.step, "date");
-    if (first.step !== "date") return;
-    assert.deepEqual(
-      first.days.map((d) => d.date),
-      ["2027-01-02", "2027-01-05", "2027-01-09", "2027-01-12"],
-    );
-    assert.equal(first.pageCount, 2);
+    const step = resolveStep({ service: cut }, context);
+    assert.ok(step.step === "date");
+    assert.equal(step.month, "2027-01");
+    assert.equal(step.anyOpen, true);
+    const open = step.weeks
+      .flat()
+      .filter((d) => d?.open)
+      .map((d) => d?.date);
+    assert.deepEqual(open, [
+      "2027-01-02",
+      "2027-01-05",
+      "2027-01-09",
+      "2027-01-12",
+      "2027-01-16",
+      "2027-01-19",
+    ]);
+    // The window stays in January: no other month to go to.
+    assert.equal(step.previousMonth, null);
+    assert.equal(step.nextMonth, null);
+  });
 
-    const second = resolveStep({ service: cut, page: "2" }, context);
-    assert.ok(second.step === "date");
+  test("moves between the months the window touches", () => {
+    const longer = { ...context, rules: { ...rules, maxDaysAhead: 40 } };
+    const january = resolveStep({ service: cut }, longer);
+    assert.ok(january.step === "date");
+    assert.equal(january.nextMonth, "2027-02");
+    const february = resolveStep({ service: cut, month: "2027-02" }, longer);
+    assert.ok(february.step === "date");
+    assert.equal(february.month, "2027-02");
+    assert.equal(february.previousMonth, "2027-01");
+    assert.equal(february.nextMonth, null);
+    // 10 February is the last day of the window: the 13th is not open.
+    const open = february.weeks.flat().filter((d) => d?.open);
     assert.deepEqual(
-      second.days.map((d) => d.date),
-      ["2027-01-16", "2027-01-19"],
+      open.map((d) => d?.date),
+      ["2027-02-02", "2027-02-06", "2027-02-09"],
     );
   });
 
-  test("falls back to the first page for a bad page number", () => {
-    for (const page of ["0", "3", "1.5", "abc"]) {
-      const step = resolveStep({ service: cut, page }, context);
-      assert.ok(step.step === "date" && step.page === 1, page);
+  test("starts on the first open day's month when today's has none", () => {
+    // Wednesday 30 December: no Tuesday or Saturday left in December, so
+    // the first open day is Saturday 2 January.
+    const step = resolveStep(
+      { service: cut },
+      { ...context, now: new Date("2026-12-30T12:00:00Z") },
+    );
+    assert.ok(step.step === "date");
+    assert.equal(step.month, "2027-01");
+    assert.equal(step.previousMonth, "2026-12");
+  });
+
+  test("ignores a month outside the window or malformed", () => {
+    for (const month of ["2026-12", "2027-02", "2027-1", "abc", "2027-13"]) {
+      const step = resolveStep({ service: cut, month }, context);
+      assert.ok(step.step === "date" && step.month === "2027-01", month);
     }
+  });
+
+  test("says when no day is open", () => {
+    const step = resolveStep(
+      { service: cut },
+      { ...context, hours: [{ dayOfWeek: "Monday", hours: null }] },
+    );
+    assert.ok(step.step === "date");
+    assert.equal(step.anyOpen, false);
   });
 
   test("sends a closed, past, far or malformed day back to the days", () => {
@@ -170,6 +214,34 @@ describe("resolveStep", () => {
       assert.ok(step.step === "time", time);
       assert.equal(step.notice, "timeUnavailable");
     }
+  });
+});
+
+describe("calendar", () => {
+  test("lays a month out in weeks from Sunday", () => {
+    // January 2027 starts on a Friday and has 31 days.
+    const weeks = calendarWeeks("2027-01", new Set(["2027-01-05"]));
+    assert.equal(weeks.length, 6);
+    assert.ok(weeks.every((w) => w.length === 7));
+    assert.deepEqual(weeks[0].slice(0, 5), [null, null, null, null, null]);
+    assert.deepEqual(weeks[0][5], { date: "2027-01-01", open: false });
+    assert.deepEqual(weeks[1][2], { date: "2027-01-05", open: true });
+    assert.deepEqual(weeks[5][0], { date: "2027-01-31", open: false });
+    assert.equal(weeks[5][1], null);
+  });
+
+  test("starts a month that begins on Sunday in the first column", () => {
+    // August 2027 starts on a Sunday; February 2027 has 28 days.
+    assert.equal(calendarWeeks("2027-08", new Set())[0][0]?.date, "2027-08-01");
+    assert.equal(
+      calendarWeeks("2027-02", new Set()).flat().filter(Boolean).length,
+      28,
+    );
+  });
+
+  test("adds months across years", () => {
+    assert.equal(addMonths("2026-12", 1), "2027-01");
+    assert.equal(addMonths("2027-01", -1), "2026-12");
   });
 });
 

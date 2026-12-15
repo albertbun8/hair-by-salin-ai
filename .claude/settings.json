@@ -10,6 +10,8 @@
       "Bash(npm run test:hooks)",
       "Bash(npm run screenshots)",
       "Bash(npm run screenshots *)",
+      "Bash(npm run db:generate)",
+      "Bash(npx drizzle-kit generate *)",
       "Bash(npx prettier *)",
       "Bash(git status *)",
       "Bash(git diff *)",

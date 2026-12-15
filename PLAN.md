@@ -63,8 +63,8 @@ Dropped by the developer on 2026-12-08: we build our own booking system instead 
 
 Decided by the developer on 2026-12-08 (was step 31): our site is the single calendar, Salin leaves Vagaro; no deposit for now (Stripe stays optional, step 38); the cancellation policy is sample text marked `// TODO: placeholder` until Salin gives hers (shown in the booking flow, step 34).
 
-- [ ] 32. Database: Postgres on Supabase with Drizzle (developer, 2026-12-11), schema for clients, bookings and blocked times (services and working hours stay in `src/data/`; a booking keeps the service's id, name and price), overlap of confirmed bookings refused by the database, row level security on with no policy, migrations committed in `drizzle/` and applied once the developer has set `DATABASE_URL`
-- [ ] 33. Availability logic, with unit tests: working hours (`hours.ts`), service durations, buffers, blocked days. **Needs from Salin first:** the duration of each service and the buffer between clients (Vagaro shows no durations, so `durationMinutes` is `null` for all 44 services).
+- [x] 32. Database: Postgres on Supabase with Drizzle (developer, 2026-12-11), schema for clients, bookings and blocked times (services and working hours stay in `src/data/`; a booking keeps the service's id, name and price), overlap of confirmed bookings refused by the database, row level security on with no policy, migrations committed in `drizzle/` and applied once the developer has set `DATABASE_URL`
+- [ ] 33. Availability logic, with unit tests: working hours (`hours.ts`), service durations, buffers, blocked days. Buffer between clients: 2 hours for now (developer, 2026-12-14; adjusted later with Salin). **Needs from Salin first:** the duration of each service (Vagaro shows no durations, so `durationMinutes` is `null` for all 44 services).
 - [ ] 34. Multi-step booking flow on `/booking`: service → date and time → contact details → confirmation
 - [ ] 35. Server side: route handlers or server actions, validation, prevent double booking (test it). The database already refuses overlapping confirmed bookings (step 32); the buffer and blocked times are checked in a locked transaction (unless step 33 folds the buffer into `ends_at`), and a returning client is found by email, case ignored
 - [ ] 36. Confirmation and reminder emails (Resend or similar)
@@ -72,7 +72,7 @@ Decided by the developer on 2026-12-08 (was step 31): our site is the single cal
 - [ ] 37. Admin page for Salin: view, move and cancel bookings, block time (with authentication)
 - [ ] 37b. Reviews from the database instead of `src/data/reviews.ts` (developer, 2026-12-07: not hardcoded, set up with our own booking): a `reviews` table (with the Vagaro reviews imported word for word), a way for a client to leave one after a booking (link in the follow-up email), moderation in Salin's admin page (approve, hide, pick the featured one), the rating and count computed from the table. The carousel already shows every review it is given.
 - [ ] 38. Optional: Stripe deposits
-- [ ] 39. Go live: every "Book now" button (`site.bookingUrl`) points to `/booking`; Salin's upcoming appointments in Vagaro are moved into our database (the developer with Salin); Salin stops taking bookings on Vagaro; then `bookingUrl`, the last link to Vagaro, is removed, with `currentSiteUrl` (unused, kept as a source note until then).
+- [ ] 39. Go live: every "Book now" button (`site.bookingUrl`) points to `/booking`; Salin's upcoming appointments in Vagaro are moved into our database (the developer with Salin); Salin stops taking bookings on Vagaro; decide whether previews get their own database (they share production's since step 32, developer OK on 2026-12-14); then `bookingUrl`, the last link to Vagaro, is removed, with `currentSiteUrl` (unused, kept as a source note until then).
 
 # Phase 3: polish
 

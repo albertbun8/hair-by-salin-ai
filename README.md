@@ -30,4 +30,4 @@ Phase 0 (setup) done: scaffold, Claude Code hooks and permissions, subagents, `/
 
 ## Deploys
 
-Live site: https://hairbysalin.vercel.app (custom domain later). Vercel builds every pull request as a preview deploy, with its URL posted on the PR, and every merge into `main` to production. The contact form needs `FORMSPREE_ENDPOINT` in the Vercel project's environment variables too, ticked for Production and Preview (a preview's form sends real messages); after changing a variable, redeploy. `DATABASE_URL` is set there the same way.
+Live site: https://hairbysalin.vercel.app (custom domain later). Vercel builds every pull request as a preview deploy, with its URL posted on the PR, and every merge into `main` to production. The contact form needs `FORMSPREE_ENDPOINT` in the Vercel project's environment variables too, ticked for Production and Preview (a preview's form sends real messages); after changing a variable, redeploy. `DATABASE_URL` is set there the same way; previews and production share one database for now, so a preview writes to the production database.

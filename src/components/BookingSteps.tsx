@@ -38,8 +38,8 @@ export default function BookingSteps({ step }: { step: BookingStep }) {
             aria-current={i === current ? "step" : undefined}
             className={
               i === current
-                ? "border-b border-gold pb-1 text-ink"
-                : "pb-1 text-muted"
+                ? "w-fit border-b border-gold pb-1 text-ink"
+                : "w-fit pb-1 text-muted"
             }
           >
             <span className="lining-nums">{i + 1}.</span>{" "}

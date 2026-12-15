@@ -106,7 +106,7 @@ function parseDate(date: string): CalendarDay {
 }
 
 /** "YYYY-MM-DD" of an instant, in the given time zone. */
-function localDate(instant: Date, timeZone: string): string {
+export function localDate(instant: Date, timeZone: string): string {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone,
     year: "numeric",
@@ -115,6 +115,34 @@ function localDate(instant: Date, timeZone: string): string {
   }).formatToParts(instant);
   const get = (type: string) => parts.find((p) => p.type === type)?.value;
   return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
+/** 24-hour "HH:MM" of an instant, in the given time zone. */
+export function localTime(instant: Date, timeZone: string): string {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    hourCycle: "h23",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).formatToParts(instant);
+  const get = (type: string) => parts.find((p) => p.type === type)?.value;
+  return `${get("hour")}:${get("minute")}`;
+}
+
+/** The "YYYY-MM-DD" date `days` calendar days after `date`. */
+export function addDays(date: string, days: number): string {
+  const { utcNoon } = parseDate(date);
+  return new Date(utcNoon + days * 24 * 60 * MINUTE).toISOString().slice(0, 10);
+}
+
+/** Whether a string is a real "YYYY-MM-DD" date. */
+export function isDate(date: string): boolean {
+  try {
+    parseDate(date);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /** How far the zone's wall clock is ahead of UTC at an instant, in ms. */

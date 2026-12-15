@@ -51,3 +51,74 @@ export function getServiceDuration(serviceId: string): number | null {
   }
   return null;
 }
+
+/** Text of the booking flow on /booking (PLAN.md step 34). */
+export const bookingPage = {
+  title: "Book an appointment",
+  eyebrow: "Online booking",
+  /** Open days shown at a time (developer, 2026-12-15). */
+  daysPerPage: 14,
+  steps: {
+    service: "Service",
+    date: "Day",
+    time: "Time",
+    details: "Your details",
+  },
+  headings: {
+    service: "Choose a service",
+    date: "Choose a day",
+    time: "Choose a time",
+    details: "Your details",
+  },
+  change: "Change",
+  earlierDays: "Earlier days",
+  laterDays: "Later days",
+  notices: {
+    unknownService:
+      "That service cannot be booked online. Please choose one below.",
+    dateUnavailable: "That day is no longer available. Please choose another.",
+    timeUnavailable: "That time is no longer available. Please choose another.",
+  },
+  noDays: "No times are open online at the moment. Please call",
+  loadFailed: "Online booking is unavailable right now. Please call",
+  policy: {
+    title: "Cancellation policy",
+    // TODO: placeholder. Sample text until Salin gives her policy (step 28);
+    // shown with `label` so it never reads as a real rule.
+    label: "Sample, to be confirmed",
+    text: "Please give at least 24 hours' notice if you need to cancel or move your appointment.",
+  },
+  fields: {
+    firstName: { label: "First name", autoComplete: "given-name" },
+    lastName: { label: "Last name", autoComplete: "family-name" },
+    email: { label: "Email", autoComplete: "email" },
+    phone: { label: "Phone", autoComplete: "tel" },
+    note: { label: "Note for Salin", optional: "(optional)" },
+  },
+  /** Shared by the browser checks (`maxLength`) and the server. */
+  maxLength: {
+    firstName: 100,
+    lastName: 100,
+    email: 254,
+    phone: 30,
+    note: 1000,
+  },
+  submit: "Confirm booking",
+  sending: "Checking…",
+  invalid: "Please check the fields marked below.",
+  // Step 34: the flow is checked end to end but nothing is saved yet; step 35
+  // saves the booking and replaces this message with a confirmation.
+  notOpen:
+    "Everything is in order, but online booking is not open yet: nothing was booked. To book this time, please call",
+  unavailable: "Sorry, this time was just taken.",
+  chooseAnother: "Choose another time",
+  failed: "We could not check this time. Please call",
+  errors: {
+    required: "Please fill in this field.",
+    email: "Please enter a valid email address.",
+    phone: "Please enter a valid phone number.",
+    tooLong: "This is too long.",
+  },
+} as const;
+
+export type BookingField = keyof typeof bookingPage.fields;

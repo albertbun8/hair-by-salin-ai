@@ -41,6 +41,17 @@ Colour tokens are the ones in `AGENTS.md` (`@theme`, `light-dark()`).
 
 Announcement bar → Header → Hero (marble) → Facts strip → Services (arch left) → About (band) → Gallery (taller middle) → Reviews → Visit + contact form (band, footer inside) → end.
 
+## Booking page (`/booking`, step 34)
+
+Not linked and not indexed until step 39. Same header and footer as the home page; content in a centred `max-w-3xl` column on `bg-bg`: gold eyebrow "Online booking", uppercase serif title, then a numbered step indicator (Service · Day · Time · Your details; the current one in ink with a gold underline, the others muted). Below it, once a service is chosen, a summary of the choices between thin rules, each with an underlined "Change" link. Then the step:
+
+- **Service**: the bookable services by category (gold uppercase category label), each row a link with the serif name and the price on the right, as in the menu.
+- **Day**: the next 14 open days as outlined boxes (weekday in small uppercase, date in the serif), 2 columns on phone, 3 from `sm:`, 4 from `md:`; "Earlier days" / "Later days" links.
+- **Time**: outlined boxes with 12-hour times, 3 columns on phone, 4 from `sm:`, 6 from `md:`.
+- **Your details**: first and last name, email, phone (two columns from `sm:`), an optional note, the sample cancellation policy in a `bg-alt` box labelled "Sample, to be confirmed", and an ink "Confirm booking" button like the header's "Book now".
+
+A message that sent the visitor back to a step (a day or time just taken) sits above it with a gold left rule.
+
 ## Notes
 
 - Section titles are uppercase Cormorant light with wide letter-spacing (Studio Luna); the hero keeps the italic gold accent (palette draft).

@@ -43,7 +43,7 @@ Write a short plan in French: what changes, which files, how it will be verified
 
 ## 4. Verify
 
-- `npm run lint`, `npm run build`, `npm run format:check`, and `npm run test:hooks` if `.claude/hooks/` changed.
+- `npm run lint`, `npm run test`, `npm run build`, `npm run format:check`, and `npm run test:hooks` if `.claude/hooks/` changed.
 - UI step: ask the `ui-checker` agent, with the paths to check and what the step changed. Look yourself at the screenshots it points to. Fix what holds up, then run it again.
 - Record what was actually run and the result. A failure you cannot fix goes in the PR, never hidden.
 

@@ -23,7 +23,7 @@ You review a branch of the Hair by Salin site before its pull request. You did n
 7. **New dependencies:** list each one with what it is for. The author must justify them in the PR; flag any that look unnecessary.
 8. **Docs current:** if the branch changes a decision, convention, command or status, `AGENTS.md`, `CLAUDE.md`, `PLAN.md`, `README.md` and `docs/design.md` reflect it. If you are told the docs are still pending, report what they will need as one grouped finding.
 
-Commands you may run: `npm run lint`, `npm run build`, `npm run format:check`, `npm run test:hooks`, and read-only git and shell commands (`git diff/log/show`, `grep`, `find`, `cat`). Do not edit files, commit, push, switch branches, install anything or start servers. How the site looks and behaves in a browser is the `ui-checker` agent's job.
+Commands you may run: `npm run lint`, `npm run build`, `npm run format:check`, `npm run test`, `npm run test:hooks`, and read-only git and shell commands (`git diff/log/show`, `grep`, `find`, `cat`). Do not edit files, commit, push, switch branches, install anything or start servers. How the site looks and behaves in a browser is the `ui-checker` agent's job.
 
 Accepted decisions, do not flag again: the gold `#8b6a3e` contrast on cream (docs/design.md).
 

@@ -9,6 +9,7 @@
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"src/**/*.test.ts\"",
     "test:hooks": "node --test \".claude/hooks/*.test.mjs\"",
     "screenshots": "node scripts/screenshots.mjs",
     "db:generate": "drizzle-kit generate",

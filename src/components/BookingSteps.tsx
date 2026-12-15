@@ -69,7 +69,9 @@ export default function BookingSteps({ step }: { step: BookingStep }) {
               ) : (
                 <span
                   className={
-                    i === current ? "border-b border-gold pb-1 text-ink" : ""
+                    i === current
+                      ? "text-ink underline decoration-gold decoration-2 underline-offset-4"
+                      : ""
                   }
                 >
                   {label}
@@ -84,7 +86,7 @@ export default function BookingSteps({ step }: { step: BookingStep }) {
         <dl className="mt-8 divide-y divide-line border-y border-line">
           <Choice
             label={bookingPage.steps.service}
-            href={bookingHref({})}
+            href={links.service ?? bookingHref({})}
             value={
               <>
                 <span className="font-serif text-xl font-medium lining-nums">
@@ -99,17 +101,16 @@ export default function BookingSteps({ step }: { step: BookingStep }) {
           {date && (
             <Choice
               label={bookingPage.steps.date}
-              href={bookingHref({
-                service: service.service.id,
-                month: date.slice(0, 7),
-              })}
+              href={links.date ?? bookingHref({ service: service.service.id })}
               value={formatDay(date)}
             />
           )}
           {date && time && (
             <Choice
               label={bookingPage.steps.time}
-              href={bookingHref({ service: service.service.id, date })}
+              href={
+                links.time ?? bookingHref({ service: service.service.id, date })
+              }
               value={<span className="lining-nums">{time}</span>}
             />
           )}

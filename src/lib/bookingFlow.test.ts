@@ -65,6 +65,7 @@ describe("readParams", () => {
       date: "2027-01-05",
       time: undefined,
       month: undefined,
+      booked: undefined,
     });
   });
 });
@@ -318,5 +319,17 @@ describe("links and labels", () => {
 
   test("formats a day without shifting it", () => {
     assert.equal(formatDay("2027-01-05"), "Tuesday, January 5");
+  });
+});
+
+describe("confirmation link", () => {
+  test("carries only the booking id, read back by readParams", () => {
+    const id = "6f1c2a8e-0b7d-4c1e-9a55-3d2f8b1e4c70";
+    const href = bookingHref({ booked: id });
+    assert.equal(href, `/booking?booked=${id}`);
+    const params = readParams(
+      Object.fromEntries(new URL(href, "https://x.test").searchParams),
+    );
+    assert.equal(params.booked, id);
   });
 });

@@ -527,3 +527,16 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - Rejected: the weekday read twice (harmless; the full date helps when tabbing outside table mode); from `ui-checker`, the 24-hour notice and holidays (intended; step 37).
 - Lesson for next time:
   - Comparing "YYYY-MM" strings checks order, not validity: `2026-13` sorts between December and February. Validate the shape fully before comparing. Mutation checks confirmed both new tests fail on the old code. No change to `CLAUDE.md` or `AGENTS.md`.
+
+## Step 34c: clickable step indicator on /booking (PR #32, 2026-12-14)
+
+- Agents used:
+  - The main session made the passed steps of the indicator into links (`stepLinks()` in `src/lib/bookingFlow.ts`, tested) and looked at its own screenshots of step 4 at 360 / 768 / 1280, light and dark: the space after "1." was lost inside the flex link and "2. Day" was only 40px wide, both fixed before review.
+  - `code-reviewer`: nothing blocking; README status stale; the summary's "Change" links built their URLs separately from the indicator's; the current step's mark was a border at a different height from the links' underlines; the details step not covered by the tests.
+- What the developer changed or decided:
+  - Asked for the clickable indicator after PR #31 merged (2026-12-14): passed steps link back keeping the earlier choices, the current and later steps are not links. No change after the PR opened.
+- Review findings fixed / rejected:
+  - Fixed: README status, one source for the step links (`stepLinks()` also feeds the "Change" links), the current step's underline at the same height.
+  - Rejected: "details step not tested" (the third case of the `stepLinks` test resolves to the details step).
+- Lesson for next time:
+  - Looking at the screenshots before the review caught two layout bugs (a collapsed space and a short tap target) that tests and lint cannot see. When two parts of a page build the same URLs, give them one helper. No change to `CLAUDE.md` or `AGENTS.md`.

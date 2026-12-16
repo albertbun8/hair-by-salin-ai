@@ -35,8 +35,9 @@ export const clients = pgTable(
     firstName: text("first_name").notNull(),
     lastName: text("last_name").notNull(),
     /**
-     * Stored as given; unique ignoring case. The booking code (step 35) must
-     * look a returning client up by lower(email) or upsert, not insert blindly.
+     * Stored as given; unique ignoring case. A returning client is looked up
+     * by lower(email) (saveBooking, src/lib/bookingSave.ts), never inserted
+     * blindly.
      */
     email: text("email").notNull(),
     phone: text("phone"),
@@ -80,8 +81,8 @@ export const bookings = pgTable(
     // EXCLUDE constraint Drizzle cannot express, added in a custom migration
     // in drizzle/). It does not cover the buffer between clients nor
     // blocked_times: ends_at is the real end (step 33 applies the buffer in
-    // src/lib/availability.ts), and step 35 must check both inside a locked
-    // transaction.
+    // src/lib/availability.ts), and saveBooking (src/lib/bookingSave.ts)
+    // checks both inside a locked transaction.
   ],
 ).enableRLS();
 

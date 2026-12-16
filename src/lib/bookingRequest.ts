@@ -1,16 +1,25 @@
 import { bookingPage, type BookingField } from "../data/bookingPage.ts";
-import { resolveStep, type FlowContext } from "./bookingFlow.ts";
+import type { BookingParams } from "./bookingFlow.ts";
+import type { ClientDetails, SaveResult } from "./bookingSave.ts";
 import { emailPattern, phonePattern, readField } from "./formFields.ts";
 
-// What the "Confirm booking" Server Action decides (PLAN.md step 34), kept
-// pure so it is unit tested: the database read is passed in as `loadContext`.
+// What the "Confirm booking" Server Action decides (PLAN.md steps 34, 35),
+// kept apart from the database so it is unit tested: saving is passed in as
+// `save` (`saveBooking` in bookingSave.ts in the app).
 
 export type BookingState = {
-  status: "idle" | "invalid" | "notOpen" | "unavailable" | "failed";
+  status: "idle" | "invalid" | "booked" | "unavailable" | "failed";
   errors?: Partial<Record<BookingField, string>>;
   /** What was sent, so the fields keep it after an error. */
   values?: Partial<Record<BookingField, string>>;
+  /** The saved booking's id, for the confirmation's URL. */
+  bookingId?: string;
 };
+
+export type SaveRequest = (
+  params: Required<Pick<BookingParams, "service" | "date" | "time">>,
+  details: ClientDetails,
+) => Promise<SaveResult>;
 
 const { maxLength, errors: messages } = bookingPage;
 
@@ -36,13 +45,13 @@ export function validateDetails(
 }
 
 /**
- * Validates the details, then checks the chosen service, day and time (hidden
- * fields, so anything can be sent) are still free. Nothing is saved: step 35
- * saves the booking inside a transaction that checks the time again.
+ * Validates the details, then saves the booking through `save`, which checks
+ * again that the chosen service, day and time (hidden fields, so anything can
+ * be sent) are still free.
  */
 export async function checkBookingRequest(
   formData: FormData,
-  loadContext: () => Promise<FlowContext>,
+  save: SaveRequest,
 ): Promise<BookingState> {
   const values = {
     firstName: readField(formData, "firstName"),
@@ -57,21 +66,20 @@ export async function checkBookingRequest(
     return { status: "invalid", errors, values };
   }
 
-  let context: FlowContext;
+  let result: SaveResult;
   try {
-    context = await loadContext();
+    result = await save(
+      {
+        service: readField(formData, "service"),
+        date: readField(formData, "date"),
+        time: readField(formData, "time"),
+      },
+      values,
+    );
   } catch (error) {
-    console.error("Booking check failed:", error);
+    console.error("Booking failed:", error);
     return { status: "failed", values };
   }
-  const step = resolveStep(
-    {
-      service: readField(formData, "service"),
-      date: readField(formData, "date"),
-      time: readField(formData, "time"),
-    },
-    context,
-  );
-  if (step.step !== "details") return { status: "unavailable", values };
-  return { status: "notOpen", values };
+  if (result.status !== "booked") return { status: "unavailable", values };
+  return { status: "booked", bookingId: result.id };
 }

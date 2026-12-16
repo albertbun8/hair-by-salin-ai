@@ -3,7 +3,7 @@ import { openingHours, type Day, type OpeningHours } from "../data/hours.ts";
 
 // Which start times are free on a given day (PLAN.md step 33). Pure: the
 // caller passes the confirmed bookings and blocked times around that day
-// (read from the database in step 35, which checks again in a transaction).
+// (read from the database; saveBooking checks again in a transaction).
 
 export type TimeRange = { startsAt: Date; endsAt: Date };
 

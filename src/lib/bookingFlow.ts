@@ -16,7 +16,7 @@ import {
 
 // Which step of the booking flow on /booking to show, from the URL
 // (PLAN.md steps 34, 34b): ?service=<id>&month=<YYYY-MM>&date=<YYYY-MM-DD>
-// &time=<HH:MM>.
+// &time=<HH:MM>, or ?booked=<booking id> for the confirmation (step 35).
 // Pure, so it is unit tested; the page reads the database and renders.
 
 export type BookableService = {
@@ -74,6 +74,8 @@ export type BookingParams = {
   date?: string;
   time?: string;
   month?: string;
+  /** The id of the booking just saved, for the confirmation (step 35). */
+  booked?: string;
 };
 
 /** The first value of each parameter we use; repeated ones are ignored. */
@@ -89,6 +91,7 @@ export function readParams(
     date: first("date"),
     time: first("time"),
     month: first("month"),
+    booked: first("booked"),
   };
 }
 
@@ -217,7 +220,7 @@ export function resolveStep(
 /** Link to a step of /booking with these choices. */
 export function bookingHref(params: BookingParams): string {
   const query = new URLSearchParams();
-  for (const key of ["service", "month", "date", "time"] as const) {
+  for (const key of ["service", "month", "date", "time", "booked"] as const) {
     const value = params[key];
     if (value) query.set(key, value);
   }

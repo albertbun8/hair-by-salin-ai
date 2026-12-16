@@ -1,23 +1,28 @@
 import type { Metadata } from "next";
+import BookingConfirmation from "@/components/BookingConfirmation";
 import BookingDayPicker from "@/components/BookingDayPicker";
 import BookingDetailsForm from "@/components/BookingDetailsForm";
 import BookingServicePicker from "@/components/BookingServicePicker";
 import BookingSteps from "@/components/BookingSteps";
 import BookingTimePicker from "@/components/BookingTimePicker";
 import { bookingPage } from "@/data/bookingPage";
+import { formatTime } from "@/data/hours";
 import { site } from "@/data/site";
 import {
   bookingHref,
   findBookableService,
+  formatDay,
   readParams,
   resolveStep,
   type BookingStep,
   type BusyTimes,
 } from "@/lib/bookingFlow";
-import { getBusyTimes } from "@/lib/bookingQueries";
+import { getBusyTimes, getConfirmation } from "@/lib/bookingQueries";
+import type { Confirmation } from "@/lib/bookingSave";
 
 // Our own booking flow (PLAN.md step 34), driven by the URL so it works
-// without JavaScript: service → day → time → details. Not linked and not
+// without JavaScript: service → day → time → details → confirmation (step 35:
+// the booking is saved). Not linked and not
 // indexed until it goes live (step 39); "Book now" still points to Vagaro.
 export const metadata: Metadata = {
   title: bookingPage.title,
@@ -29,6 +34,34 @@ const focusRing =
 
 export default async function BookingPage(props: PageProps<"/booking">) {
   const params = readParams(await props.searchParams);
+
+  if (params.booked) {
+    let confirmation: Confirmation | null;
+    try {
+      confirmation = await getConfirmation(params.booked);
+    } catch (error) {
+      console.error("Could not read the booking:", error);
+      return <Unavailable text={bookingPage.loadFailed} />;
+    }
+    if (!confirmation) {
+      return <Unavailable text={bookingPage.booked.notFound} />;
+    }
+    return (
+      <Shell>
+        <BookingConfirmation
+          service={confirmation.serviceName}
+          day={formatDay(confirmation.date, {
+            weekday: "long",
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+          })}
+          time={formatTime(confirmation.time)}
+        />
+      </Shell>
+    );
+  }
+
   // Reading searchParams makes the page render on every request, so `now`
   // and the busy times are current.
   const now = new Date();
@@ -45,20 +78,7 @@ export default async function BookingPage(props: PageProps<"/booking">) {
       busy = await getBusyTimes(now);
     } catch (error) {
       console.error("Could not read busy times:", error);
-      return (
-        <Shell>
-          <p className="mt-10 border-l-2 border-gold pl-4">
-            {bookingPage.loadFailed}{" "}
-            <a
-              href={site.phoneHref}
-              className={`underline underline-offset-4 ${focusRing}`}
-            >
-              {site.phone}
-            </a>
-            .
-          </p>
-        </Shell>
-      );
+      return <Unavailable text={bookingPage.loadFailed} />;
     }
     step = resolveStep(params, {
       ...busy,
@@ -85,6 +105,24 @@ export default async function BookingPage(props: PageProps<"/booking">) {
           />
         )}
       </div>
+    </Shell>
+  );
+}
+
+/** A message instead of the flow, with the phone number. */
+function Unavailable({ text }: { text: string }) {
+  return (
+    <Shell>
+      <p className="mt-10 border-l-2 border-gold pl-4">
+        {text}{" "}
+        <a
+          href={site.phoneHref}
+          className={`whitespace-nowrap underline underline-offset-4 ${focusRing}`}
+        >
+          {site.phone}
+        </a>
+        .
+      </p>
     </Shell>
   );
 }

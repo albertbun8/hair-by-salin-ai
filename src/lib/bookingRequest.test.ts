@@ -1,41 +1,27 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import type { OpeningHours } from "../data/hours.ts";
-import type { BookableService, FlowContext } from "./bookingFlow.ts";
-import { checkBookingRequest } from "./bookingRequest.ts";
+import { checkBookingRequest, type SaveRequest } from "./bookingRequest.ts";
+import type { SaveResult } from "./bookingSave.ts";
 import { readField } from "./formFields.ts";
 
-// Same fixtures as bookingFlow.test.ts: Tuesdays 10:00-19:00, a 60-minute
-// cut, `now` four days before Tuesday 5 January 2027.
-const hours: OpeningHours[] = [
-  { dayOfWeek: "Tuesday", hours: { from: "10:00", to: "19:00" } },
-];
-const cut: BookableService = {
-  service: {
-    id: "cut",
-    name: "Cut",
-    description: null,
-    price: { amount: 50, startingAt: false },
-    durationMinutes: 60,
-  },
-  category: { id: "cuts", name: "Cuts", services: [] },
-  durationMinutes: 60,
+// Saving itself (the re-check, clients, double booking) is tested against a
+// real Postgres in bookingSave.test.ts; here `save` is a fake.
+
+const booked: SaveResult = {
+  status: "booked",
+  service: "cut",
+  date: "2027-01-05",
+  time: "10:30",
 };
-const context: FlowContext = {
-  findService: (id) => (id === "cut" ? cut : null),
-  bookings: [],
-  blockedTimes: [],
-  now: new Date("2027-01-01T12:00:00Z"),
-  rules: {
-    timeZone: "America/Toronto",
-    bufferMinutes: 120,
-    slotStepMinutes: 30,
-    minNoticeHours: 24,
-    maxDaysAhead: 20,
-  },
-  hours,
-};
-const load = async () => context;
+
+function fakeSave(result: SaveResult = booked) {
+  const calls: Parameters<SaveRequest>[] = [];
+  const save: SaveRequest = async (...args) => {
+    calls.push(args);
+    return result;
+  };
+  return { save, calls };
+}
 
 function form(fields: Record<string, string> = {}) {
   const data = new FormData();
@@ -55,12 +41,34 @@ function form(fields: Record<string, string> = {}) {
 }
 
 describe("checkBookingRequest", () => {
-  test("accepts a valid request for a free time, and saves nothing", async () => {
-    const state = await checkBookingRequest(form(), load);
-    assert.equal(state.status, "notOpen");
+  test("saves a valid request and returns what was booked", async () => {
+    const { save, calls } = fakeSave();
+    const state = await checkBookingRequest(
+      form({ firstName: "  Ana ", note: " Curly hair \n please " }),
+      save,
+    );
+    assert.equal(state.status, "booked");
+    assert.deepEqual(state.booking, {
+      service: "cut",
+      date: "2027-01-05",
+      time: "10:30",
+    });
+    assert.deepEqual(calls, [
+      [
+        { service: "cut", date: "2027-01-05", time: "10:30" },
+        {
+          firstName: "Ana",
+          lastName: "Lee",
+          email: "ana@example.com",
+          phone: "613 555 0100",
+          note: "Curly hair \n please",
+        },
+      ],
+    ]);
   });
 
-  test("refuses missing, malformed and too long fields", async () => {
+  test("refuses missing, malformed and too long fields, without saving", async () => {
+    const { save, calls } = fakeSave();
     const state = await checkBookingRequest(
       form({
         firstName: "  ",
@@ -68,7 +76,7 @@ describe("checkBookingRequest", () => {
         phone: "12",
         lastName: "x".repeat(101),
       }),
-      load,
+      save,
     );
     assert.equal(state.status, "invalid");
     assert.deepEqual(Object.keys(state.errors ?? {}).sort(), [
@@ -77,42 +85,15 @@ describe("checkBookingRequest", () => {
       "lastName",
       "phone",
     ]);
+    assert.equal(calls.length, 0);
   });
 
-  test("does not read the database when the fields are invalid", async () => {
-    let loaded = false;
-    await checkBookingRequest(form({ email: "" }), async () => {
-      loaded = true;
-      return context;
-    });
-    assert.equal(loaded, false);
-  });
-
-  test("refuses a time taken since the page was shown", async () => {
-    const taken = {
-      ...context,
-      bookings: [
-        {
-          startsAt: new Date("2027-01-05T16:00:00Z"),
-          endsAt: new Date("2027-01-05T17:00:00Z"),
-        },
-      ],
-    };
-    const state = await checkBookingRequest(form(), async () => taken);
+  test("keeps the fields when the time is no longer free", async () => {
+    const { save } = fakeSave({ status: "unavailable" });
+    const state = await checkBookingRequest(form(), save);
     assert.equal(state.status, "unavailable");
-  });
-
-  test("refuses forged hidden fields", async () => {
-    const forged: Record<string, string>[] = [
-      { service: "nope" },
-      { date: "2027-01-04" },
-      { time: "03:00" },
-      { time: "" },
-    ];
-    for (const fields of forged) {
-      const state = await checkBookingRequest(form(fields), load);
-      assert.equal(state.status, "unavailable", JSON.stringify(fields));
-    }
+    assert.equal(state.values?.email, "ana@example.com");
+    assert.equal(state.booking, undefined);
   });
 
   test("reports a database failure", async () => {
@@ -123,6 +104,7 @@ describe("checkBookingRequest", () => {
         throw new Error("down");
       });
       assert.equal(state.status, "failed");
+      assert.equal(state.values?.firstName, "Ana");
     } finally {
       console.error = original;
     }

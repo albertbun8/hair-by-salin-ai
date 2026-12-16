@@ -10,6 +10,7 @@ import * as schema from "../db/schema.ts";
 import type { BookableService, FlowContext } from "./bookingFlow.ts";
 import {
   isOverlapError,
+  readConfirmation,
   saveBooking,
   type ClientDetails,
   type Database,
@@ -17,8 +18,9 @@ import {
 
 // saveBooking against a real Postgres: PGlite, in memory, with the migrations
 // in drizzle/ (the bookings_no_overlap constraint included). PGlite has one
-// connection, so two saves at once run one after the other, as the lock makes
-// them do on Supabase.
+// connection and runs transactions one after the other, so these tests cannot
+// prove the advisory lock: they pass without it. What they prove is that each
+// save re-reads and re-checks inside its transaction.
 
 // Same fixtures as bookingFlow.test.ts: Tuesdays 10:00-19:00, a 60-minute
 // cut, `now` four days before Tuesday 5 January 2027 (Toronto is UTC-5).
@@ -87,14 +89,9 @@ const allClients = () => db.select().from(schema.clients);
 describe("saveBooking", () => {
   test("saves the booking and a new client", async () => {
     const result = await saveBooking(db, at("10:30"), ana, context);
-    assert.deepEqual(result, {
-      status: "booked",
-      service: "cut",
-      date: "2027-01-05",
-      time: "10:30",
-    });
     const [booking] = await allBookings();
     const [saved] = await allClients();
+    assert.deepEqual(result, { status: "booked", id: booking.id });
     assert.equal(booking.clientId, saved.id);
     assert.equal(booking.serviceId, "cut");
     assert.equal(booking.serviceName, "Cut");
@@ -143,7 +140,7 @@ describe("saveBooking", () => {
     assert.equal((await allBookings()).length, 1);
   });
 
-  test("books only one of two requests sent at once for the same time", async () => {
+  test("books only one of two requests sent together for the same time", async () => {
     const results = await Promise.all([
       saveBooking(db, at("10:30"), ana, context),
       saveBooking(
@@ -208,6 +205,33 @@ describe("saveBooking", () => {
     }
     assert.equal((await allBookings()).length, 0);
     assert.equal((await allClients()).length, 0);
+  });
+});
+
+describe("readConfirmation", () => {
+  test("reads a saved booking back in the salon's time zone", async () => {
+    const result = await saveBooking(db, at("10:30"), ana, context);
+    assert.equal(result.status, "booked");
+    const id = result.status === "booked" ? result.id : "";
+    assert.deepEqual(await readConfirmation(db, id, "America/Toronto"), {
+      serviceName: "Cut",
+      date: "2027-01-05",
+      time: "10:30",
+    });
+  });
+
+  test("shows nothing for a cancelled, unknown or malformed id", async () => {
+    const result = await saveBooking(db, at("10:30"), ana, context);
+    const id = result.status === "booked" ? result.id : "";
+    await db.update(schema.bookings).set({ status: "cancelled" });
+    assert.equal(await readConfirmation(db, id), null);
+    assert.equal(
+      await readConfirmation(db, "6f1c2a8e-0b7d-4c1e-9a55-3d2f8b1e4c70"),
+      null,
+    );
+    // Malformed: refused before the query (Postgres would throw on it).
+    assert.equal(await readConfirmation(db, "1' or '1'='1"), null);
+    assert.equal(await readConfirmation(db, ""), null);
   });
 });
 

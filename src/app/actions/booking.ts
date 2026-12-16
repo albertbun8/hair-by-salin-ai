@@ -21,8 +21,8 @@ export async function requestBooking(
   // again after the POST, and the time just booked would show as taken.
   // Without JavaScript it is a 303, so reloading does not post again.
   // Outside any try/catch: redirect() throws to work.
-  if (state.status === "booked" && state.booking) {
-    redirect(bookingHref({ ...state.booking, booked: "1" }));
+  if (state.status === "booked" && state.bookingId) {
+    redirect(bookingHref({ booked: state.bookingId }));
   }
   return state;
 }

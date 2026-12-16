@@ -11,7 +11,6 @@ import {
   calendarWeeks,
   formatDay,
   readParams,
-  resolveConfirmation,
   resolveStep,
   stepLinks,
 } from "./bookingFlow.ts";
@@ -323,48 +322,14 @@ describe("links and labels", () => {
   });
 });
 
-describe("resolveConfirmation", () => {
-  const find = context.findService;
-  const booked = {
-    service: cut,
-    date: "2027-01-05",
-    time: "10:30",
-    booked: "1",
-  };
-
-  test("reads the confirmation from the URL the Server Action redirects to", () => {
-    const href = bookingHref(booked);
-    assert.equal(
-      href,
-      "/booking?service=cut&date=2027-01-05&time=10%3A30&booked=1",
-    );
+describe("confirmation link", () => {
+  test("carries only the booking id, read back by readParams", () => {
+    const id = "6f1c2a8e-0b7d-4c1e-9a55-3d2f8b1e4c70";
+    const href = bookingHref({ booked: id });
+    assert.equal(href, `/booking?booked=${id}`);
     const params = readParams(
       Object.fromEntries(new URL(href, "https://x.test").searchParams),
     );
-    const confirmation = resolveConfirmation(params, find);
-    assert.equal(confirmation?.service.service.id, cut);
-    assert.equal(confirmation?.date, "2027-01-05");
-    assert.equal(confirmation?.time, "10:30");
-  });
-
-  test("is not a confirmation without booked=1 or with malformed values", () => {
-    const wrong = [
-      { ...booked, booked: undefined },
-      { ...booked, booked: "yes" },
-      { ...booked, service: "nope" },
-      { ...booked, service: undefined },
-      { ...booked, date: "2027-02-30" },
-      { ...booked, date: undefined },
-      { ...booked, time: "25:00" },
-      { ...booked, time: "<b>" },
-      { ...booked, time: undefined },
-    ];
-    for (const params of wrong) {
-      assert.equal(
-        resolveConfirmation(params, find),
-        null,
-        JSON.stringify(params),
-      );
-    }
+    assert.equal(params.booked, id);
   });
 });

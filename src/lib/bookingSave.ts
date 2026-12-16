@@ -2,6 +2,7 @@ import { and, eq, gt, lt, sql } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { bookingRules } from "../data/booking.ts";
 import * as schema from "../db/schema.ts";
+import { localDate, localTime } from "./availability.ts";
 import {
   resolveStep,
   type BookingParams,
@@ -25,10 +26,8 @@ export type ClientDetails = {
 export type SaveResult =
   | {
       status: "booked";
-      /** The service id, "YYYY-MM-DD" and "HH:MM" (salon's time zone). */
-      service: string;
-      date: string;
-      time: string;
+      /** The new booking's id, for the confirmation's URL. */
+      id: string;
     }
   | { status: "unavailable" };
 
@@ -116,22 +115,20 @@ export async function saveBooking(
         )[0].id;
 
       const { service, durationMinutes } = step.service;
-      await tx.insert(bookings).values({
-        clientId,
-        serviceId: service.id,
-        serviceName: service.name,
-        servicePrice: service.price,
-        startsAt: step.startsAt,
-        endsAt: new Date(step.startsAt.getTime() + durationMinutes * 60_000),
-        note: details.note || null,
-      });
+      const [booking] = await tx
+        .insert(bookings)
+        .values({
+          clientId,
+          serviceId: service.id,
+          serviceName: service.name,
+          servicePrice: service.price,
+          startsAt: step.startsAt,
+          endsAt: new Date(step.startsAt.getTime() + durationMinutes * 60_000),
+          note: details.note || null,
+        })
+        .returning({ id: bookings.id });
 
-      return {
-        status: "booked",
-        service: service.id,
-        date: step.date,
-        time: step.time,
-      };
+      return { status: "booked", id: booking.id };
     });
   } catch (error) {
     if (isOverlapError(error)) return { status: "unavailable" };
@@ -146,4 +143,41 @@ export function isOverlapError(error: unknown): boolean {
     if ((e as { code?: unknown }).code === "23P01") return true;
   }
   return false;
+}
+
+export type Confirmation = {
+  serviceName: string;
+  /** "YYYY-MM-DD" and "HH:MM", in the salon's time zone. */
+  date: string;
+  time: string;
+};
+
+const uuidPattern =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * The confirmation shown after a save (`/booking?booked=<id>`): read from the
+ * database, so only a booking that exists and is still confirmed is shown. The
+ * id is a random uuid, and only the service and time are shown, nothing about
+ * the client. `null` for a malformed id or no such confirmed booking.
+ */
+export async function readConfirmation(
+  db: Pick<Database, "select">,
+  id: string,
+  timeZone: string = bookingRules.timeZone,
+): Promise<Confirmation | null> {
+  if (!uuidPattern.test(id)) return null;
+  const [booking] = await db
+    .select({
+      serviceName: bookings.serviceName,
+      startsAt: bookings.startsAt,
+    })
+    .from(bookings)
+    .where(and(eq(bookings.id, id), eq(bookings.status, "confirmed")));
+  if (!booking) return null;
+  return {
+    serviceName: booking.serviceName,
+    date: localDate(booking.startsAt, timeZone),
+    time: localTime(booking.startsAt, timeZone),
+  };
 }

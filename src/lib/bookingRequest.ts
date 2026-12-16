@@ -12,8 +12,8 @@ export type BookingState = {
   errors?: Partial<Record<BookingField, string>>;
   /** What was sent, so the fields keep it after an error. */
   values?: Partial<Record<BookingField, string>>;
-  /** What was booked, for the confirmation's URL. */
-  booking?: Required<Pick<BookingParams, "service" | "date" | "time">>;
+  /** The saved booking's id, for the confirmation's URL. */
+  bookingId?: string;
 };
 
 export type SaveRequest = (
@@ -81,6 +81,5 @@ export async function checkBookingRequest(
     return { status: "failed", values };
   }
   if (result.status !== "booked") return { status: "unavailable", values };
-  const { service, date, time } = result;
-  return { status: "booked", booking: { service, date, time } };
+  return { status: "booked", bookingId: result.id };
 }

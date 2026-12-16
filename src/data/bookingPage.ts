@@ -59,15 +59,17 @@ export const bookingPage = {
     note: 1000,
   },
   submit: "Confirm booking",
-  sending: "Checking…",
+  sending: "Booking…",
   invalid: "Please check the fields marked below.",
   // TODO: placeholder wording, to confirm with Salin (step 28). No email is
   // sent yet (step 36), so it promises none.
   booked: {
-    heading: "You're booked",
+    heading: "You’re booked",
     intro: "Your appointment is saved:",
     change: "To change or cancel it, please call",
     home: "Back to the home page",
+    notFound:
+      "We could not find this booking. To check your appointment, please call",
   },
   unavailable: "Sorry, this time is no longer available.",
   chooseAnother: "Choose another time",

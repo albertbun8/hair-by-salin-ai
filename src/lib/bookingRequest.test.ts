@@ -7,12 +7,7 @@ import { readField } from "./formFields.ts";
 // Saving itself (the re-check, clients, double booking) is tested against a
 // real Postgres in bookingSave.test.ts; here `save` is a fake.
 
-const booked: SaveResult = {
-  status: "booked",
-  service: "cut",
-  date: "2027-01-05",
-  time: "10:30",
-};
+const booked: SaveResult = { status: "booked", id: "booking-id" };
 
 function fakeSave(result: SaveResult = booked) {
   const calls: Parameters<SaveRequest>[] = [];
@@ -48,11 +43,7 @@ describe("checkBookingRequest", () => {
       save,
     );
     assert.equal(state.status, "booked");
-    assert.deepEqual(state.booking, {
-      service: "cut",
-      date: "2027-01-05",
-      time: "10:30",
-    });
+    assert.equal(state.bookingId, "booking-id");
     assert.deepEqual(calls, [
       [
         { service: "cut", date: "2027-01-05", time: "10:30" },
@@ -93,7 +84,7 @@ describe("checkBookingRequest", () => {
     const state = await checkBookingRequest(form(), save);
     assert.equal(state.status, "unavailable");
     assert.equal(state.values?.email, "ana@example.com");
-    assert.equal(state.booking, undefined);
+    assert.equal(state.bookingId, undefined);
   });
 
   test("reports a database failure", async () => {

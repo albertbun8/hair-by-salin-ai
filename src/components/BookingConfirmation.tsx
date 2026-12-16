@@ -38,7 +38,7 @@ export default function BookingConfirmation({
         id="booking-confirmation-title"
         ref={headingRef}
         tabIndex={-1}
-        className={`font-serif text-2xl font-light tracking-[0.08em] uppercase ${focusRing}`}
+        className={`w-fit font-serif text-2xl font-light tracking-[0.08em] uppercase ${focusRing}`}
       >
         {bookingPage.booked.heading}
       </h2>
@@ -59,7 +59,7 @@ export default function BookingConfirmation({
       </dl>
       <p className="mt-6 text-sm">
         {bookingPage.booked.change}{" "}
-        <a href={site.phoneHref} className={linkClass}>
+        <a href={site.phoneHref} className={`whitespace-nowrap ${linkClass}`}>
           {site.phone}
         </a>
         .

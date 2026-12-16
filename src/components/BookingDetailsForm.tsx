@@ -153,11 +153,6 @@ export default function BookingDetailsForm({
 
           <p role="status" className="text-sm font-medium">
             {state.status === "invalid" && bookingPage.invalid}
-            {state.status === "notOpen" && (
-              <>
-                {bookingPage.notOpen} {phoneLink}.
-              </>
-            )}
             {state.status === "unavailable" && (
               <>
                 {bookingPage.unavailable}{" "}

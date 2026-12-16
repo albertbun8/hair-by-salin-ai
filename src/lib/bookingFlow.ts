@@ -16,7 +16,7 @@ import {
 
 // Which step of the booking flow on /booking to show, from the URL
 // (PLAN.md steps 34, 34b): ?service=<id>&month=<YYYY-MM>&date=<YYYY-MM-DD>
-// &time=<HH:MM>.
+// &time=<HH:MM>, plus &booked=1 for the confirmation (step 35).
 // Pure, so it is unit tested; the page reads the database and renders.
 
 export type BookableService = {
@@ -74,6 +74,8 @@ export type BookingParams = {
   date?: string;
   time?: string;
   month?: string;
+  /** "1" once the booking is saved (step 35). */
+  booked?: string;
 };
 
 /** The first value of each parameter we use; repeated ones are ignored. */
@@ -89,6 +91,7 @@ export function readParams(
     date: first("date"),
     time: first("time"),
     month: first("month"),
+    booked: first("booked"),
   };
 }
 
@@ -214,10 +217,40 @@ export function resolveStep(
   };
 }
 
+export type Confirmation = {
+  service: BookableService;
+  date: string;
+  time: string;
+};
+
+/**
+ * The confirmation shown after a booking is saved (step 35): the Server Action
+ * redirects to the chosen service, day and time with `booked=1`. Read from the
+ * URL, not the database, so only well-formed values are shown; `null` when it
+ * is not a confirmation.
+ */
+export function resolveConfirmation(
+  params: BookingParams,
+  findService: (id: string) => BookableService | null = findBookableService,
+): Confirmation | null {
+  if (params.booked !== "1") return null;
+  const { date, time } = params;
+  if (
+    !date ||
+    !isDate(date) ||
+    !time ||
+    !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)
+  ) {
+    return null;
+  }
+  const service = params.service ? findService(params.service) : null;
+  return service ? { service, date, time } : null;
+}
+
 /** Link to a step of /booking with these choices. */
 export function bookingHref(params: BookingParams): string {
   const query = new URLSearchParams();
-  for (const key of ["service", "month", "date", "time"] as const) {
+  for (const key of ["service", "month", "date", "time", "booked"] as const) {
     const value = params[key];
     if (value) query.set(key, value);
   }

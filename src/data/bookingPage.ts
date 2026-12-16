@@ -61,13 +61,17 @@ export const bookingPage = {
   submit: "Confirm booking",
   sending: "Checking…",
   invalid: "Please check the fields marked below.",
-  // Step 34: the flow is checked end to end but nothing is saved yet; step 35
-  // saves the booking and replaces this message with a confirmation.
-  notOpen:
-    "Everything is in order, but online booking is not open yet: nothing was booked. To book this time, please call",
+  // TODO: placeholder wording, to confirm with Salin (step 28). No email is
+  // sent yet (step 36), so it promises none.
+  booked: {
+    heading: "You're booked",
+    intro: "Your appointment is saved:",
+    change: "To change or cancel it, please call",
+    home: "Back to the home page",
+  },
   unavailable: "Sorry, this time is no longer available.",
   chooseAnother: "Choose another time",
-  failed: "We could not check this time. Please call",
+  failed: "We could not save your booking. Please try again or call",
   errors: {
     required: "Please fill in this field.",
     email: "Please enter a valid email address.",

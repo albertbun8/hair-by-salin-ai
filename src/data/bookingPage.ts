@@ -61,11 +61,13 @@ export const bookingPage = {
   submit: "Confirm booking",
   sending: "Booking…",
   invalid: "Please check the fields marked below.",
-  // TODO: placeholder wording, to confirm with Salin (step 28). No email is
-  // sent yet (step 36), so it promises none.
+  // TODO: placeholder wording, to confirm with Salin (step 28). The email
+  // (step 36) is sent before this shows, but may have failed: "is on its way",
+  // not a promise that it arrived.
   booked: {
     heading: "You’re booked",
     intro: "Your appointment is saved:",
+    email: "A confirmation email is on its way.",
     change: "To change or cancel it, please call",
     home: "Back to the home page",
     notFound:

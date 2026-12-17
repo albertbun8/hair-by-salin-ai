@@ -133,7 +133,10 @@ describe("clientConfirmationEmail", () => {
     assert.match(email.text, /Service: Cut/);
     assert.match(email.text, /Date: Tuesday, January 5, 2027/);
     assert.match(email.text, /Time: 10:30 am/);
-    assert.match(email.text, /471 Terry Fox Drive, Unit 60/);
+    assert.match(
+      email.text,
+      /Where: 471 Terry Fox Drive, Unit 60, Kanata, ON K2T 0A3 \(located in Visualize Hair Concept\)\n/,
+    );
     assert.match(email.text, /\(613\) 863-6687/);
     assert.equal(email.replyTo, undefined);
     assert.equal(email.idempotencyKey, `booking-${booking.id}-client`);

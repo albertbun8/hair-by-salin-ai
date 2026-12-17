@@ -34,7 +34,7 @@ function when(booking: SavedBooking) {
 }
 
 const { address } = site;
-const addressLine = `${address.street} (${address.venue}), ${address.locality}, ${address.region} ${address.postalCode}`;
+const addressLine = `${address.street}, ${address.locality}, ${address.region} ${address.postalCode} (${address.venue[0].toLowerCase()}${address.venue.slice(1)})`;
 
 export function clientConfirmationEmail(
   booking: SavedBooking,
@@ -94,8 +94,9 @@ export function salonNotificationEmail(
 
 /**
  * Sends both emails. Never throws: the booking is already saved, so a failed
- * email is only logged (by booking id, no personal data) and the visitor
- * still sees the confirmation.
+ * email is only logged, by booking id (our messages name no client; Resend's
+ * error text may name the account owner's address), and the visitor still
+ * sees the confirmation.
  */
 export async function sendBookingEmails(
   booking: SavedBooking,

@@ -57,6 +57,7 @@ export default function BookingConfirmation({
         </dt>
         <dd>{time}</dd>
       </dl>
+      <p className="mt-6">{bookingPage.booked.email}</p>
       <p className="mt-6 text-sm">
         {bookingPage.booked.change}{" "}
         <a href={site.phoneHref} className={`whitespace-nowrap ${linkClass}`}>

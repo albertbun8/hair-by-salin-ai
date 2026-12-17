@@ -540,3 +540,19 @@ Entries for steps 0 to 4 were written after the fact in step 5, from the session
   - Rejected: "details step not tested" (the third case of the `stepLinks` test resolves to the details step).
 - Lesson for next time:
   - Looking at the screenshots before the review caught two layout bugs (a collapsed space and a short tap target) that tests and lint cannot see. When two parts of a page build the same URLs, give them one helper. No change to `CLAUDE.md` or `AGENTS.md`.
+
+## Step 35: save bookings and show a confirmation (PR #33, 2026-12-15)
+
+- Agents used:
+  - The main session wrote `saveBooking()`: one transaction holding an advisory lock, which re-reads the busy times and re-checks the time with `resolveStep()`, finds a returning client by email (case ignored) and inserts the booking; a `23P01` error answers "no longer available". It is tested on PGlite with our migrations. Mutation checks showed the tests fail without the re-read, without `lower()`, and without both the re-check and the `23P01` mapping. Before the UI was built, it noticed that without JavaScript a returned state would show the time just booked as taken, so the action redirects instead.
+  - `nextjs-docs`: in a Server Action, `redirect()` is a 303 without JavaScript and a client navigation with it, and must be called outside try/catch. No focus management after navigation, only a route announcer that reads the page title, so the confirmation heading takes focus itself.
+  - `ui-checker` on the confirmation: ready. Three nits: the heading's focus ring spanned the card, a straight apostrophe, the phone number wrapping at 360.
+  - `code-reviewer`: nothing blocking. The confirmation read from the URL could be crafted or outlive a cancellation; the confirmation wording was missing from the placeholder lists (PLAN.md step 28, AGENTS.md); the "Checking…" button label; the test comment implied PGlite proves the lock.
+- What the developer changed or decided:
+  - Before the build (2026-12-15): PGlite as a devDependency for the tests; a returning client's stored name and phone are kept; saving starts now, the page still hidden and without emails (the developer is the only user); the confirmation wording is a placeholder.
+  - The PR asked whether to make one real booking on the preview to see the confirmation end to end; it was merged without an answer on that.
+- Review findings fixed / rejected:
+  - Fixed: all of them. The confirmation now redirects to `?booked=<booking id>` and is read back from the database, shown only while the booking is confirmed (`readConfirmation()`, tested). The placeholder lists, the "Booking…" label, the test comment, and the three `ui-checker` nits are fixed too.
+  - Rejected: none. Noted: the lock under real concurrency is not proven (PGlite runs one transaction at a time), and the `23P01` branch inside `saveBooking` is only reachable under real concurrency.
+- Lesson for next time:
+  - A page that confirms something must read it from where it is stored, not from the URL that leads to it. Also, an in-memory test database proves the queries and constraints, not the locking: say which one a test proves. No change to `CLAUDE.md` or `AGENTS.md`.

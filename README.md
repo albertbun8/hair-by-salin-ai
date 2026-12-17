@@ -18,7 +18,7 @@ Agents plan, implement, verify (lint, build, visual check at 3 screen sizes) and
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Vercel, Formspree, Postgres on Supabase with Drizzle ORM (for booking). Our own booking system is planned (PLAN.md phase 2); until it goes live (step 39), "Book now" links to Vagaro.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Vercel, Formspree, Postgres on Supabase with Drizzle ORM (for booking), Resend (booking emails). Our own booking system is planned (PLAN.md phase 2); until it goes live (step 39), "Book now" links to Vagaro.
 
 ## Status
 
@@ -26,7 +26,7 @@ Phase 0 (setup) done: scaffold, Claude Code hooks and permissions, subagents, `/
 
 ## Local setup
 
-`npm install`, then `npm run dev`. The contact form needs its Formspree endpoint: copy `.env.example` to `.env.local` and fill in `FORMSPREE_ENDPOINT`. Without it the site works, and the form answers that the message could not be sent and gives the phone number. The booking database needs `DATABASE_URL` (Supabase's Transaction pooler connection string, port 6543); the booking flow reads and saves bookings there. Booking emails need `RESEND_API_KEY`, `EMAIL_FROM` and `BOOKING_NOTIFY_EMAIL` (see `AGENTS.md`, "Email"); without them bookings still save and the server logs that no email was sent. `npm run db:migrate` applies the migrations in `drizzle/` to it.
+`npm install`, then `npm run dev`. The contact form needs its Formspree endpoint: copy `.env.example` to `.env.local` and fill in `FORMSPREE_ENDPOINT`. Without it the site works, and the form answers that the message could not be sent and gives the phone number. The booking database needs `DATABASE_URL` (Supabase's Transaction pooler connection string, port 6543); the booking flow reads and saves bookings there. `npm run db:migrate` applies the migrations in `drizzle/` to it. Booking emails need `RESEND_API_KEY`, `EMAIL_FROM` and `BOOKING_NOTIFY_EMAIL` (see `AGENTS.md`, "Email"); without them bookings still save and the server logs that no email was sent.
 
 ## Deploys
 
